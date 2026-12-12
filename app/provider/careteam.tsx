@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import Animated, { FadeInDown } from 'react-native-reanimated'
 import Icon from '../../components/Icon'
+import ScreenBackground from '../../components/ScreenBackground'
 
 type IconKey = 'doctor' | 'eye' | 'diet' | 'trainer' | 'careteam'
 
@@ -120,6 +121,7 @@ export default function CareTeamScreen({
   if (selectedProvider) {
     return (
       <View style={styles.container}>
+      <ScreenBackground />
         <View style={styles.header}>
           <TouchableOpacity onPress={() => setSelectedProvider(null)} style={styles.backBtn}>
             <View style={styles.backRow}>
@@ -157,7 +159,7 @@ export default function CareTeamScreen({
         <ScrollView style={styles.content}>
           <Animated.View entering={FadeInDown.delay(0)} style={styles.section}>
             <View style={styles.sectionTitleRow}>
-              <Icon name="diagnosis" size={15} color="#3D3229" />
+              <Icon name="diagnosis" size={15} color="#383A33" />
               <Text style={styles.sectionTitle}>Diagnoses</Text>
             </View>
             <View style={styles.card}>
@@ -172,7 +174,7 @@ export default function CareTeamScreen({
 
           <Animated.View entering={FadeInDown.delay(80)} style={styles.section}>
             <View style={styles.sectionTitleRow}>
-              <Icon name="notes" size={15} color="#3D3229" />
+              <Icon name="notes" size={15} color="#383A33" />
               <Text style={styles.sectionTitle}>Consultation Summary</Text>
             </View>
             <View style={styles.card}>
@@ -183,7 +185,7 @@ export default function CareTeamScreen({
 
           <Animated.View entering={FadeInDown.delay(160)} style={styles.section}>
             <View style={styles.sectionTitleRow}>
-              <Icon name="medication" size={15} color="#3D3229" />
+              <Icon name="medication" size={15} color="#383A33" />
               <Text style={styles.sectionTitle}>Prescriptions</Text>
             </View>
             {selectedProvider.prescriptions.length === 0 ? (
@@ -214,6 +216,7 @@ export default function CareTeamScreen({
   // Provider list
   return (
     <View style={styles.container}>
+      <ScreenBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack} style={styles.backBtn}>
           <View style={styles.backRow}>
@@ -298,7 +301,7 @@ const styles = StyleSheet.create({
   backBtn: { marginBottom: 10 },
   backRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   backText: { fontSize: 13, color: '#C4611A', fontWeight: '600' },
-  title: { fontFamily: 'Georgia', fontSize: 20, color: '#3D3229', marginBottom: 3 },
+  title: { fontFamily: 'DMSans-Medium', fontSize: 20, color: '#383A33', marginBottom: 3 },
   subtitle: { fontSize: 12, color: '#8A7E72', marginBottom: 12 },
   filterRow: { flexDirection: 'row', gap: 8 },
   filterChip: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 16, backgroundColor: '#F0EBE1', borderWidth: 1, borderColor: '#E5DFD3' },
@@ -314,7 +317,7 @@ const styles = StyleSheet.create({
   providerIcon: { width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   providerInfo: { flex: 1 },
   providerNameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 3 },
-  providerName: { fontSize: 14, fontWeight: '700', color: '#3D3229', flex: 1 },
+  providerName: { fontSize: 14, fontWeight: '700', color: '#383A33', flex: 1 },
   providerSpecialty: { fontSize: 11, color: '#8A7E72' },
   mdBadge: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
   mdBadgeMD: { backgroundColor: '#EBEFE3' },
@@ -332,17 +335,17 @@ const styles = StyleSheet.create({
   providerVisitDivider: { fontSize: 11, color: '#E5DFD3' },
   providerHeaderInfo: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginBottom: 14 },
   providerIconBig: { width: 48, height: 48, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  providerDetailName: { fontFamily: 'Georgia', fontSize: 16, color: '#3D3229', marginBottom: 4 },
+  providerDetailName: { fontFamily: 'DMSans-Medium', fontSize: 16, color: '#383A33', marginBottom: 4 },
   providerDetailMeta: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   providerDetailSpecialty: { fontSize: 12, color: '#8A7E72' },
   visitRow: { flexDirection: 'row', backgroundColor: '#F0EBE1', borderRadius: 10, padding: 12 },
   visitItem: { flex: 1, alignItems: 'center' },
   visitLabel: { fontSize: 9, color: '#8A7E72', marginBottom: 3, textTransform: 'uppercase', letterSpacing: 0.5 },
-  visitValue: { fontSize: 12, fontWeight: '600', color: '#3D3229', textAlign: 'center' },
+  visitValue: { fontSize: 12, fontWeight: '600', color: '#383A33', textAlign: 'center' },
   visitDivider: { width: 1, backgroundColor: '#E5DFD3', marginHorizontal: 8 },
   section: { marginBottom: 14 },
   sectionTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
-  sectionTitle: { fontSize: 12, fontWeight: '700', color: '#3D3229' },
+  sectionTitle: { fontSize: 12, fontWeight: '700', color: '#383A33' },
   card: { backgroundColor: '#fff', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#E5DFD3' },
   cardDate: { fontSize: 10, fontWeight: '700', color: '#8A7E72', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 },
   cardText: { fontSize: 13, color: '#5A4A38', lineHeight: 20, fontWeight: '300' },
@@ -350,10 +353,10 @@ const styles = StyleSheet.create({
   emptyText: { fontSize: 12, color: '#8A7E72', fontStyle: 'italic' },
   diagnosisItem: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 8 },
   diagnosisDot: { width: 6, height: 6, borderRadius: 3, marginTop: 7 },
-  diagnosisText: { fontSize: 13, color: '#3D3229', flex: 1, lineHeight: 20 },
+  diagnosisText: { fontSize: 13, color: '#383A33', flex: 1, lineHeight: 20 },
   rxCard: { backgroundColor: '#fff', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#E5DFD3', marginBottom: 8 },
   rxTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
-  rxName: { fontSize: 14, fontWeight: '600', color: '#3D3229', flex: 1 },
+  rxName: { fontSize: 14, fontWeight: '600', color: '#383A33', flex: 1 },
   rxBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20 },
   rxBadgeText: { fontSize: 12, fontWeight: '600' },
   rxInstructions: { fontSize: 12, color: '#8A7E72', lineHeight: 18 },

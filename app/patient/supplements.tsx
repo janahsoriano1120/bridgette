@@ -1,9 +1,10 @@
+import { useContext } from 'react'
+import { EmbeddedCtx } from '../../lib/embedded'
 import { useState, useEffect } from 'react'
 import {
   View,
   Text,
   StyleSheet,
-  ImageBackground,
   ScrollView,
   TouchableOpacity,
   TextInput,
@@ -15,9 +16,11 @@ import {
 } from 'react-native'
 import DateTimePicker from '@react-native-community/datetimepicker'
 import Animated, { FadeInDown } from 'react-native-reanimated'
+import { BlurView } from 'expo-blur'
 import { supabase } from '../../lib/supabase'
 import { useAuthStore } from '../../store/authStore'
 import Icon from '../../components/Icon'
+import ScreenBackground from '../../components/ScreenBackground'
 
 const DAY_MINI = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -85,6 +88,7 @@ function freqText(s: Supplement) {
 }
 
 export default function SupplementsScreen({ onBack }: { onBack: () => void }) {
+  const embedded = useContext(EmbeddedCtx)
   const session = useAuthStore((state) => state.session)
   const today = new Date().toISOString().split('T')[0]
   const todayDow = new Date().getDay()
@@ -311,7 +315,7 @@ export default function SupplementsScreen({ onBack }: { onBack: () => void }) {
         ) : (
           <View style={styles.rowActions}>
             <TouchableOpacity onPress={() => openEdit(s)} style={styles.actionBtn}>
-              <Icon name="edit" size={16} color="#8A7E72" />
+              <Icon name="edit" size={16} color="#4F5048" />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => removeSupplement(s)} style={styles.actionBtn}>
               <Icon name="delete" size={16} color="#B5451B" />
@@ -323,16 +327,19 @@ export default function SupplementsScreen({ onBack }: { onBack: () => void }) {
   }
 
   return (
-    <ImageBackground source={require('../../assets/supplements-bg.jpg')} style={styles.container} resizeMode="cover">
+    <View style={styles.container}>
+      <ScreenBackground />
       <View style={styles.header}>
-        <TouchableOpacity onPress={onBack} style={styles.backBtn}>
-          <View style={styles.backRow}>
-            <Icon name="back" size={18} color="#5C7340" />
-            <Text style={styles.backText}>Back</Text>
-          </View>
-        </TouchableOpacity>
-        <Text style={styles.title}>Supplements & Medicine</Text>
-        <Text style={styles.subtitle}>Your daily doses. Tap the circle the moment you take each one.</Text>
+        <View style={[styles.headerRow, embedded && { justifyContent: 'flex-end' }]}>
+          <TouchableOpacity onPress={onBack} style={[styles.roundBtn, embedded && { display: 'none' }]} accessibilityRole="button" accessibilityLabel="Back">
+            <Icon name="back" size={18} color="#383A33" />
+          </TouchableOpacity>
+          <Text style={[styles.titleCenter, embedded && { display: 'none' }]} pointerEvents="none">Supplements</Text>
+          <TouchableOpacity onPress={openAdd} style={styles.roundBtn} accessibilityRole="button" accessibilityLabel="Add supplement or medicine">
+            <Icon name="add" size={18} color="#383A33" />
+          </TouchableOpacity>
+        </View>
+        <Text style={styles.subtitle}>Your supplements and medicines. Tap the circle the moment you take each one.</Text>
       </View>
 
       <ScrollView style={styles.content}>
@@ -368,7 +375,7 @@ export default function SupplementsScreen({ onBack }: { onBack: () => void }) {
 
             {supplements.length === 0 && (
               <Animated.View entering={FadeInDown} style={styles.empty}>
-                <Icon name="medication" size={28} color="#8A7E72" />
+                <Icon name="medication" size={28} color="#4F5048" />
                 <Text style={styles.emptyTitle}>Nothing on your list yet</Text>
                 <Text style={styles.emptyText}>
                   Add the supplements and medicines you take. Set the time and how often, and they will remind you.
@@ -380,25 +387,29 @@ export default function SupplementsScreen({ onBack }: { onBack: () => void }) {
             )}
 
             {todayItems.length > 0 && (
-              <>
+              <View style={styles.lane}>
+                <BlurView intensity={30} tint="light" style={StyleSheet.absoluteFill} />
+                <View style={styles.laneGlass} pointerEvents="none" />
                 <Text style={styles.groupLabel}>Today</Text>
                 {todayItems.map((s, i) => (
                   <Animated.View key={s.id} entering={FadeInDown.delay(i * 40)}>
                     <Row s={s} isToday={true} />
                   </Animated.View>
                 ))}
-              </>
+              </View>
             )}
 
             {otherItems.length > 0 && (
-              <>
+              <View style={styles.lane}>
+                <BlurView intensity={30} tint="light" style={StyleSheet.absoluteFill} />
+                <View style={styles.laneGlass} pointerEvents="none" />
                 <Text style={styles.groupLabel}>Other days</Text>
                 {otherItems.map((s, i) => (
                   <Animated.View key={s.id} entering={FadeInDown.delay(i * 40)}>
                     <Row s={s} isToday={false} />
                   </Animated.View>
                 ))}
-              </>
+              </View>
             )}
 
             {supplements.length > 0 && (
@@ -424,7 +435,7 @@ export default function SupplementsScreen({ onBack }: { onBack: () => void }) {
             <View style={styles.sheetHeader}>
               <Text style={styles.sheetTitle}>{editing ? 'Edit' : 'Add supplement or medicine'}</Text>
               <TouchableOpacity onPress={closeForm} style={styles.sheetClose}>
-                <Icon name="close" size={20} color="#8A7E72" />
+                <Icon name="close" size={20} color="#4F5048" />
               </TouchableOpacity>
             </View>
 
@@ -536,50 +547,53 @@ export default function SupplementsScreen({ onBack }: { onBack: () => void }) {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </ImageBackground>
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F5F2EC' },
-  header: {
-    backgroundColor: 'rgba(245,242,236,0.92)', borderBottomWidth: 1, borderBottomColor: 'rgba(229,223,211,0.8)',
-    paddingTop: 60, paddingBottom: 16, paddingHorizontal: 24,
+  header: { paddingTop: 10, paddingBottom: 12, paddingHorizontal: 16 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  titleCenter: { position: 'absolute', left: 0, right: 0, textAlign: 'center', fontSize: 20, fontFamily: 'DMSans-Medium', color: '#383A33' },
+  roundBtn: {
+    width: 40, height: 40, borderRadius: 14,
+    backgroundColor: 'rgba(255,255,255,0.92)', borderWidth: 1, borderColor: 'rgba(0,0,0,0.05)',
+    alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#3D3229', shadowOpacity: 0.08, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2,
   },
-  backBtn: { marginBottom: 10 },
-  backRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  backText: { fontSize: 16, color: '#5C7340', fontWeight: '600' },
-  title: { fontFamily: 'Georgia', fontSize: 22, color: '#3D3229', marginBottom: 4 },
-  subtitle: { fontSize: 13, color: '#8A7E72', lineHeight: 18 },
-  content: { flex: 1, padding: 16 },
+  subtitle: { fontSize: 13, color: '#4F5048', lineHeight: 18, marginTop: 14 },
+  lane: { marginBottom: 10, padding: 8, borderRadius: 24, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.75)', backgroundColor: 'rgba(255,255,255,0.35)' },
+  laneGlass: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(255,255,255,0.35)' },
+  content: { flex: 1, paddingHorizontal: 16, paddingTop: 4 },
 
   summary: {
-    backgroundColor: 'rgba(245,242,236,0.9)', borderRadius: 14, borderWidth: 1, borderColor: 'rgba(229,223,211,0.7)',
-    padding: 16, marginBottom: 14,
+    backgroundColor: '#fff', borderRadius: 18, borderWidth: 1, borderColor: '#DDD7CB',
+    padding: 16, marginBottom: 12,
   },
   summaryTopRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  summaryBig: { fontFamily: 'Georgia', fontSize: 24, color: '#5C7340' },
-  summarySub: { fontSize: 12, color: '#8A7E72', marginTop: 2 },
+  summaryBig: { fontSize: 24, fontFamily: 'DMSans-Medium', color: '#2F4A1E' },
+  summarySub: { fontSize: 12, color: '#4F5048', marginTop: 2 },
   dueBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#F5E2D8', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
-  dueBadgeText: { fontSize: 12, fontWeight: '700', color: '#B5451B' },
+  dueBadgeText: { fontSize: 12, fontFamily: 'DMSans-Bold', color: '#B5451B' },
   doneBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#EBEFE3', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
-  doneBadgeText: { fontSize: 12, fontWeight: '700', color: '#5C7340' },
+  doneBadgeText: { fontSize: 12, fontFamily: 'DMSans-Bold', color: '#5C7340' },
   progressTrack: { height: 10, borderRadius: 6, backgroundColor: '#EDE7DB', overflow: 'hidden' },
   progressFill: { height: '100%', borderRadius: 6, backgroundColor: '#5C7340' },
-  progressLabel: { fontSize: 12, color: '#8A7E72', marginTop: 8, fontWeight: '600' },
+  progressLabel: { fontSize: 12, color: '#4F5048', marginTop: 8, fontFamily: 'DMSans-Bold' },
 
-  groupLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#8A7E72', marginBottom: 10, marginTop: 6 },
+  groupLabel: { fontSize: 17, fontFamily: 'DMSans-Medium', color: '#383A33', paddingHorizontal: 8, paddingTop: 4, paddingBottom: 8 },
 
-  empty: { backgroundColor: 'rgba(245,242,236,0.9)', borderRadius: 16, borderWidth: 1, borderColor: 'rgba(229,223,211,0.7)', padding: 24, alignItems: 'center', marginTop: 10 },
-  emptyTitle: { fontFamily: 'Georgia', fontSize: 17, color: '#3D3229', marginTop: 12, marginBottom: 6 },
-  emptyText: { fontSize: 13, color: '#8A7E72', textAlign: 'center', lineHeight: 19, marginBottom: 16 },
-  emptyBtn: { backgroundColor: '#5C7340', borderRadius: 12, paddingHorizontal: 20, paddingVertical: 13 },
-  emptyBtnText: { color: '#fff', fontSize: 15, fontWeight: '600' },
+  empty: { backgroundColor: '#fff', borderRadius: 20, borderWidth: 1, borderColor: '#DDD7CB', padding: 24, alignItems: 'center', marginTop: 10 },
+  emptyTitle: { fontSize: 17, fontFamily: 'DMSans-Medium', color: '#383A33', marginTop: 12, marginBottom: 6 },
+  emptyText: { fontSize: 13, color: '#4F5048', textAlign: 'center', lineHeight: 19, marginBottom: 16 },
+  emptyBtn: { backgroundColor: '#2F4A1E', borderRadius: 12, paddingHorizontal: 20, paddingVertical: 13 },
+  emptyBtnText: { color: '#fff', fontSize: 15, fontFamily: 'DMSans-Medium' },
 
   row: {
     flexDirection: 'row', alignItems: 'center',
-    backgroundColor: 'rgba(245,242,236,0.9)', borderRadius: 14, borderWidth: 1, borderColor: 'rgba(229,223,211,0.7)',
-    padding: 14, marginBottom: 10, gap: 12,
+    backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: '#DDD7CB',
+    padding: 14, marginBottom: 8, gap: 12,
   },
   rowDoctor: { borderLeftWidth: 3, borderLeftColor: '#7B4B94' },
   check: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: '#C9C0B0', alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' },
@@ -587,67 +601,67 @@ const styles = StyleSheet.create({
   checkMuted: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F0EBE1' },
   rowInfo: { flex: 1 },
   rowNameLine: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' },
-  rowName: { fontSize: 15, fontWeight: '600', color: '#3D3229' },
-  rowNameTaken: { color: '#8A7E72', textDecorationLine: 'line-through' },
+  rowName: { fontSize: 15, fontFamily: 'DMSans-Medium', color: '#383A33' },
+  rowNameTaken: { color: '#4F5048', textDecorationLine: 'line-through' },
   kindBadge: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
   kindSupp: { backgroundColor: '#EBEFE3' },
   kindMed: { backgroundColor: '#EFE7F2' },
-  kindBadgeText: { fontSize: 10, fontWeight: '700' },
+  kindBadgeText: { fontSize: 10, fontFamily: 'DMSans-Bold' },
   rowMeta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  rowDosage: { fontSize: 12, color: '#8A7E72' },
-  rowTime: { fontSize: 12, color: '#5A4A38', fontWeight: '600' },
+  rowDosage: { fontSize: 12, color: '#4F5048' },
+  rowTime: { fontSize: 12, color: '#5A4A38', fontFamily: 'DMSans-Bold' },
   tagMeal: { fontSize: 11, color: '#5A4A38', backgroundColor: '#F0EBE1', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
-  tagFreq: { fontSize: 11, color: '#8A7E72', backgroundColor: '#F0EBE1', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
-  tagDue: { fontSize: 11, fontWeight: '700', color: '#B5451B', backgroundColor: '#F5E2D8', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
-  tagTaken: { fontSize: 11, fontWeight: '700', color: '#5C7340', backgroundColor: '#EBEFE3', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
+  tagFreq: { fontSize: 11, color: '#4F5048', backgroundColor: '#F0EBE1', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
+  tagDue: { fontSize: 11, fontFamily: 'DMSans-Bold', color: '#B5451B', backgroundColor: '#F5E2D8', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
+  tagTaken: { fontSize: 11, fontFamily: 'DMSans-Bold', color: '#5C7340', backgroundColor: '#EBEFE3', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
   tagReason: { fontSize: 11, color: '#5A4A38', backgroundColor: '#F6EDDA', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
   rxTag: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#EFE7F2', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
-  rxTagText: { fontSize: 11, fontWeight: '600', color: '#7B4B94' },
+  rxTagText: { fontSize: 11, fontFamily: 'DMSans-Bold', color: '#7B4B94' },
   rowActions: { flexDirection: 'column', gap: 6 },
   actionBtn: { padding: 6 },
   lockNote: { paddingHorizontal: 6, justifyContent: 'center' },
 
-  addRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: 12, borderWidth: 1, borderColor: 'rgba(229,223,211,0.8)', borderStyle: 'dashed', marginTop: 2, backgroundColor: 'rgba(245,242,236,0.55)' },
-  addRowText: { fontSize: 14, fontWeight: '600', color: '#5C7340' },
+  addRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: 12, borderWidth: 1, borderColor: '#2F4A1E', borderStyle: 'dashed', marginTop: 2, backgroundColor: 'rgba(255,255,255,0.7)' },
+  addRowText: { fontSize: 14, fontFamily: 'DMSans-Bold', color: '#2F4A1E' },
 
   // Sheet
   modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: '#F5F2EC', borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingHorizontal: 18, paddingTop: 10, maxHeight: '90%' },
   sheetHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: '#D8D0C2', alignSelf: 'center', marginBottom: 10 },
   sheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 },
-  sheetTitle: { fontFamily: 'Georgia', fontSize: 18, color: '#3D3229' },
+  sheetTitle: { fontSize: 18, fontFamily: 'DMSans-Medium', color: '#383A33' },
   sheetClose: { padding: 6 },
   sheetScroll: { paddingTop: 4 },
 
-  fieldLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#8A7E72', marginBottom: 8, marginTop: 16 },
-  input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5DFD3', borderRadius: 10, padding: 13, fontSize: 15, color: '#3D3229' },
+  fieldLabel: { fontSize: 11, fontFamily: 'DMSans-Bold', letterSpacing: 1, textTransform: 'uppercase', color: '#4F5048', marginBottom: 8, marginTop: 16 },
+  input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5DFD3', borderRadius: 10, padding: 13, fontSize: 15, color: '#383A33' },
 
   segment: { flexDirection: 'row', backgroundColor: '#EAE3D6', borderRadius: 12, padding: 4, gap: 4 },
   segBtn: { flex: 1, paddingVertical: 10, borderRadius: 9, alignItems: 'center' },
-  segBtnActive: { backgroundColor: '#3D3229' },
-  segText: { fontSize: 13, fontWeight: '600', color: '#8A7E72' },
+  segBtnActive: { backgroundColor: '#2F4A1E' },
+  segText: { fontSize: 13, fontFamily: 'DMSans-Bold', color: '#4F5048' },
   segTextActive: { color: '#fff' },
 
   timeField: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderWidth: 1, borderColor: '#E5DFD3', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, backgroundColor: '#fff' },
-  timeValue: { fontFamily: 'Georgia', fontSize: 22, color: '#5C7340' },
-  timeHint: { fontSize: 12, color: '#8A7E72', fontWeight: '600' },
+  timeValue: { fontSize: 22, fontFamily: 'DMSans-Medium', color: '#2F4A1E' },
+  timeHint: { fontSize: 12, color: '#4F5048', fontFamily: 'DMSans-Bold' },
   pickerWrap: { marginTop: 6, alignItems: 'center' },
 
   daysRow: { flexDirection: 'row', gap: 6, marginTop: 10, justifyContent: 'space-between' },
   dayBtn: { flex: 1, aspectRatio: 1, borderRadius: 10, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5DFD3', alignItems: 'center', justifyContent: 'center' },
-  dayBtnActive: { backgroundColor: '#5C7340', borderColor: '#5C7340' },
-  dayText: { fontSize: 12, fontWeight: '700', color: '#8A7E72' },
+  dayBtnActive: { backgroundColor: '#2F4A1E', borderColor: '#2F4A1E' },
+  dayText: { fontSize: 12, fontFamily: 'DMSans-Bold', color: '#4F5048' },
   dayTextActive: { color: '#fff' },
 
   chipRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 20, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5DFD3' },
-  chipActive: { backgroundColor: '#3D3229', borderColor: '#3D3229' },
-  chipText: { fontSize: 12, fontWeight: '600', color: '#8A7E72' },
+  chipActive: { backgroundColor: '#2F4A1E', borderColor: '#2F4A1E' },
+  chipText: { fontSize: 12, fontFamily: 'DMSans-Bold', color: '#4F5048' },
   chipTextActive: { color: '#fff' },
 
   formActions: { flexDirection: 'row', gap: 10, marginTop: 22 },
   cancelBtn: { flex: 1, padding: 14, borderRadius: 10, borderWidth: 1, borderColor: '#E5DFD3', alignItems: 'center', backgroundColor: '#fff' },
-  cancelBtnText: { fontSize: 14, fontWeight: '600', color: '#8A7E72' },
-  saveBtn: { flex: 2, backgroundColor: '#5C7340', padding: 14, borderRadius: 10, alignItems: 'center' },
-  saveBtnText: { fontSize: 14, fontWeight: '600', color: '#fff' },
+  cancelBtnText: { fontSize: 14, fontFamily: 'DMSans-Bold', color: '#4F5048' },
+  saveBtn: { flex: 2, backgroundColor: '#2F4A1E', padding: 14, borderRadius: 10, alignItems: 'center' },
+  saveBtnText: { fontSize: 14, fontFamily: 'DMSans-Bold', color: '#fff' },
 })

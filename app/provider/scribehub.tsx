@@ -9,9 +9,13 @@ import {
   ActivityIndicator,
   Alert,
 } from 'react-native'
-import { Audio } from 'expo-av'
+// expo-audio is loaded lazily so the rest of the app still opens if it is not installed yet.
+let AudioLib: any = null
+try { AudioLib = require('expo-audio') } catch (e) { AudioLib = null }
 import { useAuthStore } from '../../store/authStore'
 import { supabase } from '../../lib/supabase'
+import Icon from '../../components/Icon'
+import ScreenBackground from '../../components/ScreenBackground'
 
 type Patient = {
   id: string
@@ -56,24 +60,25 @@ export default function ScribeHubScreen({
   const [nonBridgetteEmail, setNonBridgetteEmail] = useState('')
   const [showNonBridgetteForm, setShowNonBridgetteForm] = useState(false)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
-  const recordingRef = useRef<Audio.Recording | null>(null)
-  const soundRef = useRef<Audio.Sound | null>(null)
+  const recordingRef = useRef<any>(null)
+  const soundRef = useRef<any>(null)
 
   async function startRecording() {
+    if (!AudioLib) {
+      Alert.alert('Recording is not set up', 'Install the audio package first: npx expo install expo-audio, then restart the app.')
+      return
+    }
     try {
-      const { granted } = await Audio.requestPermissionsAsync()
+      const { granted } = await AudioLib.AudioModule.requestRecordingPermissionsAsync()
       if (!granted) {
         Alert.alert('Microphone permission required', 'Please allow microphone access to record consultations.')
         return
       }
-      await Audio.setAudioModeAsync({
-        allowsRecordingIOS: true,
-        playsInSilentModeIOS: true,
-      })
-      const { recording } = await Audio.Recording.createAsync(
-        Audio.RecordingOptionsPresets.HIGH_QUALITY
-      )
-      recordingRef.current = recording
+      await AudioLib.setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true })
+      const recorder = new AudioLib.AudioModule.AudioRecorder(AudioLib.RecordingPresets.HIGH_QUALITY)
+      await recorder.prepareToRecordAsync()
+      recorder.record()
+      recordingRef.current = recorder
       setIsRecording(true)
       setRecordingSeconds(0)
       setRecordingUri(null)
@@ -91,9 +96,9 @@ export default function ScribeHubScreen({
     setIsRecording(false)
     if (timerRef.current) clearInterval(timerRef.current)
     try {
-      await recordingRef.current.stopAndUnloadAsync()
-      await Audio.setAudioModeAsync({ allowsRecordingIOS: false })
-      const uri = recordingRef.current.getURI()
+      await recordingRef.current.stop()
+      await AudioLib.setAudioModeAsync({ allowsRecording: false })
+      const uri = recordingRef.current.uri
       recordingRef.current = null
       if (uri) {
         setRecordingUri(uri)
@@ -105,22 +110,20 @@ export default function ScribeHubScreen({
   }
 
   async function playRecording() {
-    if (!recordingUri) return
+    if (!recordingUri || !AudioLib) return
     try {
       if (soundRef.current) {
-        await soundRef.current.unloadAsync()
+        soundRef.current.remove()
         soundRef.current = null
       }
-      await Audio.setAudioModeAsync({ playsInSilentModeIOS: true, allowsRecordingIOS: false })
-      const { sound } = await Audio.Sound.createAsync({ uri: recordingUri })
-      soundRef.current = sound
+      await AudioLib.setAudioModeAsync({ playsInSilentMode: true, allowsRecording: false })
+      const player = AudioLib.createAudioPlayer({ uri: recordingUri })
+      soundRef.current = player
       setIsPlaying(true)
-      await sound.playAsync()
-      sound.setOnPlaybackStatusUpdate((status) => {
-        if (status.isLoaded && status.didJustFinish) {
-          setIsPlaying(false)
-        }
+      player.addListener('playbackStatusUpdate', (status: any) => {
+        if (status.didJustFinish) setIsPlaying(false)
       })
+      player.play()
     } catch (e) {
       Alert.alert('Error', 'Could not play recording.')
       setIsPlaying(false)
@@ -129,7 +132,7 @@ export default function ScribeHubScreen({
 
   async function pausePlayback() {
     if (soundRef.current) {
-      await soundRef.current.pauseAsync()
+      soundRef.current.pause()
       setIsPlaying(false)
     }
   }
@@ -259,7 +262,7 @@ ${text}`,
     setNonBridgetteName('')
     setNonBridgetteEmail('')
     setShowNonBridgetteForm(false)
-    if (soundRef.current) { soundRef.current.unloadAsync(); soundRef.current = null }
+    if (soundRef.current) { soundRef.current.remove(); soundRef.current = null }
   }
 
   function confirmNonBridgettePatient() {
@@ -272,6 +275,7 @@ ${text}`,
   if (mode === 'select_patient') {
     return (
       <View style={styles.container}>
+      <ScreenBackground />
         <View style={styles.header}>
           <TouchableOpacity onPress={onBack} style={styles.backBtn}>
             <Text style={styles.backText}>← Dashboard</Text>
@@ -311,7 +315,7 @@ ${text}`,
           <Text style={[styles.groupLabel, { marginTop: 20 }]}>NON-BRIDGETTE PATIENT</Text>
           {!showNonBridgetteForm ? (
             <TouchableOpacity style={styles.nonBridgetteBtn} onPress={() => setShowNonBridgetteForm(true)}>
-              <Text style={styles.nonBridgetteBtnIcon}>➕</Text>
+              <Icon name="add" size={18} color="#C4611A" />
               <View>
                 <Text style={styles.nonBridgetteBtnTitle}>Patient not on Bridgette?</Text>
                 <Text style={styles.nonBridgetteBtnDesc}>Add their name and email to send notes</Text>
@@ -343,6 +347,7 @@ ${text}`,
   if (mode === 'select_method') {
     return (
       <View style={styles.container}>
+      <ScreenBackground />
         <View style={styles.header}>
           <TouchableOpacity onPress={() => setMode('select_patient')} style={styles.backBtn}>
             <Text style={styles.backText}>← Back</Text>
@@ -361,19 +366,19 @@ ${text}`,
 
           <TouchableOpacity style={styles.methodCard} onPress={() => setMode('record')}>
             <View style={styles.methodIconBg}>
-              <Text style={styles.methodIcon}>🎙</Text>
+              <Icon name="record" size={26} color="#C4611A" />
             </View>
             <View style={styles.methodInfo}>
               <Text style={styles.methodTitle}>Record & Transcribe</Text>
               <Text style={styles.methodDesc}>Speak in English, Filipino, or Taglish. Groq Whisper AI transcribes accurately then generates your visit notes.</Text>
-              <View style={styles.methodBadge}><Text style={styles.methodBadgeText}>✨ Recommended</Text></View>
+              <View style={styles.methodBadge}><Text style={styles.methodBadgeText}>Recommended</Text></View>
             </View>
             <Text style={styles.methodArrow}>→</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.methodCard} onPress={() => setMode('manual')}>
-            <View style={[styles.methodIconBg, { backgroundColor: '#F4F2EE' }]}>
-              <Text style={styles.methodIcon}>✍️</Text>
+            <View style={[styles.methodIconBg, { backgroundColor: '#F4EFE6' }]}>
+              <Icon name="edit" size={26} color="#C4611A" />
             </View>
             <View style={styles.methodInfo}>
               <Text style={styles.methodTitle}>Write Manually</Text>
@@ -391,6 +396,7 @@ ${text}`,
   if (mode === 'record') {
     return (
       <View style={styles.container}>
+      <ScreenBackground />
         <View style={styles.header}>
           <TouchableOpacity onPress={() => setMode('select_method')} style={styles.backBtn}>
             <Text style={styles.backText}>← Back</Text>
@@ -409,7 +415,7 @@ ${text}`,
 
           <View style={styles.recordCard}>
             <View style={[styles.recordOrb, isRecording && styles.recordOrbActive]}>
-              <Text style={styles.recordOrbIcon}>{isRecording ? '⏹' : '🎙'}</Text>
+              <Text style={styles.recordOrbIcon}>{isRecording ? '■' : '●'}</Text>
             </View>
             <Text style={styles.recordTimer}>{formatTime(recordingSeconds)}</Text>
             <Text style={styles.recordStatus}>
@@ -419,7 +425,7 @@ ${text}`,
                'Tap to start recording'}
             </Text>
 
-            {transcribing && <ActivityIndicator color="#C8524A" style={{ marginTop: 8 }} />}
+            {transcribing && <ActivityIndicator color="#C4611A" style={{ marginTop: 8 }} />}
 
             {!transcribing && (
               !isRecording && !transcription ? (
@@ -427,7 +433,7 @@ ${text}`,
                   <Text style={styles.recordBtnText}>Start Recording</Text>
                 </TouchableOpacity>
               ) : isRecording ? (
-                <TouchableOpacity style={[styles.recordBtn, { backgroundColor: '#C8524A' }]} onPress={stopRecording}>
+                <TouchableOpacity style={[styles.recordBtn, { backgroundColor: '#C4611A' }]} onPress={stopRecording}>
                   <Text style={styles.recordBtnText}>Stop Recording</Text>
                 </TouchableOpacity>
               ) : null
@@ -439,11 +445,11 @@ ${text}`,
                   style={styles.playBtn}
                   onPress={isPlaying ? pausePlayback : playRecording}
                 >
-                  <Text style={styles.playBtnIcon}>{isPlaying ? '⏸' : '▶️'}</Text>
+                  <Text style={styles.playBtnIcon}>{isPlaying ? 'II' : '▶'}</Text>
                   <Text style={styles.playBtnText}>{isPlaying ? 'Pause' : 'Play Recording'}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.reRecordBtn} onPress={startRecording}>
-                  <Text style={styles.reRecordBtnText}>🔄 Re-record</Text>
+                  <Text style={styles.reRecordBtnText}>Re-record</Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -452,7 +458,7 @@ ${text}`,
           {transcription ? (
             <>
               <View style={styles.transcriptCard}>
-                <Text style={styles.transcriptTitle}>📄 Transcription</Text>
+                <Text style={styles.transcriptTitle}>Transcription</Text>
                 <Text style={styles.transcriptHint}>You can edit this before generating notes</Text>
                 <TextInput
                   style={styles.transcriptInput}
@@ -465,12 +471,12 @@ ${text}`,
 
               {generating ? (
                 <View style={styles.generatingCard}>
-                  <ActivityIndicator color="#C8524A" />
+                  <ActivityIndicator color="#C4611A" />
                   <Text style={styles.generatingText}>Generating visit notes...</Text>
                 </View>
               ) : (
                 <TouchableOpacity style={styles.generateBtn} onPress={() => generateNotes(transcription)}>
-                  <Text style={styles.generateBtnText}>✨ Generate Visit Notes</Text>
+                  <Text style={styles.generateBtnText}>Generate Visit Notes</Text>
                 </TouchableOpacity>
               )}
             </>
@@ -486,6 +492,7 @@ ${text}`,
   if (mode === 'manual') {
     return (
       <View style={styles.container}>
+      <ScreenBackground />
         <View style={styles.header}>
           <TouchableOpacity onPress={() => setMode('select_method')} style={styles.backBtn}>
             <Text style={styles.backText}>← Back</Text>
@@ -505,7 +512,7 @@ ${text}`,
           <TextInput
             style={styles.manualInput}
             placeholder={'Type your consultation notes here...\n\ne.g. Patient presents for follow-up. BP 120/80. Nagrereklamo ng slight fatigue...'}
-            placeholderTextColor="#B0ACAA"
+            placeholderTextColor="#9AA48E"
             multiline
             value={manualNotes}
             onChangeText={setManualNotes}
@@ -514,18 +521,18 @@ ${text}`,
 
           <View style={styles.manualActions}>
             <TouchableOpacity style={styles.saveNotesBtn} onPress={() => Alert.alert('Notes saved', 'Your notes have been saved.')}>
-              <Text style={styles.saveNotesBtnText}>💾 Save Notes</Text>
+              <Text style={styles.saveNotesBtnText}>Save Notes</Text>
             </TouchableOpacity>
 
             {manualNotes.length > 20 && (
               generating ? (
                 <View style={styles.generatingCard}>
-                  <ActivityIndicator color="#C8524A" />
+                  <ActivityIndicator color="#C4611A" />
                   <Text style={styles.generatingText}>Generating visit notes...</Text>
                 </View>
               ) : (
                 <TouchableOpacity style={styles.generateBtn} onPress={() => generateNotes(manualNotes)}>
-                  <Text style={styles.generateBtnText}>✨ Generate Visit Notes</Text>
+                  <Text style={styles.generateBtnText}>Generate Visit Notes</Text>
                 </TouchableOpacity>
               )
             )}
@@ -540,6 +547,7 @@ ${text}`,
   if (mode === 'review' && notes) {
     return (
       <View style={styles.container}>
+      <ScreenBackground />
         <View style={styles.header}>
           <TouchableOpacity onPress={() => setMode('select_method')} style={styles.backBtn}>
             <Text style={styles.backText}>← Back</Text>
@@ -557,9 +565,9 @@ ${text}`,
           </View>
 
           {[
-            { key: 'chief_complaint', label: 'Chief Complaint', color: '#3D7A5E' },
+            { key: 'chief_complaint', label: 'Chief Complaint', color: '#5C7340' },
             { key: 'diagnosis', label: 'Diagnosis', color: '#B5720A' },
-            { key: 'next_steps', label: 'Next Steps', color: '#C8524A' },
+            { key: 'next_steps', label: 'Next Steps', color: '#C4611A' },
           ].map(section => (
             <View key={section.key} style={[styles.soapCard, { borderLeftColor: section.color }]}>
               <Text style={[styles.soapLabel, { color: section.color }]}>{section.label}</Text>
@@ -576,7 +584,7 @@ ${text}`,
           <View style={styles.sendCard}>
             {selectedPatient?.isBridgette ? (
               <>
-                <Text style={styles.sendTitle}>📱 Send via Bridgette</Text>
+                <Text style={styles.sendTitle}>Send via Bridgette</Text>
                 <Text style={styles.sendDesc}>{selectedPatient.full_name} will receive their visit summary directly in the Bridgette app.</Text>
                 <TouchableOpacity style={[styles.sendBtn, sending && { opacity: 0.6 }]} onPress={sendToPatient} disabled={sending}>
                   {sending ? <ActivityIndicator color="#fff" /> : <Text style={styles.sendBtnText}>Save & Send via App</Text>}
@@ -584,7 +592,7 @@ ${text}`,
               </>
             ) : (
               <>
-                <Text style={styles.sendTitle}>📧 Send to patient's email</Text>
+                <Text style={styles.sendTitle}>Send to patient's email</Text>
                 <Text style={styles.sendDesc}>Patient will receive their visit summary by email with an invite to join Bridgette.</Text>
                 <TextInput
                   style={styles.emailInput}
@@ -611,8 +619,9 @@ ${text}`,
   if (mode === 'sent') {
     return (
       <View style={styles.container}>
+      <ScreenBackground />
         <View style={styles.sentContent}>
-          <Text style={styles.sentIcon}>✅</Text>
+          <Text style={styles.sentIcon}>✓</Text>
           <Text style={styles.sentTitle}>Visit summary sent!</Text>
           <Text style={styles.sentDesc}>
             {selectedPatient?.isBridgette
@@ -635,127 +644,127 @@ ${text}`,
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FAF8F4' },
+  container: { flex: 1, backgroundColor: '#F4EFE6', overflow: 'hidden' },
   header: {
-    backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E8E4DC',
+    backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#ECE6DA',
     paddingTop: 54, paddingHorizontal: 16, paddingBottom: 14,
   },
   backBtn: { marginBottom: 8 },
-  backText: { fontSize: 13, color: '#C8524A', fontWeight: '600' },
-  title: { fontFamily: 'serif', fontSize: 22, color: '#1A1A2E', marginBottom: 2 },
-  subtitle: { fontSize: 12, color: '#7A7A9A' },
+  backText: { fontSize: 13, color: '#C4611A', fontWeight: '600' },
+  title: { fontFamily: 'DMSans-Medium', fontSize: 22, color: '#383A33', marginBottom: 2 },
+  subtitle: { fontSize: 12, color: '#7A7B74' },
   content: { flex: 1, padding: 16 },
   stepBanner: {
     flexDirection: 'row', alignItems: 'center', gap: 14,
-    backgroundColor: '#1A1A2E', borderRadius: 12, padding: 16, marginBottom: 20,
+    backgroundColor: '#383A33', borderRadius: 12, padding: 16, marginBottom: 20,
   },
-  stepNum: { fontFamily: 'serif', fontSize: 28, color: 'rgba(255,255,255,0.3)' },
+  stepNum: { fontFamily: 'DMSans-Medium', fontSize: 28, color: 'rgba(255,255,255,0.3)' },
   stepInfo: { flex: 1 },
   stepTitle: { fontSize: 14, fontWeight: '700', color: '#fff', marginBottom: 3 },
   stepDesc: { fontSize: 12, color: 'rgba(255,255,255,0.5)' },
-  groupLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#7A7A9A', marginBottom: 10 },
+  groupLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#7A7B74', marginBottom: 10 },
   patientSelectCard: {
     backgroundColor: '#fff', borderRadius: 12, padding: 14, marginBottom: 8,
-    flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: '#E8E4DC',
+    flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: '#ECE6DA',
   },
-  patientSelectAvatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#FCEEED', alignItems: 'center', justifyContent: 'center' },
-  patientSelectAvatarText: { fontSize: 16, fontWeight: '700', color: '#C8524A' },
+  patientSelectAvatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#FBEEE3', alignItems: 'center', justifyContent: 'center' },
+  patientSelectAvatarText: { fontSize: 16, fontWeight: '700', color: '#C4611A' },
   patientSelectInfo: { flex: 1 },
-  patientSelectName: { fontSize: 15, fontWeight: '600', color: '#1A1A2E', marginBottom: 4 },
-  bridgetteBadge: { backgroundColor: '#EAF4EE', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10, alignSelf: 'flex-start' },
-  bridgetteBadgeText: { fontSize: 10, fontWeight: '600', color: '#3D7A5E' },
-  patientSelectArrow: { fontSize: 16, color: '#7A7A9A' },
+  patientSelectName: { fontSize: 15, fontWeight: '600', color: '#383A33', marginBottom: 4 },
+  bridgetteBadge: { backgroundColor: '#E9F0DE', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10, alignSelf: 'flex-start' },
+  bridgetteBadgeText: { fontSize: 10, fontWeight: '600', color: '#5C7340' },
+  patientSelectArrow: { fontSize: 16, color: '#7A7B74' },
   nonBridgetteBtn: {
     backgroundColor: '#fff', borderRadius: 12, padding: 16,
     flexDirection: 'row', alignItems: 'center', gap: 14,
-    borderWidth: 1, borderColor: '#E8E4DC', borderStyle: 'dashed',
+    borderWidth: 1, borderColor: '#ECE6DA', borderStyle: 'dashed',
   },
   nonBridgetteBtnIcon: { fontSize: 22 },
-  nonBridgetteBtnTitle: { fontSize: 14, fontWeight: '600', color: '#1A1A2E', marginBottom: 3 },
-  nonBridgetteBtnDesc: { fontSize: 12, color: '#7A7A9A' },
-  nonBridgetteForm: { backgroundColor: '#fff', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#E8E4DC' },
-  fieldLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase', color: '#7A7A9A', marginBottom: 8, marginTop: 12 },
+  nonBridgetteBtnTitle: { fontSize: 14, fontWeight: '600', color: '#383A33', marginBottom: 3 },
+  nonBridgetteBtnDesc: { fontSize: 12, color: '#7A7B74' },
+  nonBridgetteForm: { backgroundColor: '#fff', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#ECE6DA' },
+  fieldLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase', color: '#7A7B74', marginBottom: 8, marginTop: 12 },
   optional: { fontWeight: '400', textTransform: 'none', letterSpacing: 0 },
-  fieldInput: { backgroundColor: '#F4F2EE', borderRadius: 10, padding: 12, fontSize: 14, color: '#1A1A2E', borderWidth: 1, borderColor: '#E8E4DC' },
+  fieldInput: { backgroundColor: '#F4EFE6', borderRadius: 10, padding: 12, fontSize: 14, color: '#383A33', borderWidth: 1, borderColor: '#ECE6DA' },
   nonBridgetteFormActions: { flexDirection: 'row', gap: 10, marginTop: 16 },
-  cancelSmallBtn: { flex: 1, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#E8E4DC', alignItems: 'center' },
-  cancelSmallBtnText: { fontSize: 13, color: '#7A7A9A', fontWeight: '600' },
-  confirmSmallBtn: { flex: 2, backgroundColor: '#1A1A2E', padding: 12, borderRadius: 10, alignItems: 'center' },
+  cancelSmallBtn: { flex: 1, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#ECE6DA', alignItems: 'center' },
+  cancelSmallBtnText: { fontSize: 13, color: '#7A7B74', fontWeight: '600' },
+  confirmSmallBtn: { flex: 2, backgroundColor: '#383A33', padding: 12, borderRadius: 10, alignItems: 'center' },
   confirmSmallBtnText: { fontSize: 13, color: '#fff', fontWeight: '600' },
   methodCard: {
     backgroundColor: '#fff', borderRadius: 14, padding: 18, marginBottom: 12,
-    flexDirection: 'row', alignItems: 'flex-start', gap: 14, borderWidth: 1, borderColor: '#E8E4DC',
+    flexDirection: 'row', alignItems: 'flex-start', gap: 14, borderWidth: 1, borderColor: '#ECE6DA',
   },
-  methodIconBg: { width: 50, height: 50, borderRadius: 14, backgroundColor: '#FCEEED', alignItems: 'center', justifyContent: 'center' },
+  methodIconBg: { width: 50, height: 50, borderRadius: 14, backgroundColor: '#FBEEE3', alignItems: 'center', justifyContent: 'center' },
   methodIcon: { fontSize: 24 },
   methodInfo: { flex: 1 },
-  methodTitle: { fontSize: 15, fontWeight: '700', color: '#1A1A2E', marginBottom: 6 },
-  methodDesc: { fontSize: 13, color: '#7A7A9A', lineHeight: 19, marginBottom: 8 },
-  methodBadge: { backgroundColor: '#EAF4EE', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20, alignSelf: 'flex-start' },
-  methodBadgeText: { fontSize: 11, fontWeight: '700', color: '#3D7A5E' },
-  methodArrow: { fontSize: 16, color: '#7A7A9A', marginTop: 4 },
+  methodTitle: { fontSize: 15, fontWeight: '700', color: '#383A33', marginBottom: 6 },
+  methodDesc: { fontSize: 13, color: '#7A7B74', lineHeight: 19, marginBottom: 8 },
+  methodBadge: { backgroundColor: '#E9F0DE', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20, alignSelf: 'flex-start' },
+  methodBadgeText: { fontSize: 11, fontWeight: '700', color: '#5C7340' },
+  methodArrow: { fontSize: 16, color: '#7A7B74', marginTop: 4 },
   recordCard: {
     backgroundColor: '#fff', borderRadius: 14, padding: 32, marginBottom: 16,
-    alignItems: 'center', borderWidth: 1, borderColor: '#E8E4DC',
+    alignItems: 'center', borderWidth: 1, borderColor: '#ECE6DA',
   },
   recordOrb: {
     width: 100, height: 100, borderRadius: 50,
-    backgroundColor: '#F4F2EE', alignItems: 'center', justifyContent: 'center', marginBottom: 16,
+    backgroundColor: '#F4EFE6', alignItems: 'center', justifyContent: 'center', marginBottom: 16,
   },
   recordOrbActive: {
-    backgroundColor: '#FCEEED',
-    shadowColor: '#C8524A', shadowOffset: { width: 0, height: 0 },
+    backgroundColor: '#FBEEE3',
+    shadowColor: '#C4611A', shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.3, shadowRadius: 20,
   },
   recordOrbIcon: { fontSize: 36 },
-  recordTimer: { fontFamily: 'serif', fontSize: 32, color: '#1A1A2E', marginBottom: 8 },
-  recordStatus: { fontSize: 13, color: '#7A7A9A', marginBottom: 24, textAlign: 'center' },
-  recordBtn: { backgroundColor: '#1A1A2E', paddingHorizontal: 32, paddingVertical: 14, borderRadius: 12 },
+  recordTimer: { fontFamily: 'DMSans-Medium', fontSize: 32, color: '#383A33', marginBottom: 8 },
+  recordStatus: { fontSize: 13, color: '#7A7B74', marginBottom: 24, textAlign: 'center' },
+  recordBtn: { backgroundColor: '#383A33', paddingHorizontal: 32, paddingVertical: 14, borderRadius: 12 },
   recordBtnText: { fontSize: 15, fontWeight: '600', color: '#fff' },
   playbackRow: { flexDirection: 'row', gap: 10, marginTop: 8 },
   playBtn: {
     flex: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: 8, backgroundColor: '#1A1A2E', paddingVertical: 12, borderRadius: 12,
+    gap: 8, backgroundColor: '#383A33', paddingVertical: 12, borderRadius: 12,
   },
   playBtnIcon: { fontSize: 16 },
   playBtnText: { fontSize: 13, fontWeight: '600', color: '#fff' },
   reRecordBtn: {
     flex: 1, alignItems: 'center', justifyContent: 'center',
-    paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: '#E8E4DC',
+    paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: '#ECE6DA',
     backgroundColor: '#fff',
   },
-  reRecordBtnText: { fontSize: 13, fontWeight: '600', color: '#7A7A9A' },
-  transcriptCard: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#E8E4DC' },
-  transcriptTitle: { fontSize: 12, fontWeight: '700', color: '#1A1A2E', marginBottom: 4 },
-  transcriptHint: { fontSize: 11, color: '#7A7A9A', marginBottom: 10, fontStyle: 'italic' },
-  transcriptInput: { fontSize: 13, color: '#4A4A6A', lineHeight: 20, minHeight: 100 },
+  reRecordBtnText: { fontSize: 13, fontWeight: '600', color: '#7A7B74' },
+  transcriptCard: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#ECE6DA' },
+  transcriptTitle: { fontSize: 12, fontWeight: '700', color: '#383A33', marginBottom: 4 },
+  transcriptHint: { fontSize: 11, color: '#7A7B74', marginBottom: 10, fontStyle: 'italic' },
+  transcriptInput: { fontSize: 13, color: '#5A5B55', lineHeight: 20, minHeight: 100 },
   manualInput: {
     backgroundColor: '#fff', borderRadius: 12, padding: 16,
-    fontSize: 14, color: '#1A1A2E', lineHeight: 22,
-    borderWidth: 1, borderColor: '#E8E4DC', minHeight: 220, marginBottom: 12,
+    fontSize: 14, color: '#383A33', lineHeight: 22,
+    borderWidth: 1, borderColor: '#ECE6DA', minHeight: 220, marginBottom: 12,
   },
   manualActions: { gap: 10 },
-  saveNotesBtn: { backgroundColor: '#F4F2EE', borderRadius: 12, padding: 14, alignItems: 'center', borderWidth: 1, borderColor: '#E8E4DC' },
-  saveNotesBtnText: { fontSize: 14, fontWeight: '600', color: '#1A1A2E' },
-  generatingCard: { backgroundColor: '#fff', borderRadius: 12, padding: 20, alignItems: 'center', gap: 12, borderWidth: 1, borderColor: '#E8E4DC' },
-  generatingText: { fontSize: 13, color: '#7A7A9A' },
-  generateBtn: { backgroundColor: '#1A1A2E', borderRadius: 12, padding: 16, alignItems: 'center' },
+  saveNotesBtn: { backgroundColor: '#F4EFE6', borderRadius: 12, padding: 14, alignItems: 'center', borderWidth: 1, borderColor: '#ECE6DA' },
+  saveNotesBtnText: { fontSize: 14, fontWeight: '600', color: '#383A33' },
+  generatingCard: { backgroundColor: '#fff', borderRadius: 12, padding: 20, alignItems: 'center', gap: 12, borderWidth: 1, borderColor: '#ECE6DA' },
+  generatingText: { fontSize: 13, color: '#7A7B74' },
+  generateBtn: { backgroundColor: '#383A33', borderRadius: 12, padding: 16, alignItems: 'center' },
   generateBtnText: { fontSize: 15, fontWeight: '600', color: '#fff' },
-  soapCard: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: '#E8E4DC', borderLeftWidth: 3 },
+  soapCard: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: '#ECE6DA', borderLeftWidth: 3 },
   soapLabel: { fontSize: 12, fontWeight: '700', marginBottom: 8 },
-  soapInput: { fontSize: 13, color: '#1A1A2E', lineHeight: 20, minHeight: 80 },
-  sendCard: { backgroundColor: '#fff', borderRadius: 14, padding: 20, marginTop: 8, borderWidth: 1, borderColor: '#E8E4DC' },
-  sendTitle: { fontSize: 15, fontWeight: '700', color: '#1A1A2E', marginBottom: 6 },
-  sendDesc: { fontSize: 13, color: '#7A7A9A', lineHeight: 19, marginBottom: 16 },
-  emailInput: { backgroundColor: '#F4F2EE', borderRadius: 10, padding: 14, fontSize: 14, color: '#1A1A2E', marginBottom: 14, borderWidth: 1, borderColor: '#E8E4DC' },
-  sendBtn: { backgroundColor: '#C8524A', borderRadius: 12, padding: 16, alignItems: 'center' },
+  soapInput: { fontSize: 13, color: '#383A33', lineHeight: 20, minHeight: 80 },
+  sendCard: { backgroundColor: '#fff', borderRadius: 14, padding: 20, marginTop: 8, borderWidth: 1, borderColor: '#ECE6DA' },
+  sendTitle: { fontSize: 15, fontWeight: '700', color: '#383A33', marginBottom: 6 },
+  sendDesc: { fontSize: 13, color: '#7A7B74', lineHeight: 19, marginBottom: 16 },
+  emailInput: { backgroundColor: '#F4EFE6', borderRadius: 10, padding: 14, fontSize: 14, color: '#383A33', marginBottom: 14, borderWidth: 1, borderColor: '#ECE6DA' },
+  sendBtn: { backgroundColor: '#C4611A', borderRadius: 12, padding: 16, alignItems: 'center' },
   sendBtnText: { fontSize: 15, fontWeight: '600', color: '#fff' },
   sentContent: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40 },
   sentIcon: { fontSize: 60, marginBottom: 20 },
-  sentTitle: { fontFamily: 'serif', fontSize: 26, color: '#1A1A2E', marginBottom: 16, textAlign: 'center' },
-  sentDesc: { fontSize: 14, color: '#7A7A9A', lineHeight: 22, textAlign: 'center', marginBottom: 40 },
-  sentBtn: { backgroundColor: '#1A1A2E', borderRadius: 12, padding: 16, alignItems: 'center', width: '100%', marginBottom: 12 },
+  sentTitle: { fontFamily: 'DMSans-Medium', fontSize: 26, color: '#383A33', marginBottom: 16, textAlign: 'center' },
+  sentDesc: { fontSize: 14, color: '#7A7B74', lineHeight: 22, textAlign: 'center', marginBottom: 40 },
+  sentBtn: { backgroundColor: '#383A33', borderRadius: 12, padding: 16, alignItems: 'center', width: '100%', marginBottom: 12 },
   sentBtnText: { fontSize: 15, fontWeight: '600', color: '#fff' },
   sentBackBtn: { padding: 14, alignItems: 'center', width: '100%' },
-  sentBackBtnText: { fontSize: 14, color: '#7A7A9A', fontWeight: '500' },
+  sentBackBtnText: { fontSize: 14, color: '#7A7B74', fontWeight: '500' },
 })

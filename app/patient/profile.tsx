@@ -1,3 +1,4 @@
+import { usePlan } from '../../store/planStore'
 import { useContext } from 'react'
 import { EmbeddedCtx } from '../../lib/embedded'
 import { useEffect, useState } from 'react'
@@ -261,7 +262,7 @@ export default function ProfileScreen({ onBack, onOpen }: { onBack: () => void; 
   }
 
   const name = form.full_name || profile?.full_name || ''
-  const plan = (profile?.subscription_tier || 'free').toString()
+  const plan = usePlan()
   const planLabel = plan.charAt(0).toUpperCase() + plan.slice(1)
 
   return (

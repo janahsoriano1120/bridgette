@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
 } from 'react-native'
 import { supabase } from '../../lib/supabase'
+import ScreenBackground from '../../components/ScreenBackground'
 
 type FoodLog = {
   id: string
@@ -113,6 +114,7 @@ export default function PatientLifestyleScreen({
 
   return (
     <View style={styles.container}>
+      <ScreenBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack} style={styles.backBtn}>
           <Text style={styles.backText}>← {patientName}</Text>
@@ -135,7 +137,7 @@ export default function PatientLifestyleScreen({
       </View>
 
       {loading ? (
-        <ActivityIndicator style={{ marginTop: 40 }} color="#6B4FA0" />
+        <ActivityIndicator style={{ marginTop: 40 }} color="#6B7FA3" />
       ) : (
         <ScrollView style={styles.content}>
 
@@ -144,7 +146,7 @@ export default function PatientLifestyleScreen({
             <>
               {/* AI Analysis */}
               <View style={styles.aiCard}>
-                <Text style={styles.aiCardTitle}>🤖 AI Food Analysis</Text>
+                <Text style={styles.aiCardTitle}>AI Food Analysis</Text>
                 <Text style={styles.aiCardText}>
                   Based on {totalFoodLogs} logged meals: {healthyCount > unhealthyCount
                     ? `${patientName.split(' ')[0]} is making mostly healthy food choices — ${healthyCount} healthy vs ${unhealthyCount} unhealthy meals logged.`
@@ -160,7 +162,7 @@ export default function PatientLifestyleScreen({
                   </View>
                   <View style={styles.aiStatDivider} />
                   <View style={styles.aiStat}>
-                    <Text style={[styles.aiStatNum, { color: '#C8524A' }]}>{unhealthyCount}</Text>
+                    <Text style={[styles.aiStatNum, { color: '#C4611A' }]}>{unhealthyCount}</Text>
                     <Text style={styles.aiStatLabel}>Unhealthy</Text>
                   </View>
                   <View style={styles.aiStatDivider} />
@@ -185,7 +187,7 @@ export default function PatientLifestyleScreen({
                         log.health_flag === 'unhealthy' ? styles.healthBadgeBad : styles.healthBadgeMod
                       ]}>
                         <Text style={styles.healthBadgeText}>
-                          {log.health_flag === 'healthy' ? '✅ Healthy' : log.health_flag === 'unhealthy' ? '⚠️ Unhealthy' : '📝 Moderate'}
+                          {log.health_flag === 'healthy' ? 'Healthy' : log.health_flag === 'unhealthy' ? 'Unhealthy' : 'Moderate'}
                         </Text>
                       </View>
                       <Text style={styles.logDate}>{formatDate(log.log_date)}</Text>
@@ -193,7 +195,7 @@ export default function PatientLifestyleScreen({
                     <Text style={styles.logDesc}>{log.description}</Text>
                     {log.ai_notes && <Text style={styles.aiNote}>{log.ai_notes}</Text>}
                     <View style={styles.logTags}>
-                      {log.is_fast_food && <View style={styles.logTag}><Text style={styles.logTagText}>🍔 Fast food</Text></View>}
+                      {log.is_fast_food && <View style={styles.logTag}><Text style={styles.logTagText}>Fast food</Text></View>}
                       {log.cooking_method && <View style={styles.logTag}><Text style={styles.logTagText}>{log.cooking_method}</Text></View>}
                       {log.oil_type && <View style={styles.logTag}><Text style={styles.logTagText}>{log.oil_type}</Text></View>}
                     </View>
@@ -215,8 +217,8 @@ export default function PatientLifestyleScreen({
           {activeTab === 'Sleep' && (
             <>
               {avgSleep && (
-                <View style={[styles.aiCard, { borderLeftColor: '#9B59B6' }]}>
-                  <Text style={styles.aiCardTitle}>💜 Sleep Analysis</Text>
+                <View style={[styles.aiCard, { borderLeftColor: '#6B7FA3' }]}>
+                  <Text style={styles.aiCardTitle}>Sleep Analysis</Text>
                   <Text style={styles.aiCardText}>
                     Average sleep over the last {sleepLogs.length} logged nights is {avgSleep} hours.
                     {parseFloat(avgSleep) >= 7
@@ -231,12 +233,12 @@ export default function PatientLifestyleScreen({
                     </View>
                     <View style={styles.aiStatDivider} />
                     <View style={styles.aiStat}>
-                      <Text style={[styles.aiStatNum, { color: '#3D7A5E' }]}>{goodSleepDays}</Text>
+                      <Text style={[styles.aiStatNum, { color: '#5C7340' }]}>{goodSleepDays}</Text>
                       <Text style={styles.aiStatLabel}>≥7h nights</Text>
                     </View>
                     <View style={styles.aiStatDivider} />
                     <View style={styles.aiStat}>
-                      <Text style={[styles.aiStatNum, { color: '#C8524A' }]}>{sleepLogs.length - goodSleepDays}</Text>
+                      <Text style={[styles.aiStatNum, { color: '#C4611A' }]}>{sleepLogs.length - goodSleepDays}</Text>
                       <Text style={styles.aiStatLabel}>{'<'}7h nights</Text>
                     </View>
                   </View>
@@ -251,7 +253,7 @@ export default function PatientLifestyleScreen({
                   <View key={log.id} style={styles.logCard}>
                     <View style={styles.logTop}>
                       <Text style={styles.logDate}>{formatDate(log.log_date)}</Text>
-                      <Text style={[styles.logMealType, { color: log.hours_slept >= 7 ? '#3D7A5E' : '#C8524A' }]}>
+                      <Text style={[styles.logMealType, { color: log.hours_slept >= 7 ? '#5C7340' : '#C4611A' }]}>
                         {log.hours_slept} hrs
                       </Text>
                       <Text style={styles.logDate}>{QUALITY_LABELS[log.quality_rating]}</Text>
@@ -259,7 +261,7 @@ export default function PatientLifestyleScreen({
                     <View style={styles.sleepBar}>
                       <View style={[styles.sleepBarFill, {
                         width: `${Math.min((log.hours_slept / 9) * 100, 100)}%`,
-                        backgroundColor: log.hours_slept >= 7 ? '#3D7A5E' : '#C8524A',
+                        backgroundColor: log.hours_slept >= 7 ? '#5C7340' : '#C4611A',
                       }]} />
                     </View>
                   </View>
@@ -273,7 +275,7 @@ export default function PatientLifestyleScreen({
             <>
               {totalWorkouts > 0 && (
                 <View style={[styles.aiCard, { borderLeftColor: '#2C5FAB' }]}>
-                  <Text style={styles.aiCardTitle}>💪 Activity Analysis</Text>
+                  <Text style={styles.aiCardTitle}>Activity Analysis</Text>
                   <Text style={styles.aiCardText}>
                     {patientName.split(' ')[0]} has logged {totalWorkouts} workouts totaling {totalMinutes} minutes of activity.
                     {totalWorkouts >= 8
@@ -320,7 +322,7 @@ export default function PatientLifestyleScreen({
           {activeTab === 'Nutrition Plan' && (
             <>
               <View style={[styles.aiCard, { borderLeftColor: '#B5720A' }]}>
-                <Text style={styles.aiCardTitle}>🥗 Nutrition Plan</Text>
+                <Text style={styles.aiCardTitle}>Nutrition Plan</Text>
                 <Text style={styles.aiCardText}>Prescribed by {NUTRITION_PLAN.provider} on {NUTRITION_PLAN.date}</Text>
                 <Text style={[styles.aiCardText, { marginTop: 6 }]}>{NUTRITION_PLAN.notes}</Text>
               </View>
@@ -340,19 +342,19 @@ export default function PatientLifestyleScreen({
               <View style={styles.adherenceCard}>
                 <Text style={styles.adherenceTitle}>Based on recent food logs:</Text>
                 <View style={styles.adherenceItem}>
-                  <Text style={styles.adherenceIcon}>{fastFoodCount === 0 ? '✅' : '⚠️'}</Text>
+                  <Text style={styles.adherenceIcon}>{fastFoodCount === 0 ? '✓' : '!'}</Text>
                   <Text style={styles.adherenceText}>
                     Fast food: {fastFoodCount === 0 ? 'None logged — excellent' : `${fastFoodCount} instances — needs improvement`}
                   </Text>
                 </View>
                 <View style={styles.adherenceItem}>
-                  <Text style={styles.adherenceIcon}>{healthyCount > unhealthyCount ? '✅' : '⚠️'}</Text>
+                  <Text style={styles.adherenceIcon}>{healthyCount > unhealthyCount ? '✓' : '!'}</Text>
                   <Text style={styles.adherenceText}>
                     Meal quality: {healthyCount} healthy vs {unhealthyCount} unhealthy meals
                   </Text>
                 </View>
                 <View style={styles.adherenceItem}>
-                  <Text style={styles.adherenceIcon}>📊</Text>
+                  <Text style={styles.adherenceIcon}>•</Text>
                   <Text style={styles.adherenceText}>
                     {totalFoodLogs} total meals logged — {totalFoodLogs >= 20 ? 'good tracking consistency' : 'encourage more consistent logging'}
                   </Text>
@@ -369,80 +371,80 @@ export default function PatientLifestyleScreen({
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FAF8F4' },
+  container: { flex: 1, backgroundColor: '#F4EFE6', overflow: 'hidden' },
   header: {
     backgroundColor: '#fff',
     borderBottomWidth: 1,
-    borderBottomColor: '#E8E4DC',
+    borderBottomColor: '#ECE6DA',
     paddingTop: 54,
     paddingHorizontal: 16,
     paddingBottom: 0,
   },
   backBtn: { marginBottom: 8 },
-  backText: { fontSize: 13, color: '#6B4FA0', fontWeight: '600' },
-  title: { fontFamily: 'serif', fontSize: 20, color: '#1A1A2E', marginBottom: 2 },
-  subtitle: { fontSize: 12, color: '#7A7A9A', marginBottom: 12 },
+  backText: { fontSize: 13, color: '#6B7FA3', fontWeight: '600' },
+  title: { fontFamily: 'DMSans-Medium', fontSize: 20, color: '#383A33', marginBottom: 2 },
+  subtitle: { fontSize: 12, color: '#7A7B74', marginBottom: 12 },
   tabScroll: { marginHorizontal: -16 },
   tabContent: { paddingHorizontal: 16, gap: 4, paddingBottom: 0 },
   tab: {
     paddingHorizontal: 16, paddingVertical: 10,
     borderBottomWidth: 2, borderBottomColor: 'transparent',
   },
-  tabActive: { borderBottomColor: '#6B4FA0' },
-  tabText: { fontSize: 13, fontWeight: '600', color: '#7A7A9A' },
-  tabTextActive: { color: '#6B4FA0' },
+  tabActive: { borderBottomColor: '#6B7FA3' },
+  tabText: { fontSize: 13, fontWeight: '600', color: '#7A7B74' },
+  tabTextActive: { color: '#6B7FA3' },
   content: { flex: 1, padding: 16 },
-  sectionLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#7A7A9A', marginBottom: 10, marginTop: 4 },
+  sectionLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#7A7B74', marginBottom: 10, marginTop: 4 },
 
   // AI Card
   aiCard: {
-    backgroundColor: '#F3EFFA',
+    backgroundColor: '#E8EDF5',
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
     borderLeftWidth: 3,
-    borderLeftColor: '#6B4FA0',
+    borderLeftColor: '#6B7FA3',
   },
   aiCardTitle: { fontSize: 13, fontWeight: '700', color: '#4A2F7A', marginBottom: 8 },
-  aiCardText: { fontSize: 12, color: '#4A3A6A', lineHeight: 19 },
+  aiCardText: { fontSize: 12, color: '#3F4F6B', lineHeight: 19 },
   aiStats: { flexDirection: 'row', marginTop: 14, backgroundColor: 'rgba(255,255,255,0.6)', borderRadius: 10, padding: 12 },
   aiStat: { flex: 1, alignItems: 'center' },
-  aiStatNum: { fontSize: 20, fontWeight: '700', color: '#3D7A5E', marginBottom: 2 },
-  aiStatLabel: { fontSize: 10, color: '#7A7A9A', textTransform: 'uppercase', letterSpacing: 0.5 },
-  aiStatDivider: { width: 1, backgroundColor: '#E8E4DC', marginHorizontal: 8 },
+  aiStatNum: { fontSize: 20, fontWeight: '700', color: '#5C7340', marginBottom: 2 },
+  aiStatLabel: { fontSize: 10, color: '#7A7B74', textTransform: 'uppercase', letterSpacing: 0.5 },
+  aiStatDivider: { width: 1, backgroundColor: '#ECE6DA', marginHorizontal: 8 },
 
   // Log cards
-  logCard: { backgroundColor: '#fff', borderRadius: 12, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: '#E8E4DC' },
+  logCard: { backgroundColor: '#fff', borderRadius: 12, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: '#ECE6DA' },
   logTop: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' },
-  logMealType: { fontSize: 11, fontWeight: '700', color: '#7A7A9A', textTransform: 'uppercase' },
-  logDate: { fontSize: 11, color: '#7A7A9A', marginLeft: 'auto' },
-  logDesc: { fontSize: 13, color: '#1A1A2E', lineHeight: 19, marginBottom: 6 },
-  aiNote: { fontSize: 12, color: '#3D7A5E', fontStyle: 'italic', lineHeight: 17, marginBottom: 6 },
+  logMealType: { fontSize: 11, fontWeight: '700', color: '#7A7B74', textTransform: 'uppercase' },
+  logDate: { fontSize: 11, color: '#7A7B74', marginLeft: 'auto' },
+  logDesc: { fontSize: 13, color: '#383A33', lineHeight: 19, marginBottom: 6 },
+  aiNote: { fontSize: 12, color: '#5C7340', fontStyle: 'italic', lineHeight: 17, marginBottom: 6 },
   logTags: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginBottom: 4 },
-  logTag: { backgroundColor: '#F4F2EE', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
-  logTagText: { fontSize: 10, color: '#7A7A9A' },
+  logTag: { backgroundColor: '#F4EFE6', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  logTagText: { fontSize: 10, color: '#7A7B74' },
   macroRow: { flexDirection: 'row', gap: 10, marginTop: 6 },
-  macro: { fontSize: 11, color: '#7A7A9A', fontWeight: '600' },
+  macro: { fontSize: 11, color: '#7A7B74', fontWeight: '600' },
   healthBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
-  healthBadgeGood: { backgroundColor: '#EAF4EE' },
-  healthBadgeBad: { backgroundColor: '#FCEEED' },
+  healthBadgeGood: { backgroundColor: '#E9F0DE' },
+  healthBadgeBad: { backgroundColor: '#FBEEE3' },
   healthBadgeMod: { backgroundColor: '#FDF3E3' },
-  healthBadgeText: { fontSize: 10, fontWeight: '600', color: '#1A1A2E' },
+  healthBadgeText: { fontSize: 10, fontWeight: '600', color: '#383A33' },
 
   // Sleep
-  sleepBar: { height: 6, backgroundColor: '#E8E4DC', borderRadius: 3, overflow: 'hidden', marginTop: 8 },
+  sleepBar: { height: 6, backgroundColor: '#ECE6DA', borderRadius: 3, overflow: 'hidden', marginTop: 8 },
   sleepBarFill: { height: '100%', borderRadius: 3 },
 
   // Nutrition
-  goalsCard: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 14, borderWidth: 1, borderColor: '#E8E4DC' },
+  goalsCard: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 14, borderWidth: 1, borderColor: '#ECE6DA' },
   goalItem: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 10 },
   goalDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#B5720A', marginTop: 6 },
-  goalText: { fontSize: 13, color: '#4A4A6A', flex: 1, lineHeight: 20 },
-  adherenceCard: { backgroundColor: '#fff', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#E8E4DC' },
-  adherenceTitle: { fontSize: 12, fontWeight: '700', color: '#1A1A2E', marginBottom: 12 },
+  goalText: { fontSize: 13, color: '#5A5B55', flex: 1, lineHeight: 20 },
+  adherenceCard: { backgroundColor: '#fff', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#ECE6DA' },
+  adherenceTitle: { fontSize: 12, fontWeight: '700', color: '#383A33', marginBottom: 12 },
   adherenceItem: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 10 },
   adherenceIcon: { fontSize: 14 },
-  adherenceText: { fontSize: 13, color: '#4A4A6A', flex: 1, lineHeight: 19 },
-  emptyCard: { backgroundColor: '#fff', borderRadius: 12, padding: 20, borderWidth: 1, borderColor: '#E8E4DC', alignItems: 'center' },
-  emptyText: { fontSize: 12, color: '#7A7A9A', fontStyle: 'italic' },
+  adherenceText: { fontSize: 13, color: '#5A5B55', flex: 1, lineHeight: 19 },
+  emptyCard: { backgroundColor: '#fff', borderRadius: 12, padding: 20, borderWidth: 1, borderColor: '#ECE6DA', alignItems: 'center' },
+  emptyText: { fontSize: 12, color: '#7A7B74', fontStyle: 'italic' },
 })

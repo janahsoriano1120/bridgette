@@ -75,7 +75,7 @@ export default function ChatThread({
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={onBack} style={styles.backBtn}><Icon name="back" size={22} color="#3D3229" /></TouchableOpacity>
+        <TouchableOpacity onPress={onBack} style={styles.backBtn}><Icon name="back" size={22} color="#383A33" /></TouchableOpacity>
         <Text style={styles.title} numberOfLines={1}>{title}</Text>
       </View>
 
@@ -125,20 +125,20 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F5F2EC' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5DFD3', paddingTop: 60, paddingBottom: 14, paddingHorizontal: 12 },
   backBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
-  title: { fontFamily: 'Georgia', fontSize: 18, color: '#3D3229', flex: 1 },
+  title: { fontFamily: 'DMSans-Medium', fontSize: 18, color: '#383A33', flex: 1 },
   scroll: { flex: 1 },
-  emptyText: { fontSize: 13, color: '#8A7E72', textAlign: 'center', marginTop: 30 },
+  emptyText: { fontSize: 13, color: '#4F5048', textAlign: 'center', marginTop: 30 },
   bubbleWrap: { marginBottom: 12, maxWidth: '82%' },
   bubbleWrapMine: { alignSelf: 'flex-end', alignItems: 'flex-end' },
   bubbleWrapTheirs: { alignSelf: 'flex-start', alignItems: 'flex-start' },
-  senderLabel: { fontSize: 11, color: '#8A7E72', marginBottom: 3, marginLeft: 4, fontWeight: '600' },
-  senderTag: { color: '#C4611A', fontWeight: '700' },
+  senderLabel: { fontSize: 11, color: '#4F5048', marginBottom: 3, marginLeft: 4, fontFamily: 'DMSans-Bold' },
+  senderTag: { color: '#C4611A', fontFamily: 'DMSans-Medium' },
   bubble: { borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10 },
   bubbleTheirs: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5DFD3' },
-  bubbleText: { fontSize: 14, color: '#3D3229', lineHeight: 20 },
+  bubbleText: { fontSize: 14, color: '#383A33', lineHeight: 20 },
   bubbleTextMine: { color: '#fff' },
   inputBar: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, paddingHorizontal: 12, paddingVertical: 10, paddingBottom: 28, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#E5DFD3' },
-  input: { flex: 1, maxHeight: 120, backgroundColor: '#F5F2EC', borderRadius: 20, paddingHorizontal: 16, paddingVertical: 10, fontSize: 14, color: '#3D3229' },
+  input: { flex: 1, maxHeight: 120, backgroundColor: '#F5F2EC', borderRadius: 20, paddingHorizontal: 16, paddingVertical: 10, fontSize: 14, color: '#383A33' },
   sendBtn: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
   sendBtnOff: { opacity: 0.4 },
 })

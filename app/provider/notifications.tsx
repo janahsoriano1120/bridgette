@@ -6,6 +6,8 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native'
+import Icon from '../../components/Icon'
+import ScreenBackground from '../../components/ScreenBackground'
 
 type Notification = {
   id: string
@@ -60,12 +62,12 @@ const MOCK_NOTIFICATIONS: Notification[] = [
 ]
 
 const NOTIFICATION_ICONS: Record<string, string> = {
-  booking: '📅',
-  data_shared: '🔗',
+  booking: 'notes',
+  data_shared: 'share',
 }
 
 const NOTIFICATION_COLORS: Record<string, string> = {
-  booking: '#3D7A5E',
+  booking: '#5C7340',
   data_shared: '#B5720A',
 }
 
@@ -101,6 +103,7 @@ export default function ProviderNotificationsScreen({
 
   return (
     <View style={styles.container}>
+      <ScreenBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack} style={styles.backBtn}>
           <Text style={styles.backText}>← Back</Text>
@@ -121,7 +124,6 @@ export default function ProviderNotificationsScreen({
       <ScrollView style={styles.content}>
         {notifications.length === 0 ? (
           <View style={styles.emptyState}>
-            <Text style={styles.emptyIcon}>🔔</Text>
             <Text style={styles.emptyTitle}>No notifications yet</Text>
             <Text style={styles.emptyDesc}>We'll notify you about new bookings and patient data sharing.</Text>
           </View>
@@ -139,9 +141,7 @@ export default function ProviderNotificationsScreen({
                 styles.notifIconBg,
                 { backgroundColor: NOTIFICATION_COLORS[notification.type] + '20' }
               ]}>
-                <Text style={styles.notifIcon}>
-                  {NOTIFICATION_ICONS[notification.type]}
-                </Text>
+                <Icon name={(NOTIFICATION_ICONS[notification.type] || 'bell') as any} size={18} color={NOTIFICATION_COLORS[notification.type]} />
               </View>
               <View style={styles.notifBody}>
                 <View style={styles.notifTitleRow}>
@@ -172,27 +172,27 @@ export default function ProviderNotificationsScreen({
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FAF8F4' },
+  container: { flex: 1, backgroundColor: '#F4EFE6', overflow: 'hidden' },
   header: {
     backgroundColor: '#fff',
     borderBottomWidth: 1,
-    borderBottomColor: '#E8E4DC',
+    borderBottomColor: '#ECE6DA',
     paddingTop: 54,
     paddingHorizontal: 16,
     paddingBottom: 14,
   },
   backBtn: { marginBottom: 8 },
-  backText: { fontSize: 13, color: '#C8524A', fontWeight: '600' },
+  backText: { fontSize: 13, color: '#C4611A', fontWeight: '600' },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontFamily: 'serif', fontSize: 24, color: '#1A1A2E' },
-  markAllBtn: { paddingHorizontal: 10, paddingVertical: 4, backgroundColor: '#F4F2EE', borderRadius: 8 },
-  markAllText: { fontSize: 11, color: '#7A7A9A', fontWeight: '600' },
-  unreadCount: { fontSize: 12, color: '#7A7A9A', marginTop: 4 },
+  title: { fontFamily: 'DMSans-Medium', fontSize: 24, color: '#383A33' },
+  markAllBtn: { paddingHorizontal: 10, paddingVertical: 4, backgroundColor: '#F4EFE6', borderRadius: 8 },
+  markAllText: { fontSize: 11, color: '#7A7B74', fontWeight: '600' },
+  unreadCount: { fontSize: 12, color: '#7A7B74', marginTop: 4 },
   content: { flex: 1, padding: 16 },
   emptyState: { alignItems: 'center', paddingVertical: 80 },
   emptyIcon: { fontSize: 48, marginBottom: 16 },
-  emptyTitle: { fontFamily: 'serif', fontSize: 20, color: '#1A1A2E', marginBottom: 8 },
-  emptyDesc: { fontSize: 13, color: '#7A7A9A', textAlign: 'center', lineHeight: 20 },
+  emptyTitle: { fontFamily: 'DMSans-Medium', fontSize: 20, color: '#383A33', marginBottom: 8 },
+  emptyDesc: { fontSize: 13, color: '#7A7B74', textAlign: 'center', lineHeight: 20 },
   notifCard: {
     backgroundColor: '#fff',
     borderRadius: 14,
@@ -201,11 +201,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     borderWidth: 1,
-    borderColor: '#E8E4DC',
+    borderColor: '#ECE6DA',
   },
   notifCardUnread: {
-    borderColor: '#C8524A',
-    backgroundColor: '#FFFAF9',
+    borderColor: '#C4611A',
+    backgroundColor: '#FBEEE3',
   },
   notifIconBg: {
     width: 44,
@@ -218,13 +218,13 @@ const styles = StyleSheet.create({
   notifIcon: { fontSize: 20 },
   notifBody: { flex: 1 },
   notifTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
-  notifTitle: { fontSize: 13, fontWeight: '700', color: '#1A1A2E', flex: 1 },
-  unreadDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#C8524A' },
-  notifText: { fontSize: 12, color: '#4A4A6A', lineHeight: 18, marginBottom: 6 },
-  notifTime: { fontSize: 10, color: '#7A7A9A' },
+  notifTitle: { fontSize: 13, fontWeight: '700', color: '#383A33', flex: 1 },
+  unreadDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#C4611A' },
+  notifText: { fontSize: 12, color: '#5A5B55', lineHeight: 18, marginBottom: 6 },
+  notifTime: { fontSize: 10, color: '#7A7B74' },
   viewProfileBtn: {
     marginTop: 10,
-    backgroundColor: '#1A1A2E',
+    backgroundColor: '#383A33',
     borderRadius: 8,
     paddingVertical: 8,
     paddingHorizontal: 14,

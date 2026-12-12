@@ -41,6 +41,10 @@ import SettingsScreen from './settings'
 import CommunityScreen from './community'
 import VaccinesScreen from './vaccines'
 import PetsScreen from './pets'
+import FamilyScreen from './family'
+import PlanSandboxScreen from './plansandbox'
+import { usePlan } from '../../store/planStore'
+import { hasFeature } from '../../lib/plans'
 import LabelReaderScreen from './labelreader'
 import GroceryScreen from './grocery'
 import DoctorMessages from '../../components/DoctorMessages'
@@ -259,7 +263,7 @@ export default function PatientHome() {
   const [quickOpen, setQuickOpen] = useState(false)
   const [lifestyleStart, setLifestyleStart] = useState<LifestyleStart>(null)
   const [savedLabel, setSavedLabel] = useState<any>(null)
-  const [activePage, setActivePageRaw] = useState<'dashboard' | 'records' | 'trends' | 'lifestyle' | 'share' | 'notifications' | 'supplements' | 'caregivers' | 'caregiving' | 'messages' | 'history' | 'profile' | 'settings' | 'community' | 'vaccines' | 'pets' | 'labelreader' | 'grocery' | 'allergies' | 'kids' | 'activitylog' | 'docnote'>('dashboard')
+  const [activePage, setActivePageRaw] = useState<'dashboard' | 'records' | 'trends' | 'lifestyle' | 'share' | 'notifications' | 'supplements' | 'caregivers' | 'caregiving' | 'messages' | 'history' | 'profile' | 'settings' | 'community' | 'vaccines' | 'pets' | 'family' | 'plansandbox' | 'labelreader' | 'grocery' | 'allergies' | 'kids' | 'activitylog' | 'docnote'>('dashboard')
   // Back goes to the page you came from, not always the dashboard.
   const pageRef = useRef<typeof activePage>('dashboard')
   pageRef.current = activePage
@@ -290,6 +294,7 @@ export default function PatientHome() {
     if (pageRef.current === 'share' && skipSub.current) { goBack(); return }
     if (!(subBack.current && subBack.current())) goBack()
   }
+  const [trendsTitle, setTrendsTitle] = useState('Lab Trends')
   const [pendingNotes, setPendingNotes] = useState<any[]>([])
   const [reviewNote, setReviewNote] = useState<{ note: any; from: string } | null>(null)
   const [threadOpen, setThreadOpen] = useState(false)
@@ -298,6 +303,7 @@ export default function PatientHome() {
   const [refreshing, setRefreshing] = useState(false)
   const [selectedTest, setSelectedTest] = useState('Glucose (Fasting)')
   const [testPickerOpen, setTestPickerOpen] = useState(false)
+  const [testOptions, setTestOptions] = useState<string[]>(AVAILABLE_TESTS)
   const [unreadCount, setUnreadCount] = useState(MOCK_UNREAD_COUNT)
   const [msgNotifOpen, setMsgNotifOpen] = useState(false)
   const [caregiverInvites, setCaregiverInvites] = useState<{ link_id: string; patient_email: string; tier: string; can_chat_providers: boolean }[]>([])
@@ -344,6 +350,7 @@ export default function PatientHome() {
   const [activityData, setActivityData] = useState<{ label: string; value: number }[]>([])
   const [sleepData, setSleepData] = useState<{ label: string, value: number }[]>([])
   const [trendData, setTrendData] = useState<{ label: string, value: number }[]>([])
+  const planNow = usePlan()
   const [summary, setSummary] = useState('')
   const [openGroups, setOpenGroups] = useState<string[]>([])
   const [, setNoteTick] = useState(0)
@@ -377,6 +384,11 @@ export default function PatientHome() {
   useEffect(() => {
     if (session?.user.id) fetchDashboardData()
   }, [selectedDate, period, selectedTest])
+
+  // Labs added or deleted on Lab Trends show up as soon as you are back on the dashboard
+  useEffect(() => {
+    if (activePage === 'dashboard' && session?.user.id) fetchTrends(session.user.id)
+  }, [activePage])
 
   useEffect(() => {
     if (session?.user.id) loadOrder()
@@ -495,6 +507,18 @@ export default function PatientHome() {
   }
 
   async function fetchTrends(userId: string) {
+    // The card lists every marker you have, not a fixed few
+    const { data: names } = await supabase.from('lab_values').select('test_name').eq('patient_id', userId)
+    const list = Array.from(new Set((names ?? []).map((n: any) => n.test_name as string))).sort()
+    if (list.length > 0) {
+      setTestOptions(list)
+      if (!list.includes(selectedTest)) {
+        setSelectedTest(list.includes('LDL Cholesterol') ? 'LDL Cholesterol' : list[0])
+        return
+      }
+    } else {
+      setTestOptions(AVAILABLE_TESTS)
+    }
     const { data } = await supabase
       .from('lab_values')
       .select('value, record_date')
@@ -502,12 +526,19 @@ export default function PatientHome() {
       .eq('test_name', selectedTest)
       .order('record_date', { ascending: true })
     if (data && data.length > 0) {
-      setTrendData(data.map((row: any) => ({
+      // One point per date, like Lab Trends
+      const seenDates = new Set<string>()
+      setTrendData(data.filter((row: any) => (seenDates.has(row.record_date) ? false : (seenDates.add(row.record_date), true))).map((row: any) => ({
         label: new Date(row.record_date).toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
         value: row.value,
       })))
     } else {
       setTrendData([])
+      // Nothing for this marker: show one that has readings
+      if (list.length > 0) {
+        const pick = list.includes('LDL Cholesterol') ? 'LDL Cholesterol' : list[0]
+        if (pick !== selectedTest) setSelectedTest(pick)
+      }
     }
   }
 
@@ -784,9 +815,20 @@ export default function PatientHome() {
   }
 
   function renderLineChart(data: { label: string, value: number }[], color: string, chartW: number) {
-    if (data.length < 2) return (
+    if (data.length === 0) return (
       <View style={styles.emptyChart}>
         <Text style={styles.emptyChartText}>No data yet for this selection</Text>
+      </View>
+    )
+    // One reading so far: show it as the starting point, like Lab Trends
+    if (data.length === 1) return (
+      <View>
+        <Svg width={chartW} height={110}>
+          <Circle cx={chartW / 2} cy={52} r={6} fill="#fff" stroke={color} strokeWidth="2.5" />
+          <SvgText x={chartW / 2} y={36} textAnchor="middle" fontSize="13" fontWeight="bold" fill={color}>{data[0].value}</SvgText>
+          <SvgText x={chartW / 2} y={100} textAnchor="middle" fontSize="10" fill="#4F5048">{data[0].label}</SvgText>
+        </Svg>
+        <Text style={[styles.emptyChartText, { textAlign: 'center', marginTop: 2 }]}>First reading. A line appears with your next lab.</Text>
       </View>
     )
     const chartH = 110
@@ -1025,7 +1067,7 @@ export default function PatientHome() {
               <Text style={styles.cardTitle}>Daily Summary</Text>
               <View style={styles.aiChip}><Text style={styles.aiChipText}>AI</Text></View>
             </View>
-            <Text style={styles.summaryText}>{summary || 'Putting together your day...'}</Text>
+            <Text style={styles.summaryText}>{hasFeature(planNow, 'ai_summaries') ? (summary || 'Putting together your day...') : 'Daily, weekly and monthly summaries come with Basic and up. Upgrade to see your day put together for you.'}</Text>
           </FrostedCard>
         </ReAnimated.View>
         )
@@ -1171,7 +1213,8 @@ export default function PatientHome() {
             </View>
             {testPickerOpen && (
               <View style={styles.testDropdown}>
-                {AVAILABLE_TESTS.map(test => (
+                <ScrollView style={{ maxHeight: 280 }} nestedScrollEnabled showsVerticalScrollIndicator>
+                {testOptions.map(test => (
                   <TouchableOpacity
                     key={test}
                     style={[styles.testDropdownItem, selectedTest === test && styles.testDropdownItemActive]}
@@ -1180,6 +1223,7 @@ export default function PatientHome() {
                     <Text style={[styles.testDropdownText, selectedTest === test && styles.testDropdownTextActive]}>{test}</Text>
                   </TouchableOpacity>
                 ))}
+                </ScrollView>
               </View>
             )}
             <View style={{ marginTop: 8 }}>{renderLineChart(trendData, '#5C7340', cw - 56)}</View>
@@ -1489,6 +1533,16 @@ export default function PatientHome() {
               <Text style={styles.drawerItemText} numberOfLines={1}>Bridgette for Kids</Text>
             </TouchableOpacity>
 
+            <TouchableOpacity style={styles.drawerItem} activeOpacity={0.7} onPress={() => navigate('family')}>
+              <View style={styles.drawerIconTile}>
+                <Icon name="careteam" size={18} color="#2F4A1E" />
+              </View>
+              <Text style={styles.drawerItemText} numberOfLines={1}>Bridgette for Family</Text>
+              <View style={styles.drawerSoon}>
+                <Text style={styles.drawerSoonText}>Soon</Text>
+              </View>
+            </TouchableOpacity>
+
             <TouchableOpacity style={styles.drawerItem} activeOpacity={0.7} onPress={() => navigate('pets')}>
               <View style={styles.drawerIconTile}>
                 <Icon name="paw" size={18} color="#2F4A1E" />
@@ -1581,7 +1635,7 @@ export default function PatientHome() {
   )
   if (activePage === 'history') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={goBack}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={goBack} unread={unreadCount} title="Medical History" onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><MedicalHubScreen initialTab={histTab} onBack={goBack} onOpenTrends={() => setActivePage('trends')} onTabChange={setHistTab} onOpenCare={(n) => { pendingProfile.name = n; skipSub.current = true; setActivePage('share') }} /></View></View></SwipeBack></EmbeddedCtx.Provider>
   )
-  if (activePage === 'trends') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={goBack}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={goBack} unread={unreadCount} title="Lab Trends" onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><TrendsScreen onBack={goBack} /></View></View></SwipeBack></EmbeddedCtx.Provider>
+  if (activePage === 'trends') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={goBack}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={backSub} unread={unreadCount} title={trendsTitle} onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><TrendsScreen onBack={goBack} onTitle={setTrendsTitle} /></View></View></SwipeBack></EmbeddedCtx.Provider>
   )
   if (activePage === 'lifestyle') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={goBack}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={goBack} unread={unreadCount} title="Lifestyle Log" onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><LifestyleScreen key={JSON.stringify(lifestyleStart)} onBack={() => { setLifestyleStart(null); setActivePage('dashboard') }} initialAdd={lifestyleStart} /></View></View></SwipeBack></EmbeddedCtx.Provider>
   )
@@ -1620,6 +1674,10 @@ export default function PatientHome() {
   if (activePage === 'activitylog') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={goBack}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={goBack} unread={unreadCount} title="Activity log" onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><ActivityLogScreen onBack={goBack} /></View></View></SwipeBack></EmbeddedCtx.Provider>)
   if (activePage === 'kids') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={backSub}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={backSub} unread={unreadCount} title={kidsTitle} onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><KidsScreen onBack={goBack} onTitle={setKidsTitle} /></View></View></SwipeBack></EmbeddedCtx.Provider>)
   if (activePage === 'pets') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={goBack}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={goBack} unread={unreadCount} title="Bridgette for Pets" onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><PetsScreen onBack={goBack} /></View></View></SwipeBack></EmbeddedCtx.Provider>
+  )
+  if (activePage === 'family') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={goBack}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={goBack} unread={unreadCount} title="Bridgette for Family" onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><FamilyScreen onBack={goBack} /></View></View></SwipeBack></EmbeddedCtx.Provider>
+  )
+  if (activePage === 'plansandbox') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={goBack}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={goBack} unread={unreadCount} title="Plan sandbox" onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><PlanSandboxScreen onBack={goBack} /></View></View></SwipeBack></EmbeddedCtx.Provider>
   )
   if (activePage === 'caregivers') return (<EmbeddedCtx.Provider value={true}><SwipeBack onBack={goBack}><View style={{ flex: 1 }}><ScreenBackground /><PatientTopBar onMenu={() => { setActivePage('dashboard'); setTimeout(openDrawer, 50) }} onBack={goBack} unread={unreadCount} title="Caregivers" onBell={() => setActivePage('notifications')} onAvatar={() => setActivePage('profile')} /><View style={{ flex: 1 }}><CaregiversScreen onBack={goBack} /></View></View></SwipeBack></EmbeddedCtx.Provider>
   )
