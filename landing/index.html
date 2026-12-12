@@ -174,6 +174,34 @@ header nav a:not(.btn){color:#fff}
 <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#BFD3A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M14 19c0-2.4 1.6-4 3.5-4S21 16.6 21 19"/></svg>Share with your care team</div>
 </div>
 
+<!-- WAITLIST -->
+<section class="blk" id="join"><div class="w"><div class="wl">
+<div class="tx">
+<div class="slots"><b>50</b><span>Founding Tester slots in this cohort</span></div>
+<h2>Be one of the first Bridgette patients.</h2>
+<p>Founding testers get 3 months of Premium free, then 33% off any plan for life. We review every application personally.</p>
+<a class="u" href="/founding-testers.html">Apply to the Founding Testers Program</a>
+</div>
+<div class="card" id="waitlist">
+<div id="form-wrap">
+<h3>Be the first to know.</h3>
+<p>Join the waitlist. We'll reach out when you're in.</p>
+<form id="waitlist-form" novalidate>
+<div class="ff"><label for="name">Full name</label><input type="text" id="name" placeholder="Juan dela Cruz" required minlength="2" maxlength="100" autocomplete="name"></div>
+<div class="ff"><label for="email">Email address</label><input type="email" id="email" placeholder="juan@email.com" required maxlength="254" autocomplete="email"><p class="hint">Please use your real email. This is where we'll send your launch invite and updates.</p></div>
+<div class="ff"><label for="role">I am joining as</label><select id="role" required><option value="" disabled selected>Choose one</option><option value="patient">A patient or family member</option><option value="provider-md">A doctor (MD)</option><option value="provider-nonmd">Another care provider (nutritionist, coach, therapist, etc.)</option></select></div>
+<div class="ff" id="specialty-field" style="display:none"><label for="specialty">What is your specialty or practice?</label><input type="text" id="specialty" placeholder="e.g. Cardiology, Endocrinology, Nutritionist" maxlength="120"></div>
+<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+<button type="submit" class="submit" id="submit-btn">Join the waitlist</button>
+<p class="consent">By joining, you agree that Bridgette Health Inc. may store your name and email to contact you about the waitlist. See our <a href="/privacy.html">Privacy Notice</a>.</p>
+<div class="err" id="form-error" role="alert"></div>
+<div class="ph" id="provider-hint">Want to see what Bridgette can do for your practice? <a href="https://provider.bridgette.com.ph/">Visit the provider site</a></div>
+</form>
+</div>
+<div class="ok" id="form-success"><h3>You're on the list.</h3><p>We'll reach out to you soon. Salamat!</p><p>While you wait, follow us for launch updates:<br><a href="https://instagram.com/bridgette.app">@bridgette.app</a> &nbsp; <a href="https://instagram.com/bridgette.careteam">@bridgette.careteam</a></p></div>
+</div>
+</div></div></section>
+
 <!-- PROBLEM -->
 <section class="blk"><div class="w">
 <h2>Your health story is scattered across too many places.</h2>
@@ -251,34 +279,6 @@ header nav a:not(.btn){color:#fff}
 <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#BFD3A5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Your data is de-identified before it goes to any AI.</span></li>
 <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#BFD3A5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Your doctor reviews any consultation note before it reaches you.</span></li>
 </ul></div></div></section>
-
-<!-- WAITLIST -->
-<section class="blk" id="join"><div class="w"><div class="wl">
-<div class="tx">
-<div class="slots"><b>50</b><span>Founding Tester slots in this cohort</span></div>
-<h2>Be one of the first Bridgette patients.</h2>
-<p>Founding testers get 3 months of Premium free, then 33% off any plan for life. We review every application personally.</p>
-<a class="u" href="/founding-testers.html">Apply to the Founding Testers Program</a>
-</div>
-<div class="card" id="waitlist">
-<div id="form-wrap">
-<h3>Be the first to know.</h3>
-<p>Join the waitlist. We'll reach out when you're in.</p>
-<form id="waitlist-form" novalidate>
-<div class="ff"><label for="name">Full name</label><input type="text" id="name" placeholder="Juan dela Cruz" required minlength="2" maxlength="100" autocomplete="name"></div>
-<div class="ff"><label for="email">Email address</label><input type="email" id="email" placeholder="juan@email.com" required maxlength="254" autocomplete="email"><p class="hint">Please use your real email. This is where we'll send your launch invite and updates.</p></div>
-<div class="ff"><label for="role">I am joining as</label><select id="role" required><option value="" disabled selected>Choose one</option><option value="patient">A patient or family member</option><option value="provider-md">A doctor (MD)</option><option value="provider-nonmd">Another care provider (nutritionist, coach, therapist, etc.)</option></select></div>
-<div class="ff" id="specialty-field" style="display:none"><label for="specialty">What is your specialty or practice?</label><input type="text" id="specialty" placeholder="e.g. Cardiology, Endocrinology, Nutritionist" maxlength="120"></div>
-<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
-<button type="submit" class="submit" id="submit-btn">Join the waitlist</button>
-<p class="consent">By joining, you agree that Bridgette Health Inc. may store your name and email to contact you about the waitlist. See our <a href="/privacy.html">Privacy Notice</a>.</p>
-<div class="err" id="form-error" role="alert"></div>
-<div class="ph" id="provider-hint">Want to see what Bridgette can do for your practice? <a href="https://provider.bridgette.com.ph/">Visit the provider site</a></div>
-</form>
-</div>
-<div class="ok" id="form-success"><h3>You're on the list.</h3><p>We'll reach out to you soon. Salamat!</p><p>While you wait, follow us for launch updates:<br><a href="https://instagram.com/bridgette.app">@bridgette.app</a> &nbsp; <a href="https://instagram.com/bridgette.careteam">@bridgette.careteam</a></p></div>
-</div>
-</div></div></section>
 
 <!-- PROVIDERS -->
 <section class="sec pad r" style="--img:url(assets/clinic.jpg);--pos:center 35%"><div class="w" style="width:100%"><div class="in">
