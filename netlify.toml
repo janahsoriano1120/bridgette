@@ -1,4 +1,9 @@
+# Web beta (Expo for Web). To deploy the beta, copy this over netlify.toml on a separate Netlify site.
 [build]
-  base = "landing"
-  publish = "."
-  command = "echo 'no build needed'"
+  command = "npx expo export --platform web"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
