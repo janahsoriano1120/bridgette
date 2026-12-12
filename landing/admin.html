@@ -398,6 +398,13 @@ tbody tr.row:hover{background:#F8F7F2}
 .pfC .pcard2+.pcard2,.pfR .pnav{border:1px solid #BFD0A8;border-top:1px solid #BFD0A8;box-shadow:none}
 .pfC .pcard2+.pcard2 .ptitle{border-bottom:1px solid #DDE6CF}
 .pfR .pnb{color:#5C7340}
+
+.tplgrid{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.tplgrid{grid-template-columns:1fr}}
+.tplhd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #E6E8E1}
+.tplrow{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #EEF0E9;padding:12px 16px}
+.tplrow span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tplrow:hover{background:#F6F9F1}.tplrow.on{background:#EAF0E2}
 </style>
 </head>
 <body>
@@ -428,6 +435,8 @@ tbody tr.row:hover{background:#F8F7F2}
       <button class="tab nav" data-tab="users" data-title="Users and plans"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.7 2.7 2.3 3 5.2"/></svg><span>Users and plans</span></button>
       <button class="tab nav" data-tab="audit" data-title="Plan history"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>Plan history</span></button>
       <button class="tab nav" data-tab="pay" data-title="Payments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg><span>Payments</span></button>
+          <div class="grp">Outreach</div>
+      <button class="tab nav" data-tab="tpl" data-title="Email templates"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email templates</button>
     </nav>
     <div class="sidefoot"><span id="whoEmail"></span><button class="signout" id="outBtn">Sign out</button></div>
   </aside>
@@ -504,6 +513,10 @@ tbody tr.row:hover{background:#F8F7F2}
       <div id="appsOut"></div>
     </section>
 
+    <section id="paneTpl" class="hide">
+      <div class="tplgrid"><div class="card" style="padding:0"><div class="tplhd"><b>Saved templates</b><button class="btn sm" id="tplNew">New template</button></div><div id="tplList"></div></div>
+      <div class="card" id="tplEd"></div></div>
+    </section>
     <section id="paneWait" class="hide">
       <div class="stats" id="wstats"></div>
       <div class="tools">
@@ -565,7 +578,7 @@ function startIdle(){const r=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{sign
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
-  [['board','paneBoard'],['over','paneOver'],['users','paneUsers'],['apps','paneApps'],['wait','paneWait'],['audit','paneAudit'],['pay','paneMoney']].forEach(x=>$(x[1]).classList.toggle('hide',t.dataset.tab!==x[0]));}));
+  [['board','paneBoard'],['over','paneOver'],['users','paneUsers'],['apps','paneApps'],['wait','paneWait'],['audit','paneAudit'],['pay','paneMoney'],['tpl','paneTpl']].forEach(x=>$(x[1]).classList.toggle('hide',t.dataset.tab!==x[0]));}));
 
 /* ---------- applications ---------- */
 async function loadApps(){
@@ -827,7 +840,7 @@ const peso=n=>'&#8369;'+Number(n).toLocaleString('en-PH');
 const myEmail=()=>$('whoEmail').textContent||'admin';
 const empty=t=>'<div class="empty">'+esc(t)+'</div>';
 
-async function loadAll(){await Promise.all([loadApps(),loadWait(),loadPlans(),loadStages(),loadPayments(),loadInvites(),loadTickets()]);buildPeople();renderBoard();renderOver();renderPayTab();}
+async function loadAll(){await Promise.all([loadApps(),loadWait(),loadPlans(),loadStages(),loadPayments(),loadInvites(),loadTickets(),loadTemplates()]);buildPeople();renderBoard();renderOver();renderPayTab();renderTpl();}
 async function loadStages(){
   const st=await db.from('crm_stages').select('*').order('position');
   if(st.error){crmOk=false;return;}
@@ -1209,7 +1222,7 @@ function openInvite(prefill,kind,back){
    '<p class="sub" style="margin:0 0 12px">You write the email. Nothing is filled in for you. It goes out from hello@bridgette.com.ph, one email per person, and replies come to you.</p>'+
    '<div class="f"><label for="ivTo">Who (one per line: Name, email)</label><textarea id="ivTo" rows="4" placeholder="Ana Cruz, ana@example.com">'+esc(pre)+'</textarea></div>'+
    '<div class="form2"><div><label for="ivKind">The button links to</label><select id="ivKind">'+Object.keys(INV_KIND).map(k=>'<option value="'+k+'"'+(k===kind?' selected':'')+'>'+INV_KIND[k]+' page</option>').join('')+'</select><div class="sub" id="ivLink" style="margin-top:4px"></div></div>'+
-   '<div><label for="ivTpl">Start from a template (optional)</label><select id="ivTpl"><option value="">Blank</option>'+Object.keys(INV_KIND).map(k=>'<option value="'+k+'">'+INV_KIND[k]+' starter</option>').join('')+'</select></div></div>'+
+   '<div><label for="ivTpl">Start from a template (optional)</label><select id="ivTpl"><option value="">Blank</option>'+Object.keys(INV_KIND).map(k=>'<option value="'+k+'">'+INV_KIND[k]+' starter</option>').join('')+(tpls.length?'<optgroup label="My saved templates">'+tpls.map(t=>'<option value="t:'+t.id+'">'+esc(t.name)+'</option>').join('')+'</optgroup>':'')+'</select></div></div>'+
    '<div class="f" style="margin-top:12px"><label for="ivSubj">Subject</label><input type="text" id="ivSubj" maxlength="150"></div>'+
    '<div class="f"><label for="ivMsg">Message</label><textarea id="ivMsg" rows="8" placeholder="Write your message. Leave a blank line between paragraphs. Use {first_name} to greet each person by name."></textarea></div>'+
    '<div class="form2"><div><label for="ivBtn">Button text (optional)</label><input type="text" id="ivBtn" maxlength="60" placeholder="Leave empty to show the plain link"></div>'+
@@ -1220,9 +1233,9 @@ function openInvite(prefill,kind,back){
   const done=()=>{closeDrawer();if(back)back();};
   $('ov').addEventListener('click',done);$('ivCancel').addEventListener('click',done);
   const link=()=>{$('ivLink').textContent=INV_LINK[$('ivKind').value];};link();$('ivKind').addEventListener('change',link);
-  $('ivTpl').addEventListener('change',e=>{const t=INV_TPL[e.target.value];if(!t)return;
+  $('ivTpl').addEventListener('change',e=>{const sv=String(e.target.value).startsWith('t:')?tpls.find(x=>'t:'+x.id===e.target.value):null;const t=sv?{subject:sv.subject,message:sv.body,button:sv.button_text||''}:INV_TPL[e.target.value];if(!t)return;
     if(($('ivSubj').value||$('ivMsg').value.trim())&&!confirm('Replace what you have written with the starter?')){e.target.value='';return;}
-    $('ivSubj').value=t.subject;$('ivMsg').value=t.message;$('ivBtn').value=t.button;$('ivKind').value=e.target.value;link();});
+    $('ivSubj').value=t.subject;$('ivMsg').value=t.message;$('ivBtn').value=t.button;$('ivKind').value=sv?sv.kind:e.target.value;link();});
   $('ivSend').addEventListener('click',async()=>{
     const {out,bad}=parseRecipients($('ivTo').value);
     if(!out.length){toast('Add at least one email');return;}
@@ -1244,6 +1257,34 @@ function openInvite(prefill,kind,back){
     await loadInvites();buildPeople();renderBoard();
   });
 }
+
+let tpls=[],tplOk=false,tplSel=null;
+async function loadTemplates(){const r=await db.from('email_templates').select('*').order('updated_at',{ascending:false});tplOk=!r.error;tpls=r.error?[]:(r.data||[]);}
+function renderTpl(){
+  if(!$('tplList'))return;
+  if(!tplOk){$('tplList').innerHTML='<div class="sub" style="padding:16px">Templates are not set up yet. Run supabase/admin_templates.sql in the Supabase SQL Editor, then refresh.</div>';$('tplEd').innerHTML='';$('tplNew').disabled=true;return;}
+  $('tplNew').disabled=false;
+  $('tplList').innerHTML=tpls.length?tpls.map(t=>'<button class="tplrow'+(String(t.id)===String(tplSel)?' on':'')+'" data-id="'+t.id+'"><b>'+esc(t.name)+'</b><span class="sub">'+esc(INV_KIND[t.kind]||t.kind)+' | '+esc(t.subject)+'</span></button>').join(''):'<div class="sub" style="padding:16px">No templates yet. Click New template to write your first one.</div>';
+  $('tplList').querySelectorAll('.tplrow').forEach(b=>b.addEventListener('click',()=>{tplSel=b.dataset.id;renderTpl();}));
+  const t=tplSel==='new'?{id:'',name:'',kind:'patient',subject:'',body:'',button_text:''}:tpls.find(x=>String(x.id)===String(tplSel));
+  if(!t){$('tplEd').innerHTML='<div class="sub">Pick a template on the left to edit it, or create a new one.</div>';return;}
+  $('tplEd').innerHTML='<h3 style="margin:0 0 12px">'+(t.id?'Edit template':'New template')+'</h3>'+
+   '<div class="form2"><div><label for="tName">Template name (only you see this)</label><input type="text" id="tName" maxlength="80" value="'+esc(t.name)+'"></div>'+
+   '<div><label for="tKind">The button links to</label><select id="tKind">'+Object.keys(INV_KIND).map(k=>'<option value="'+k+'"'+(k===t.kind?' selected':'')+'>'+INV_KIND[k]+' page</option>').join('')+'</select></div></div>'+
+   '<div class="f" style="margin-top:12px"><label for="tSubj">Subject</label><input type="text" id="tSubj" maxlength="150" value="'+esc(t.subject)+'"></div>'+
+   '<div class="f"><label for="tBody">Message</label><textarea id="tBody" rows="10" placeholder="Write the email. Leave a blank line between paragraphs. Use {first_name} to greet each person by name.">'+esc(t.body)+'</textarea></div>'+
+   '<div class="f"><label for="tBtn">Button text (optional)</label><input type="text" id="tBtn" maxlength="60" value="'+esc(t.button_text||'')+'" placeholder="Leave empty to show the plain link"></div>'+
+   '<p class="sub">Bridgette adds the logo and a footer with your address and a line saying they can reply "stop". Write English only.</p>'+
+   '<div class="acts" style="margin-top:10px">'+(t.id?'<button class="btn ghost sm" id="tDel" style="color:#B5451B">Delete</button>':'')+'<span style="flex:1"></span><button class="btn ghost sm" id="tUse">Use in an invitation</button><button class="btn sm" id="tSave">Save template</button></div>';
+  const read=()=>({name:$('tName').value.trim(),kind:$('tKind').value,subject:$('tSubj').value.trim(),body:$('tBody').value.trim(),button_text:$('tBtn').value.trim()||null});
+  $('tSave').addEventListener('click',async()=>{const v=read();if(!v.name||!v.subject||!v.body){toast('Add a name, subject and message');return;}
+    const r=t.id?await db.from('email_templates').update({...v,updated_at:new Date().toISOString()}).eq('id',t.id).select().single():await db.from('email_templates').insert({...v,created_by:myEmail()}).select().single();
+    if(r.error){toast('Could not save: '+r.error.message);return;}tplSel=r.data.id;await loadTemplates();renderTpl();toast('Template saved');});
+  if($('tDel'))$('tDel').addEventListener('click',async()=>{if(!confirm('Delete the template "'+t.name+'"? This cannot be undone.'))return;
+    const r=await db.from('email_templates').delete().eq('id',t.id);if(r.error){toast('Could not delete: '+r.error.message);return;}tplSel=null;await loadTemplates();renderTpl();toast('Template deleted');});
+  $('tUse').addEventListener('click',()=>{const v=read();openInvite([],v.kind,()=>{});setTimeout(()=>{$('ivSubj').value=v.subject;$('ivMsg').value=v.body;$('ivBtn').value=v.button_text||'';},0);});
+}
+$('tplNew').addEventListener('click',()=>{tplSel='new';renderTpl();});
 $('inviteBtn').addEventListener('click',()=>openInvite([],'founding_tester'));
 </script>
 </body>
