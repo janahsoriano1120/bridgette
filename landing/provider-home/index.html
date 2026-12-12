@@ -73,7 +73,7 @@ footer{background:var(--fo);color:#AEB9A0;font-size:14px;padding:0 28px 34px}foo
 .bento{padding-top:84px}.bento h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;max-width:680px;margin:0 0 36px}
 .grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(2,minmax(280px,1fr));gap:18px}
 .tile{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;color:#fff;display:flex;align-items:flex-end;background:#24402B var(--img) var(--pos,center)/cover no-repeat}
-.tile.big{grid-row:span 2;min-height:560px}
+.tile.big{grid-row:span 2;min-height:560px}.grid{grid-template-rows:300px 440px}
 .tile::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,56,33,.94) 0,rgba(22,56,33,.78) 38%,rgba(22,56,33,0) 72%);z-index:-1}
 .tile .tx{padding:30px;max-width:520px}.tile h3{font-size:clamp(22px,2.2vw,30px);line-height:1.15;margin-bottom:8px}.tile p{margin:0;color:#DCE6D0;font-size:15.5px}.tile p b{color:#fff}
 .demo{padding:90px 0;margin-top:90px;text-align:center}.demo h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:12px}.demo p{color:#DCE6D0;font-size:18px;max-width:520px;margin:0 auto 26px}.demo .cta{justify-content:center}.demo .btn{background:#fff;border-color:#fff;color:var(--fo)}
@@ -128,7 +128,7 @@ footer{background:var(--fo)}
 <div class="grid">
 <article class="tile big" style="--img:url(/provider-home/clinic.jpg);--pos:20% center"><div class="tx"><h3>One page. The whole picture, in the room.</h3><p>Open your patient's record on your laptop while they sit across from you. Labs, medications and logs, already organized.</p></div></article>
 <article class="tile" style="--img:url(/provider-home/phone-full.jpg);--pos:70% 8%"><div class="tx"><h3>Your patient sends their story. You open it.</h3><p><b>Share link</b> works for any provider. <b>Live connection</b> adds two-way messages on a paid plan.</p></div></article>
-<article class="tile" style="--img:url(/provider-home/office.jpg);--pos:40% center"><div class="tx"><h3>Shown the way the lab printed it.</h3><p>Results sit next to the report's own ranges. Bridgette organizes what the patient shared. It does not interpret it.</p></div></article>
+<article class="tile" style="--img:url(/provider-home/office-trend.jpg);--pos:center top;--fade:1"><div class="tx"><h3>Shown the way the lab printed it.</h3><p>Each result sits next to the range on the lab report, as a trend over time. Bridgette organizes it. It does not interpret it.</p></div></article>
 </div></section></div>
 
 <div class="bg blurx" style="--img:url(/provider-home/office.jpg);--b:7px;--o1:.74;--o2:.66"><section class="trends w" id="trends"><div class="th"><h2>From a lab upload to a trend on your dashboard.</h2><p>Your patient adds their lab reports to Bridgette. AI reads the values, and every result arrives as a trend you can check against the original.</p></div>
