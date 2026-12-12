@@ -1570,10 +1570,10 @@ function install(){
   document.title='Bridgette for providers';
 }
 async function ensureProv(sb,u){
-  const have=(await sb.from('profiles').select('role').eq('id',u.id).maybeSingle()).data;if(have)return have;
-  const m=u.user_metadata||{};if(m.role!=='provider')return null;
+  const have=(await sb.from('profiles').select('role,user_code').eq('id',u.id).maybeSingle()).data;
+  const m=u.user_metadata||{};if(have&&(have.role==='provider'||m.role!=='provider'))return have;if(m.role!=='provider')return null;
   const ini=(m.full_name||'').trim().split(/\s+/).filter(Boolean);const f=(ini[0]||'X')[0],l=ini.length>1?ini[ini.length-1][0]:((ini[0]||'XX')[1]||'X');
-  for(let i=0;i<5;i++){const code=(f+l).toUpperCase()+Math.floor(10000+Math.random()*90000);
+  for(let i=0;i<5;i++){const code=(have&&have.user_code)||(f+l).toUpperCase()+Math.floor(10000+Math.random()*90000);
     const r=await sb.from('profiles').upsert({id:u.id,full_name:m.full_name||null,email:u.email,user_code:code,role:'provider',specialty:m.specialty||null,sub_specialty:m.sub_specialty||null,clinic:m.clinic||null,additional_clinics:m.additional_clinics||null,offers_telemedicine:m.offers_telemedicine==null?null:m.offers_telemedicine,prc_number:m.prc_number||null});
     if(!r.error)return {role:'provider'};if(!/duplicate|23505/i.test(r.error.message||''))return null;}
   return null;}
