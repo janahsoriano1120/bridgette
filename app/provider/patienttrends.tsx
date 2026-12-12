@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 import Svg, { Path, Circle, Text as SvgText, Defs, LinearGradient, Stop } from 'react-native-svg'
 import { supabase } from '../../lib/supabase'
+import ScreenBackground from '../../components/ScreenBackground'
 
 const SCREEN_WIDTH = Dimensions.get('window').width
 
@@ -103,7 +104,7 @@ export default function PatientTrendsScreen({ patientId, patientName, onBack }: 
     const latest = series.points[series.points.length - 1]
     const prev = series.points[series.points.length - 2]
     const isImproving = latest.value <= prev.value
-    const color = isImproving ? '#3D7A5E' : '#C8524A'
+    const color = isImproving ? '#5C7340' : '#C4611A'
 
     const refY = series.reference_high ? toY(series.reference_high) : null
 
@@ -119,7 +120,7 @@ export default function PatientTrendsScreen({ patientId, patientName, onBack }: 
           {refY && (
             <Path
               d={`M${padLeft},${refY} L${chartW - padRight},${refY}`}
-              stroke="#3D7A5E"
+              stroke="#5C7340"
               strokeWidth="1"
               strokeDasharray="4,3"
               opacity="0.5"
@@ -131,7 +132,7 @@ export default function PatientTrendsScreen({ patientId, patientName, onBack }: 
             <View key={i}>
               <Circle cx={toX(i)} cy={toY(d.value)} r={5} fill="#fff" stroke={color} strokeWidth="2.5" />
               <SvgText x={toX(i)} y={toY(d.value) - 10} textAnchor="middle" fontSize="10" fontWeight="bold" fill={color}>{d.value}</SvgText>
-              <SvgText x={toX(i)} y={chartH - 4} textAnchor="middle" fontSize="8" fill="#7A7A9A">{d.label}</SvgText>
+              <SvgText x={toX(i)} y={chartH - 4} textAnchor="middle" fontSize="8" fill="#7A7B74">{d.label}</SvgText>
             </View>
           ))}
         </Svg>
@@ -146,6 +147,7 @@ export default function PatientTrendsScreen({ patientId, patientName, onBack }: 
 
   return (
     <View style={styles.container}>
+      <ScreenBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack} style={styles.backBtn}>
           <Text style={styles.backText}>← Back</Text>
@@ -156,7 +158,7 @@ export default function PatientTrendsScreen({ patientId, patientName, onBack }: 
 
       {/* Clinical story */}
       <View style={styles.storyBanner}>
-        <Text style={styles.storyTitle}>📖 Clinical Summary</Text>
+        <Text style={styles.storyTitle}>Clinical Summary</Text>
         <Text style={styles.storyText}>
           Started Diane-35 in April 2025 for hormonal acne. Lipid markers worsened over 9 months. Stopped the pill and changed diet in January 2026. Cholesterol improving but still above target.
         </Text>
@@ -165,12 +167,12 @@ export default function PatientTrendsScreen({ patientId, patientName, onBack }: 
       {/* Milestones */}
       <View style={styles.milestoneRow}>
         <View style={styles.milestone}>
-          <View style={[styles.milestoneDot, { backgroundColor: '#9B59B6' }]} />
-          <Text style={styles.milestoneText}>💊 Diane-35 started Apr 2025</Text>
+          <View style={[styles.milestoneDot, { backgroundColor: '#6B7FA3' }]} />
+          <Text style={styles.milestoneText}>Diane-35 started Apr 2025</Text>
         </View>
         <View style={styles.milestone}>
-          <View style={[styles.milestoneDot, { backgroundColor: '#3D7A5E' }]} />
-          <Text style={styles.milestoneText}>🥗 Off pill + diet Jan 2026</Text>
+          <View style={[styles.milestoneDot, { backgroundColor: '#5C7340' }]} />
+          <Text style={styles.milestoneText}>Off pill + diet Jan 2026</Text>
         </View>
       </View>
 
@@ -265,7 +267,7 @@ export default function PatientTrendsScreen({ patientId, patientName, onBack }: 
                       <Text style={styles.summaryUnit}>{series.unit}</Text>
                     </View>
                     <View style={[styles.summaryFlag, isFlagged ? styles.summaryFlagBad : styles.summaryFlagGood]}>
-                      <Text style={styles.summaryFlagText}>{isFlagged ? '⚠' : '✓'}</Text>
+                      <Text style={styles.summaryFlagText}>{isFlagged ? '!' : '✓'}</Text>
                     </View>
                   </TouchableOpacity>
                 )
@@ -285,34 +287,34 @@ export default function PatientTrendsScreen({ patientId, patientName, onBack }: 
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FAF8F4' },
+  container: { flex: 1, backgroundColor: '#F4EFE6', overflow: 'hidden' },
   header: {
     backgroundColor: '#fff',
     borderBottomWidth: 1,
-    borderBottomColor: '#E8E4DC',
+    borderBottomColor: '#ECE6DA',
     paddingTop: 60,
     paddingBottom: 14,
     paddingHorizontal: 24,
   },
   backBtn: { marginBottom: 10 },
-  backText: { fontSize: 15, color: '#C8524A', fontWeight: '600' },
-  title: { fontFamily: 'serif', fontSize: 22, color: '#1A1A2E', marginBottom: 2 },
-  subtitle: { fontSize: 13, color: '#7A7A9A' },
+  backText: { fontSize: 15, color: '#C4611A', fontWeight: '600' },
+  title: { fontFamily: 'DMSans-Medium', fontSize: 22, color: '#383A33', marginBottom: 2 },
+  subtitle: { fontSize: 13, color: '#7A7B74' },
   storyBanner: {
     margin: 16,
     marginBottom: 8,
-    backgroundColor: '#F3EFFA',
+    backgroundColor: '#E8EDF5',
     borderRadius: 12,
     padding: 14,
     borderLeftWidth: 3,
-    borderLeftColor: '#9B59B6',
+    borderLeftColor: '#6B7FA3',
   },
-  storyTitle: { fontSize: 12, fontWeight: '700', color: '#6B4FA0', marginBottom: 5 },
-  storyText: { fontSize: 12, color: '#4A3A6A', lineHeight: 18 },
+  storyTitle: { fontSize: 12, fontWeight: '700', color: '#6B7FA3', marginBottom: 5 },
+  storyText: { fontSize: 12, color: '#3F4F6B', lineHeight: 18 },
   milestoneRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: 16, marginBottom: 4 },
   milestone: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   milestoneDot: { width: 8, height: 8, borderRadius: 4 },
-  milestoneText: { fontSize: 11, color: '#7A7A9A' },
+  milestoneText: { fontSize: 11, color: '#7A7B74' },
   selectorContent: { paddingHorizontal: 16, gap: 8, paddingVertical: 10 },
   selectorChip: {
     flexDirection: 'row',
@@ -323,47 +325,47 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#E8E4DC',
+    borderColor: '#ECE6DA',
   },
-  selectorChipActive: { backgroundColor: '#1A1A2E', borderColor: '#1A1A2E' },
+  selectorChipActive: { backgroundColor: '#383A33', borderColor: '#383A33' },
   selectorChipFlagged: { borderColor: '#E8B96A', backgroundColor: '#FDF3E3' },
-  selectorChipText: { fontSize: 12, fontWeight: '600', color: '#7A7A9A' },
+  selectorChipText: { fontSize: 12, fontWeight: '600', color: '#7A7B74' },
   selectorChipTextActive: { color: '#fff' },
   selectorTrend: { fontSize: 13, fontWeight: '700' },
-  trendGood: { color: '#3D7A5E' },
-  trendBad: { color: '#C8524A' },
+  trendGood: { color: '#5C7340' },
+  trendBad: { color: '#C4611A' },
   content: { flex: 1, padding: 16 },
-  loadingText: { fontSize: 13, color: '#7A7A9A', textAlign: 'center', marginTop: 40 },
+  loadingText: { fontSize: 13, color: '#7A7B74', textAlign: 'center', marginTop: 40 },
   emptyChart: { height: 60, alignItems: 'center', justifyContent: 'center' },
-  emptyChartText: { fontSize: 12, color: '#7A7A9A', fontStyle: 'italic' },
+  emptyChartText: { fontSize: 12, color: '#7A7B74', fontStyle: 'italic' },
   chartCard: {
     backgroundColor: '#fff',
     borderRadius: 14,
     padding: 16,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#E8E4DC',
+    borderColor: '#ECE6DA',
   },
   chartHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 },
-  chartTitle: { fontFamily: 'serif', fontSize: 16, color: '#1A1A2E', flex: 1 },
+  chartTitle: { fontFamily: 'DMSans-Medium', fontSize: 16, color: '#383A33', flex: 1 },
   chartLatest: { flexDirection: 'row', alignItems: 'baseline' },
-  chartLatestVal: { fontSize: 22, fontWeight: '700', color: '#C8524A' },
-  chartLatestUnit: { fontSize: 12, color: '#7A7A9A' },
-  chartSub: { fontSize: 11, color: '#7A7A9A', marginBottom: 4 },
-  refNote: { fontSize: 11, color: '#3D7A5E', marginTop: 4 },
+  chartLatestVal: { fontSize: 22, fontWeight: '700', color: '#C4611A' },
+  chartLatestUnit: { fontSize: 12, color: '#7A7B74' },
+  chartSub: { fontSize: 11, color: '#7A7B74', marginBottom: 4 },
+  refNote: { fontSize: 11, color: '#5C7340', marginTop: 4 },
   summaryCard: {
     backgroundColor: '#fff',
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#E8E4DC',
+    borderColor: '#ECE6DA',
   },
   summaryTitle: {
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 1,
     textTransform: 'uppercase',
-    color: '#7A7A9A',
+    color: '#7A7B74',
     marginBottom: 12,
   },
   summaryRow: {
@@ -374,14 +376,14 @@ const styles = StyleSheet.create({
     borderBottomColor: '#F0EDE8',
   },
   summaryLeft: { flex: 1 },
-  summaryName: { fontSize: 13, fontWeight: '500', color: '#1A1A2E', marginBottom: 2 },
-  summaryChange: { fontSize: 11, color: '#7A7A9A' },
+  summaryName: { fontSize: 13, fontWeight: '500', color: '#383A33', marginBottom: 2 },
+  summaryChange: { fontSize: 11, color: '#7A7B74' },
   summaryRight: { alignItems: 'flex-end', marginRight: 10 },
-  summaryVal: { fontSize: 15, fontWeight: '700', color: '#1A1A2E' },
-  summaryValFlagged: { color: '#C8524A' },
-  summaryUnit: { fontSize: 10, color: '#7A7A9A' },
+  summaryVal: { fontSize: 15, fontWeight: '700', color: '#383A33' },
+  summaryValFlagged: { color: '#C4611A' },
+  summaryUnit: { fontSize: 10, color: '#7A7B74' },
   summaryFlag: { width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   summaryFlagBad: { backgroundColor: '#FDF3E3' },
-  summaryFlagGood: { backgroundColor: '#EAF4EE' },
+  summaryFlagGood: { backgroundColor: '#E9F0DE' },
   summaryFlagText: { fontSize: 12 },
 })

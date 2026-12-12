@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { EmbeddedCtx } from '../../lib/embedded'
 import { useState, useEffect } from 'react'
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native'
 import { supabase } from '../../lib/supabase'
@@ -21,6 +23,7 @@ function outOfRange(r: Lab) {
 }
 
 export default function CaregivingScreen({ onBack }: { onBack: () => void }) {
+  const embedded = useContext(EmbeddedCtx)
   const session = useAuthStore((state) => state.session)
   const profile = useAuthStore((state) => state.profile)
   const [patients, setPatients] = useState<Patient[]>([])
@@ -73,7 +76,7 @@ export default function CaregivingScreen({ onBack }: { onBack: () => void }) {
       <View style={styles.container}>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => setSelected(null)} style={styles.backBtn}>
-            <Icon name="back" size={22} color="#3D3229" />
+            <Icon name="back" size={22} color="#383A33" />
           </TouchableOpacity>
           <View style={{ flex: 1 }}>
             <Text style={styles.title} numberOfLines={1}>{selected.patient_email}</Text>
@@ -84,7 +87,7 @@ export default function CaregivingScreen({ onBack }: { onBack: () => void }) {
 
         <ScrollView style={styles.content} contentContainerStyle={{ paddingBottom: 60 }}>
           <View style={styles.readOnlyNote}>
-            <Icon name="back" size={14} color="#8A7E72" />
+            <Icon name="back" size={14} color="#4F5048" />
             <Text style={styles.readOnlyNoteText}>Read only. You can see this record but not change it.</Text>
           </View>
 
@@ -125,11 +128,11 @@ export default function CaregivingScreen({ onBack }: { onBack: () => void }) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={onBack} style={styles.backBtn}>
-          <Icon name="back" size={22} color="#3D3229" />
+        <TouchableOpacity onPress={onBack} style={[styles.backBtn, embedded && { display: 'none' }]}>
+          <Icon name="back" size={22} color="#383A33" />
         </TouchableOpacity>
         <View style={{ flex: 1 }}>
-          <Text style={styles.title}>People you care for</Text>
+          <Text style={[styles.title, embedded && { display: 'none' }]}>People you care for</Text>
           <Text style={styles.subtitle}>Records shared with you as a caregiver</Text>
         </View>
       </View>
@@ -162,29 +165,29 @@ export default function CaregivingScreen({ onBack }: { onBack: () => void }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F5F2EC' },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5DFD3', paddingTop: 60, paddingBottom: 16, paddingHorizontal: 16 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5DFD3', paddingTop: 10, paddingBottom: 16, paddingHorizontal: 16 },
   backBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
-  title: { fontFamily: 'Georgia', fontSize: 20, color: '#3D3229' },
-  subtitle: { fontSize: 12, color: '#8A7E72', marginTop: 2 },
+  title: { fontFamily: 'DMSans-Medium', fontSize: 20, color: '#383A33' },
+  subtitle: { fontSize: 12, color: '#4F5048', marginTop: 2 },
   tierBadge: { backgroundColor: '#EBEFE3', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5 },
-  tierBadgeText: { fontSize: 11, fontWeight: '700', color: '#5C7340' },
+  tierBadgeText: { fontSize: 11, fontFamily: 'DMSans-Bold', color: '#5C7340' },
   content: { flex: 1, padding: 16 },
   readOnlyNote: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: 'rgba(138,126,114,0.1)', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 18 },
-  readOnlyNoteText: { fontSize: 12, color: '#8A7E72', flex: 1 },
+  readOnlyNoteText: { fontSize: 12, color: '#4F5048', flex: 1 },
   msgBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#5C7340', borderRadius: 12, paddingVertical: 13, marginBottom: 18 },
-  msgBtnText: { fontSize: 14, fontWeight: '700', color: '#fff' },
-  sectionLabel: { fontFamily: 'Georgia', fontSize: 16, color: '#3D3229', marginBottom: 10 },
+  msgBtnText: { fontSize: 14, fontFamily: 'DMSans-Bold', color: '#fff' },
+  sectionLabel: { fontFamily: 'DMSans-Medium', fontSize: 16, color: '#383A33', marginBottom: 10 },
   labRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 12, borderWidth: 1, borderColor: '#E5DFD3', padding: 14, marginBottom: 8 },
-  labName: { fontSize: 15, color: '#3D3229', fontWeight: '600' },
-  labDate: { fontSize: 12, color: '#8A7E72', marginTop: 2 },
-  labValue: { fontSize: 16, fontWeight: '700', color: '#5C7340' },
+  labName: { fontSize: 15, color: '#383A33', fontFamily: 'DMSans-Medium' },
+  labDate: { fontSize: 12, color: '#4F5048', marginTop: 2 },
+  labValue: { fontSize: 16, fontFamily: 'DMSans-Medium', color: '#5C7340' },
   labValueFlagged: { color: '#C4611A' },
   patientRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: '#E5DFD3', padding: 14, marginBottom: 10 },
   patientAvatar: { width: 42, height: 42, borderRadius: 21, backgroundColor: '#EBEFE3', alignItems: 'center', justifyContent: 'center' },
-  patientName: { fontSize: 15, color: '#3D3229', fontWeight: '600' },
-  patientTier: { fontSize: 12, color: '#8A7E72', marginTop: 2 },
+  patientName: { fontSize: 15, color: '#383A33', fontFamily: 'DMSans-Medium' },
+  patientTier: { fontSize: 12, color: '#4F5048', marginTop: 2 },
   emptyCard: { backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: '#E5DFD3', padding: 24, alignItems: 'center', marginTop: 10 },
   emptyIcon: { width: 48, height: 48, borderRadius: 24, backgroundColor: '#EBEFE3', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  emptyTitle: { fontFamily: 'Georgia', fontSize: 17, color: '#3D3229', marginBottom: 6 },
-  emptyText: { fontSize: 13, color: '#8A7E72', textAlign: 'center', lineHeight: 19 },
+  emptyTitle: { fontFamily: 'DMSans-Medium', fontSize: 17, color: '#383A33', marginBottom: 6 },
+  emptyText: { fontSize: 13, color: '#4F5048', textAlign: 'center', lineHeight: 19 },
 })

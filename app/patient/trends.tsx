@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { EmbeddedCtx } from '../../lib/embedded'
 import { useState, useEffect } from 'react'
 import {
   View,
@@ -6,12 +8,16 @@ import {
   ScrollView,
   TouchableOpacity,
   Dimensions,
+  Image,
 } from 'react-native'
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated'
 import Svg, { Path, Circle, Line, Rect, Text as SvgText, Defs, LinearGradient, Stop } from 'react-native-svg'
 import { supabase } from '../../lib/supabase'
 import { useAuthStore } from '../../store/authStore'
 import Icon from '../../components/Icon'
+import ScreenBackground from '../../components/ScreenBackground'
+import LabImport from '../../components/LabImport'
+import LabFiles from '../../components/LabFiles'
 
 const SCREEN_WIDTH = Dimensions.get('window').width
 
@@ -56,14 +62,21 @@ function baselineCaption(
   if (low !== null || high !== null) {
     return { text: 'Within the reference range', color: '#5C7340' }
   }
-  return { text: 'No reference range on file for this test', color: '#8A7E72' }
+  return { text: 'No reference range on file for this test', color: '#4F5048' }
 }
 
-export default function TrendsScreen({ onBack }: { onBack: () => void }) {
+export default function TrendsScreen({ onBack, onTitle }: { onBack: () => void; onTitle?: (t: string) => void }) {
+  const embedded = useContext(EmbeddedCtx)
   const session = useAuthStore((state) => state.session)
   const [trends, setTrends] = useState<TrendSeries[]>([])
   const [selected, setSelected] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const [adding, setAdding] = useState(false)
+  const [showFiles, setShowFiles] = useState(false)
+  useEffect(() => {
+    onTitle?.(showFiles ? 'Lab files' : 'Lab Trends')
+    return () => onTitle?.('Lab Trends')
+  }, [showFiles])
 
   useEffect(() => {
     fetchTrends()
@@ -189,7 +202,7 @@ export default function TrendsScreen({ onBack }: { onBack: () => void }) {
           <SvgText x={cx} y={toY(point.value) - 14} textAnchor="middle" fontSize="13" fontWeight="bold" fill={dotColor}>
             {point.value}
           </SvgText>
-          <SvgText x={cx} y={chartHeight - 6} textAnchor="middle" fontSize="9" fill="#8A7E72">
+          <SvgText x={cx} y={chartHeight - 6} textAnchor="middle" fontSize="9" fill="#4F5048">
             {formatDate(point.date)}
           </SvgText>
         </Svg>
@@ -331,7 +344,7 @@ export default function TrendsScreen({ onBack }: { onBack: () => void }) {
                 y={chartHeight - 6}
                 textAnchor="middle"
                 fontSize="9"
-                fill="#8A7E72"
+                fill="#4F5048"
               >
                 {formatDate(p.date)}
               </SvgText>
@@ -354,15 +367,14 @@ export default function TrendsScreen({ onBack }: { onBack: () => void }) {
   const activeSeries = trends.find((t) => t.test_name === selected)
 
   return (
-    <ScrollView style={styles.container}>
+    <View style={styles.container}>
+      <ScreenBackground />
+    <ScrollView showsVerticalScrollIndicator={false}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={onBack} style={styles.backBtn}>
-          <View style={styles.backRow}>
-            <Icon name="back" size={18} color="#5C7340" />
-            <Text style={styles.backText}>Back</Text>
-          </View>
+        <TouchableOpacity onPress={onBack} style={[styles.roundBtn, embedded && { display: 'none' }]} accessibilityRole="button" accessibilityLabel="Back">
+          <Icon name="back" size={18} color="#383A33" />
         </TouchableOpacity>
-        <Text style={styles.title}>Lab Trends</Text>
+        <Text style={[styles.title, embedded && { display: 'none' }]}>Lab Trends</Text>
         <Text style={styles.subtitle}>
           {trends.length > 0
             ? `Tracking ${trends.length} markers from your records`
@@ -483,26 +495,48 @@ export default function TrendsScreen({ onBack }: { onBack: () => void }) {
         })}
       </Animated.View>
 
-      <View style={{ height: 40 }} />
+      <View style={{ height: 100 }} />
     </ScrollView>
+      <TouchableOpacity style={[styles.fab, styles.fabFiles]} onPress={() => setShowFiles(true)} accessibilityRole="button" accessibilityLabel="Your lab files">
+        <Icon name="record" size={22} color="#2F4A1E" />
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.fab} onPress={() => setAdding(true)} accessibilityRole="button" accessibilityLabel="Add lab results">
+        <Icon name="add" size={26} color="#FFFFFF" />
+      </TouchableOpacity>
+      {showFiles && <LabFiles onClose={() => setShowFiles(false)} onChanged={fetchTrends} />}
+      {adding && (
+        <LabImport
+          onClose={() => setAdding(false)}
+          onSaved={() => { setAdding(false); fetchTrends() }}
+        />
+      )}
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
+  fabFiles: { bottom: 92, width: 48, height: 48, borderRadius: 24, right: 24, backgroundColor: '#EEF3E6', borderWidth: 1, borderColor: '#5C7340' },
   container: { flex: 1, backgroundColor: '#F5F2EC' },
-  header: {
-    backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5DFD3',
-    paddingTop: 60,
-    paddingBottom: 16,
-    paddingHorizontal: 24,
+  fab: { position: 'absolute', right: 20, bottom: 24, width: 56, height: 56, borderRadius: 28, backgroundColor: '#2F4A1E', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 5 },
+  header: { paddingTop: 10, paddingBottom: 12, paddingHorizontal: 16 },
+  roundBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255,255,255,0.92)',
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.05)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#3D3229',
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
-  backBtn: { marginBottom: 12 },
-  backRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  backText: { fontSize: 16, color: '#5C7340', fontWeight: '600' },
-  title: { fontFamily: 'Georgia', fontSize: 22, color: '#3D3229', marginBottom: 3 },
-  subtitle: { fontSize: 13, color: '#8A7E72' },
+  bgImage: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
+  title: { fontSize: 22, fontFamily: 'DMSans-Medium', color: '#383A33', marginTop: 14, marginBottom: 3 },
+  subtitle: { fontSize: 13, color: '#4F5048' },
   selectorContent: { paddingHorizontal: 16, gap: 8, paddingVertical: 12 },
   selectorChip: {
     flexDirection: 'row',
@@ -517,13 +551,13 @@ const styles = StyleSheet.create({
   },
   selectorChipActive: { backgroundColor: '#3D3229', borderColor: '#3D3229' },
   selectorChipFlagged: { borderColor: '#DCC089', backgroundColor: '#F6EDDA' },
-  selectorChipText: { fontSize: 12, fontWeight: '600', color: '#8A7E72' },
+  selectorChipText: { fontSize: 12, fontFamily: 'DMSans-Bold', color: '#4F5048' },
   selectorChipTextActive: { color: '#fff' },
   loadingBox: { padding: 40, alignItems: 'center' },
-  loadingText: { fontSize: 14, color: '#8A7E72' },
+  loadingText: { fontSize: 14, color: '#4F5048' },
   chartCard: {
     margin: 16,
-    backgroundColor: '#fff',
+    backgroundColor: 'rgba(255,255,255,0.94)',
     borderRadius: 14,
     padding: 18,
     borderWidth: 1,
@@ -535,12 +569,12 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     marginBottom: 4,
   },
-  chartTitle: { fontFamily: 'Georgia', fontSize: 17, color: '#3D3229', flex: 1 },
+  chartTitle: { fontFamily: 'DMSans-Medium', fontSize: 17, color: '#383A33', flex: 1 },
   chartLatest: { flexDirection: 'row', alignItems: 'baseline' },
-  chartLatestVal: { fontSize: 22, fontWeight: '700', color: '#3D3229' },
-  chartLatestUnit: { fontSize: 12, color: '#8A7E72' },
-  chartSub: { fontSize: 12, color: '#8A7E72', marginBottom: 4 },
-  rangeLabel: { fontSize: 12, fontWeight: '600', color: '#3D3229', marginTop: 8 },
+  chartLatestVal: { fontSize: 22, fontFamily: 'DMSans-Medium', color: '#383A33' },
+  chartLatestUnit: { fontSize: 12, color: '#4F5048' },
+  chartSub: { fontSize: 12, color: '#4F5048', marginBottom: 4 },
+  rangeLabel: { fontSize: 12, fontFamily: 'DMSans-Bold', color: '#383A33', marginTop: 8 },
   refNote: { fontSize: 11, color: '#5C7340', marginTop: 6 },
   summaryCard: {
     marginHorizontal: 16,
@@ -552,10 +586,10 @@ const styles = StyleSheet.create({
   },
   summaryTitle: {
     fontSize: 11,
-    fontWeight: '700',
+    fontFamily: 'DMSans-Medium',
     letterSpacing: 1,
     textTransform: 'uppercase',
-    color: '#8A7E72',
+    color: '#4F5048',
     marginBottom: 12,
   },
   summaryRow: {
@@ -566,12 +600,12 @@ const styles = StyleSheet.create({
     borderBottomColor: '#EBE5DA',
   },
   summaryLeft: { flex: 1 },
-  summaryName: { fontSize: 13, fontWeight: '500', color: '#3D3229', marginBottom: 2 },
-  summaryChange: { fontSize: 11, color: '#8A7E72' },
+  summaryName: { fontSize: 13, fontWeight: '500', color: '#383A33', marginBottom: 2 },
+  summaryChange: { fontSize: 11, color: '#4F5048' },
   summaryRight: { alignItems: 'flex-end', marginRight: 10 },
-  summaryVal: { fontSize: 15, fontWeight: '700', color: '#3D3229' },
+  summaryVal: { fontSize: 15, fontFamily: 'DMSans-Medium', color: '#383A33' },
   summaryValFlagged: { color: '#B5451B' },
-  summaryUnit: { fontSize: 10, color: '#8A7E72' },
+  summaryUnit: { fontSize: 10, color: '#4F5048' },
   summaryFlag: {
     width: 26,
     height: 26,

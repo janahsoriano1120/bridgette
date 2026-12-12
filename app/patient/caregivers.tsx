@@ -1,3 +1,7 @@
+import { usePlan } from '../../store/planStore'
+import { hasFeature } from '../../lib/plans'
+import { useContext } from 'react'
+import { EmbeddedCtx } from '../../lib/embedded'
 import { useState, useEffect } from 'react'
 import {
   View,
@@ -14,7 +18,6 @@ import { supabase } from '../../lib/supabase'
 import { useAuthStore } from '../../store/authStore'
 import Icon from '../../components/Icon'
 
-const PAID_PLANS = ['basic', 'premium', 'couple', 'family']
 
 type Tier = 'view_only' | 'elevated' | 'representative'
 type Status = 'pending' | 'active' | 'revoked'
@@ -41,9 +44,10 @@ function tierLabel(t: Tier) {
 }
 
 export default function CaregiversScreen({ onBack }: { onBack: () => void }) {
+  const embedded = useContext(EmbeddedCtx)
   const session = useAuthStore((state) => state.session)
 
-  const [plan, setPlan] = useState<string>('free')
+  const plan = usePlan()
   const [links, setLinks] = useState<CaregiverLink[]>([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -62,12 +66,6 @@ export default function CaregiversScreen({ onBack }: { onBack: () => void }) {
   async function fetchAll() {
     const userId = session?.user.id
     if (!userId) return
-    try {
-      const profRes = await supabase.from('profiles').select('plan').eq('id', userId).single()
-      if (profRes.data?.plan) setPlan(profRes.data.plan)
-    } catch (e) {
-      setPlan('free')
-    }
     const { data } = await supabase
       .from('caregiver_links')
       .select('id, caregiver_email, caregiver_name, tier, can_chat_providers, status')
@@ -78,7 +76,7 @@ export default function CaregiversScreen({ onBack }: { onBack: () => void }) {
     setLoading(false)
   }
 
-  const isPaid = PAID_PLANS.includes(plan)
+  const isPaid = hasFeature(plan, 'caregivers')
 
   function openAdd() {
     setEditing(null)
@@ -169,7 +167,7 @@ export default function CaregiversScreen({ onBack }: { onBack: () => void }) {
     return (
       <View style={styles.row}>
         <View style={styles.avatar}>
-          <Icon name="careteam" size={18} color="#8A7E72" />
+          <Icon name="careteam" size={18} color="#4F5048" />
         </View>
         <View style={styles.rowInfo}>
           <View style={styles.rowNameLine}>
@@ -189,7 +187,7 @@ export default function CaregiversScreen({ onBack }: { onBack: () => void }) {
         </View>
         <View style={styles.rowActions}>
           <TouchableOpacity onPress={() => openEdit(l)} style={styles.actionBtn}>
-            <Icon name="edit" size={16} color="#8A7E72" />
+            <Icon name="edit" size={16} color="#4F5048" />
           </TouchableOpacity>
           <TouchableOpacity onPress={() => revoke(l)} style={styles.actionBtn}>
             <Icon name="delete" size={16} color="#B5451B" />
@@ -205,13 +203,13 @@ export default function CaregiversScreen({ onBack }: { onBack: () => void }) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={onBack} style={styles.backBtn}>
+        <TouchableOpacity onPress={onBack} style={[styles.backBtn, embedded && { display: 'none' }]}>
           <View style={styles.backRow}>
             <Icon name="back" size={18} color="#5C7340" />
             <Text style={styles.backText}>Back</Text>
           </View>
         </TouchableOpacity>
-        <Text style={styles.title}>Caregivers</Text>
+        <Text style={[styles.title, embedded && { display: 'none' }]}>Caregivers</Text>
         <Text style={styles.subtitle}>Your tagapag-alaga. You choose what each one can see and do.</Text>
       </View>
 
@@ -220,7 +218,7 @@ export default function CaregiversScreen({ onBack }: { onBack: () => void }) {
           <ActivityIndicator color="#5C7340" style={{ marginTop: 40 }} />
         ) : !isPaid ? (
           <Animated.View entering={FadeInDown} style={styles.gate}>
-            <Icon name="lock" size={26} color="#8A7E72" />
+            <Icon name="lock" size={26} color="#4F5048" />
             <Text style={styles.gateTitle}>Caregivers need a paid plan</Text>
             <Text style={styles.gateText}>
               Adding a caregiver is an add-on of 99 pesos a month each, available on Basic and up. Upgrade your plan to invite someone to help manage your health.
@@ -258,7 +256,7 @@ export default function CaregiversScreen({ onBack }: { onBack: () => void }) {
 
             {links.length === 0 && !showForm && (
               <Animated.View entering={FadeInDown} style={styles.empty}>
-                <Icon name="careteam" size={28} color="#8A7E72" />
+                <Icon name="careteam" size={28} color="#4F5048" />
                 <Text style={styles.emptyTitle}>No caregivers yet</Text>
                 <Text style={styles.emptyText}>
                   Invite a family member or helper. They accept from their own Bridgette account, then see your record at the level you choose.
@@ -356,29 +354,29 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F5F2EC' },
   header: {
     backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5DFD3',
-    paddingTop: 60, paddingBottom: 16, paddingHorizontal: 24,
+    paddingTop: 10, paddingBottom: 16, paddingHorizontal: 24,
   },
   backBtn: { marginBottom: 10 },
   backRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  backText: { fontSize: 16, color: '#5C7340', fontWeight: '600' },
-  title: { fontFamily: 'Georgia', fontSize: 22, color: '#3D3229', marginBottom: 4 },
-  subtitle: { fontSize: 13, color: '#8A7E72', lineHeight: 18 },
+  backText: { fontSize: 16, color: '#5C7340', fontFamily: 'DMSans-Medium' },
+  title: { fontFamily: 'DMSans-Medium', fontSize: 22, color: '#383A33', marginBottom: 4 },
+  subtitle: { fontSize: 13, color: '#4F5048', lineHeight: 18 },
   content: { flex: 1, padding: 16 },
 
   gate: { backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: '#E5DFD3', padding: 24, alignItems: 'center', marginTop: 10 },
-  gateTitle: { fontFamily: 'Georgia', fontSize: 17, color: '#3D3229', marginTop: 12, marginBottom: 6 },
-  gateText: { fontSize: 13, color: '#8A7E72', textAlign: 'center', lineHeight: 20 },
+  gateTitle: { fontFamily: 'DMSans-Medium', fontSize: 17, color: '#383A33', marginTop: 12, marginBottom: 6 },
+  gateText: { fontSize: 13, color: '#4F5048', textAlign: 'center', lineHeight: 20 },
 
   explainer: { backgroundColor: '#F0EBE1', borderRadius: 12, padding: 14, marginBottom: 14 },
   explainerText: { fontSize: 13, color: '#5A4A38', lineHeight: 20 },
 
-  groupLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#8A7E72', marginBottom: 10, marginTop: 6 },
+  groupLabel: { fontSize: 11, fontFamily: 'DMSans-Bold', letterSpacing: 1, textTransform: 'uppercase', color: '#4F5048', marginBottom: 10, marginTop: 6 },
 
   empty: { backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: '#E5DFD3', padding: 24, alignItems: 'center', marginTop: 6 },
-  emptyTitle: { fontFamily: 'Georgia', fontSize: 17, color: '#3D3229', marginTop: 12, marginBottom: 6 },
-  emptyText: { fontSize: 13, color: '#8A7E72', textAlign: 'center', lineHeight: 19, marginBottom: 16 },
+  emptyTitle: { fontFamily: 'DMSans-Medium', fontSize: 17, color: '#383A33', marginTop: 12, marginBottom: 6 },
+  emptyText: { fontSize: 13, color: '#4F5048', textAlign: 'center', lineHeight: 19, marginBottom: 16 },
   emptyBtn: { backgroundColor: '#5C7340', borderRadius: 12, paddingHorizontal: 20, paddingVertical: 13 },
-  emptyBtnText: { color: '#fff', fontSize: 15, fontWeight: '600' },
+  emptyBtnText: { color: '#fff', fontSize: 15, fontFamily: 'DMSans-Medium' },
 
   row: {
     flexDirection: 'row', alignItems: 'center',
@@ -388,26 +386,26 @@ const styles = StyleSheet.create({
   avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#F0EBE1', alignItems: 'center', justifyContent: 'center' },
   rowInfo: { flex: 1 },
   rowNameLine: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' },
-  rowName: { fontSize: 15, fontWeight: '600', color: '#3D3229' },
+  rowName: { fontSize: 15, fontFamily: 'DMSans-Medium', color: '#383A33' },
   badge: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
-  badgeText: { fontSize: 10, fontWeight: '700' },
+  badgeText: { fontSize: 10, fontFamily: 'DMSans-Bold' },
   rowMeta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  rowEmail: { fontSize: 12, color: '#8A7E72' },
+  rowEmail: { fontSize: 12, color: '#4F5048' },
   chatTag: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#EBEFE3', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
-  chatTagText: { fontSize: 11, fontWeight: '600', color: '#5C7340' },
-  pendingTag: { fontSize: 11, fontWeight: '700', color: '#C4922A', backgroundColor: '#F6EDDA', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
+  chatTagText: { fontSize: 11, fontFamily: 'DMSans-Bold', color: '#5C7340' },
+  pendingTag: { fontSize: 11, fontFamily: 'DMSans-Bold', color: '#C4922A', backgroundColor: '#F6EDDA', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
   rowActions: { flexDirection: 'column', gap: 6 },
   actionBtn: { padding: 6 },
 
   addRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: 12, borderWidth: 1, borderColor: '#E5DFD3', borderStyle: 'dashed', marginTop: 2 },
-  addRowText: { fontSize: 14, fontWeight: '600', color: '#5C7340' },
-  priceNote: { fontSize: 12, color: '#8A7E72', textAlign: 'center', marginTop: 12 },
+  addRowText: { fontSize: 14, fontFamily: 'DMSans-Bold', color: '#5C7340' },
+  priceNote: { fontSize: 12, color: '#4F5048', textAlign: 'center', marginTop: 12 },
 
   form: { backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: '#E5DFD3', padding: 18, marginTop: 4 },
-  formTitle: { fontFamily: 'Georgia', fontSize: 18, color: '#3D3229', marginBottom: 8 },
-  fieldLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#8A7E72', marginBottom: 8, marginTop: 16 },
-  input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5DFD3', borderRadius: 10, padding: 13, fontSize: 15, color: '#3D3229' },
-  inputDisabled: { backgroundColor: '#F0EBE1', color: '#8A7E72' },
+  formTitle: { fontFamily: 'DMSans-Medium', fontSize: 18, color: '#383A33', marginBottom: 8 },
+  fieldLabel: { fontSize: 11, fontFamily: 'DMSans-Bold', letterSpacing: 1, textTransform: 'uppercase', color: '#4F5048', marginBottom: 8, marginTop: 16 },
+  input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5DFD3', borderRadius: 10, padding: 13, fontSize: 15, color: '#383A33' },
+  inputDisabled: { backgroundColor: '#F0EBE1', color: '#4F5048' },
   hint: { fontSize: 11, color: '#A89E90', marginTop: 6 },
 
   tierCard: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, borderWidth: 1, borderColor: '#E5DFD3', borderRadius: 12, padding: 14, marginBottom: 8 },
@@ -415,18 +413,18 @@ const styles = StyleSheet.create({
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: '#C9C0B0', alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   radioOn: { borderColor: '#5C7340' },
   radioDot: { width: 11, height: 11, borderRadius: 6, backgroundColor: '#5C7340' },
-  tierName: { fontSize: 15, fontWeight: '600', color: '#3D3229', marginBottom: 2 },
-  tierDesc: { fontSize: 12, color: '#8A7E72', lineHeight: 17 },
+  tierName: { fontSize: 15, fontFamily: 'DMSans-Medium', color: '#383A33', marginBottom: 2 },
+  tierDesc: { fontSize: 12, color: '#4F5048', lineHeight: 17 },
 
   chatToggle: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginTop: 18 },
   checkbox: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: '#C9C0B0', alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff', marginTop: 1 },
   checkboxOn: { backgroundColor: '#5C7340', borderColor: '#5C7340' },
-  chatToggleText: { fontSize: 14, color: '#3D3229', fontWeight: '600' },
-  chatToggleSub: { fontSize: 12, color: '#8A7E72', marginTop: 2, lineHeight: 17 },
+  chatToggleText: { fontSize: 14, color: '#383A33', fontFamily: 'DMSans-Bold' },
+  chatToggleSub: { fontSize: 12, color: '#4F5048', marginTop: 2, lineHeight: 17 },
 
   formActions: { flexDirection: 'row', gap: 10, marginTop: 22 },
   cancelBtn: { flex: 1, padding: 14, borderRadius: 10, borderWidth: 1, borderColor: '#E5DFD3', alignItems: 'center' },
-  cancelBtnText: { fontSize: 14, fontWeight: '600', color: '#8A7E72' },
+  cancelBtnText: { fontSize: 14, fontFamily: 'DMSans-Bold', color: '#4F5048' },
   saveBtn: { flex: 2, backgroundColor: '#5C7340', padding: 14, borderRadius: 10, alignItems: 'center' },
-  saveBtnText: { fontSize: 14, fontWeight: '600', color: '#fff' },
+  saveBtnText: { fontSize: 14, fontFamily: 'DMSans-Bold', color: '#fff' },
 })

@@ -10,6 +10,17 @@ type Profile = {
   specialty: string | null
   clinic: string | null
   prc_number: string | null
+  date_of_birth: string | null
+  sex_assigned_at_birth: 'male' | 'female' | null
+  last_doctor_visit: string | null
+  onboarding_completion_percent: number | null
+  has_regular_doctor: boolean | null
+  has_caregiver: boolean | null
+  er_history: boolean | null
+  based_abroad: boolean | null
+  terms_accepted_at: string | null
+  privacy_accepted_at: string | null
+  onboarding_completed_at: string | null
 }
 
 type AuthStore = {
@@ -47,7 +58,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
         set({ profile: data, loading: false })
       } else {
         console.log('Profile fetch error:', error)
-        set({ loading: false })
+        set({ profile: null, loading: false })
       }
     } catch (e) {
       console.log('Profile fetch exception:', e)
