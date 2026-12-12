@@ -7,7 +7,7 @@
 <title>Bridgette Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{--green:#5C7340;--green-dk:#4A5E34;--terra:#C4611A;--ink:#1A1C1E;--muted:#5f625c;--bg:#FAF8F4;--card:#fff;--line:#e4dfd3;--tint:#F1F4EC;--sand:#F3EDE1;--err:#B5451B}
@@ -217,6 +217,187 @@ tbody tr.row:hover{background:#F8F7F2}
 .dr.wide.max .bd{padding:20px 28px 60px}
 @media(max-width:1100px){.dr.wide.max .pfmain{grid-template-columns:1fr}}
 @media(max-width:860px){.pfNav{display:none}}
+
+
+.fsec{border-bottom:1px solid #E2DCCB}
+.fsec:last-child{border-bottom:0}
+.fsec summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;font:600 13.5px Inter,sans-serif;color:#1F271B}
+.fsec summary::-webkit-details-marker{display:none}
+.fsec summary:after{content:"\2303";font-size:13px;color:#8a8e84;transform:rotate(180deg);transition:transform .15s}
+.fsec[open] summary:after{transform:none}
+.fsb{padding:0 14px 14px}
+.fsb.fhead{padding:14px 14px 4px;border-bottom:1px solid #E2DCCB}
+.pfL .pcard2 .pr,.pfR .pcard2 .pr{padding:0}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchips button{background:#fff;border:1px solid #D2CCB9;border-radius:100px;padding:4px 11px;font:500 12px Inter,sans-serif;color:#5b5f55}
+.fchips button.on{background:#27341F;border-color:#27341F;color:#fff}
+.aiS{display:inline-block;width:32%;text-align:center;vertical-align:top}
+.aiS b{display:block;font:600 22px "Playfair Display",Georgia,serif;color:#5C7340}
+.aiS span{font-size:11px;color:#6b6f66;line-height:1.2;display:block}
+
+.tcount{background:#C4611A;color:#fff;border-radius:100px;font-size:10.5px;padding:1px 7px;margin-left:6px}.tcount:empty{display:none}
+.tixnew{background:#ECE9DE;border:1px solid #D2CCB9;padding:12px;margin-bottom:14px}
+.tixnew input,.tixnew textarea{display:block;width:100%;box-sizing:border-box;margin-bottom:8px;background:#fff;border:1px solid #CFC9B6;border-radius:2px;padding:10px 12px;font:14px Inter,sans-serif}
+.tixnew select{width:auto}
+.tix{border:1px solid #E2DCCB;padding:12px 14px;margin-bottom:10px}
+.tixh{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tixh select{width:auto;font-size:12.5px;padding:4px 8px}
+.tixb{background:#ECE9DE;padding:10px 12px;margin:8px 0;font-size:14px}
+.st-open{border-color:#C4611A}.st-resolved{border-color:#5C7340}
+/* ===== profile page (full screen, LX-style layout) ===== */
+.pfview{position:fixed;inset:0;z-index:45;overflow:auto;background:#F4F0E6 url(cream-texture.jpg) center/cover fixed;font:13.5px/1.5 Inter,system-ui,sans-serif;color:#1F271B}
+.pfbar{position:sticky;top:0;z-index:6;background:#27341F;color:#fff;height:68px;display:flex;align-items:center;gap:24px;padding:0 24px;border-bottom:1px solid #B8923A}
+.pfbrand{display:flex;flex-direction:column;gap:2px}
+.pfbrand .logo{background:#FBF8F1;border-radius:6px;padding:5px 10px;display:inline-block}
+.pfbrand .logo img{height:22px;display:block}
+.pfbrand em{font-style:normal;font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.55)}
+.pftop{display:flex;gap:6px}
+.pftop button{background:none;border:0;color:rgba(255,255,255,.75);font:500 14px Inter,sans-serif;padding:9px 14px;border-radius:6px}
+.pftop button:hover{background:rgba(255,255,255,.1);color:#fff}
+.pfsearch{margin-left:auto;position:relative;width:300px}
+.pfsearch input{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:4px;padding:10px 12px;font:14px Inter,sans-serif}
+.pfsearch input::placeholder{color:rgba(255,255,255,.65)}
+.pfres{position:absolute;top:44px;left:0;right:0;background:#fff;border:1px solid #D8D3C2;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.2);color:#1F271B;overflow:hidden}
+.pfres button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;border-bottom:1px solid #EFEBDF}
+.pfres button:hover{background:#F6F3EA}
+.pfres span{display:block;font-size:12px;color:#6b6f66}
+.pfx{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:6px;padding:9px 14px;font:600 13.5px Inter,sans-serif}
+.pfpage{padding:20px 18px 80px}
+.pfcols{display:grid;grid-template-columns:240px minmax(0,1fr) 184px;gap:20px;align-items:start}
+.pfL,.pfC,.pfR{min-width:0}
+.pcard2{background:#fff;border:1px solid #D9D3C1}
+.ph{background:#27341F;color:#fff;font:600 15px "Playfair Display",Georgia,serif;padding:14px 16px}
+.pr{padding:14px 14px 16px}
+.ptitle{font:600 17px "Playfair Display",Georgia,serif;padding:16px 16px;border-bottom:1px solid #E2DCCB;display:flex;justify-content:space-between;align-items:center}
+.ptitle .only{font:400 12.5px Inter,sans-serif;display:flex;gap:6px;align-items:center;margin:0}
+.ptabs{display:flex;background:#ECE9DE;border-bottom:1px solid #D9D3C1}
+.pt{background:none;border:0;border-right:1px solid #D9D3C1;padding:12px 18px;font:500 13.5px Inter,sans-serif;color:#5b5f55}
+.pt.on{background:#fff;color:#1F271B;border-bottom:2px solid #B8923A;margin-bottom:-1px}
+.pp{padding:16px}
+.pp textarea{background:#ECE9DE;border:1px solid #CFC9B6;border-radius:2px;min-height:118px;font-size:14px}
+.phint{font-size:12.5px;color:#6b6f66;margin:10px 0 0}
+.pact{display:flex;justify-content:flex-end;margin-top:12px}
+.pbtn{background:#27341F;color:#fff;border:0;border-radius:2px;padding:11px 20px;font:600 13.5px Inter,sans-serif}
+.pbtn.ghost{background:#fff;color:#27341F;border:1px solid #27341F;padding:8px 12px;font-size:12.5px}
+.pp .sec{box-shadow:none;border:1px solid #E2DCCB;border-radius:2px}
+.posts .tl.post{padding:0 0 0 36px;border-bottom:0;margin:0 0 20px}.posts .tl.post:last-child{margin-bottom:0}.posts .tl b{font-size:14.5px}
+.posts .post:last-child{border-bottom:0}
+.post .phd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.pdate{font-size:12.5px;color:#6b6f66}
+.pbadge{font-size:10.5px;font-weight:700;letter-spacing:.06em;border-radius:100px;padding:2px 9px;background:#DDE8D0;color:#3F5A2A}
+.pb-note{background:#F3E1CC;color:#8A4B12}.pb-call{background:#DCE6F2;color:#2F5B86}.pb-plan{background:#E6E3D6;color:#27341F}.pb-stage{background:#E3ECD6;color:#3F5A2A}.pb-ref{background:#FBEFD9;color:#8A5A10}.pb-sys{background:#EFEBDF;color:#5b5f55}
+.pbody{background:#ECE9DE;padding:14px 16px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.posts.only-calls .post:not([data-k=call]){display:none}
+.fld{margin:0 0 14px}
+.fld label{display:block;font:600 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6f66;margin:0 0 5px}
+.fname{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.fbox{background:#ECE9DE;border:1px solid #D2CCB9;padding:10px 12px;border-radius:2px;overflow-wrap:anywhere}
+.fbox .chips{margin:0}
+.fnote{font-size:12px;color:#6b6f66;background:#F1F4EC;padding:8px 10px;margin:4px 0 14px}
+.pfL select{width:100%;border-radius:2px;padding:9px 10px;font-size:14px;background:#fff}
+.pnav{background:#fff;border:1px solid #D9D3C1;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 8px;text-align:center}
+.pnav b{font:600 13.5px "Playfair Display",Georgia,serif;overflow-wrap:anywhere}
+.pnb{background:none;border:0;font-size:22px;line-height:1;color:#27341F;padding:0 6px}
+.pnb:disabled{opacity:.3}
+.pfR .lock{font-size:12px;margin:0 0 8px}
+.pfview .mini{font-size:13px}
+.pfview .sub{font-size:12.5px}
+@media(max-width:1100px){.pfcols{grid-template-columns:1fr}.pftop{display:none}.pfsearch{width:200px}}
+
+/* ===== profile: Bridgette look (white, olive, rounded) ===== */
+.pfview{background:#fff!important;color:#1A1C1E}
+.pfbar{background:#fff;color:#1A1C1E;border-bottom:1px solid #E6E8E1;height:64px}
+.pfbrand .logo{background:none;padding:0}
+.pfbrand em{color:#8a8f84}
+.pftop button{color:#5b6155;border-radius:100px}
+.pftop button:hover{background:#F1F4EC;color:#1A1C1E}
+.pfsearch input{background:#F6F7F3;border:1px solid #E1E4DA;color:#1A1C1E;border-radius:100px;padding:10px 16px}
+.pfsearch input::placeholder{color:#8a8f84}
+.pfx{background:#5C7340;color:#fff;border-radius:100px;padding:9px 18px}
+.pcard2{border:1px solid #E6E8E1;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(26,28,30,.04)}
+.ph{background:#fff;color:#1A1C1E;font:600 14px Inter,system-ui,sans-serif;border-bottom:1px solid #E6E8E1;padding:14px 16px}
+.ptitle{font:600 15px Inter,system-ui,sans-serif}
+.pnav b{font:600 13.5px Inter,system-ui,sans-serif}
+.aiS b{font:700 21px Inter,system-ui,sans-serif;color:#5C7340}
+.ptabs{background:#fff;border-bottom:1px solid #E6E8E1;padding:10px 12px 0;gap:4px}
+.pt{border:0;border-radius:100px;padding:8px 16px;margin:0 0 10px;color:#5b6155}
+.pt.on{background:#EAF0E2;color:#3F5A2A;border:0;margin-bottom:10px}
+.pp textarea,.tixnew input,.tixnew textarea{background:#F6F7F3;border:1px solid #E1E4DA;border-radius:10px}
+.pbtn{background:#5C7340;border-radius:100px;padding:10px 22px}
+.pbtn.ghost{background:#fff;color:#4A5E34;border:1px solid #5C7340;border-radius:100px}
+.fbox,.tixb{background:#F6F7F3;border:1px solid #E6E8E1;border-radius:10px}
+.tixnew{background:#fff;border:1px solid #E6E8E1;border-radius:12px}
+.tix{border-radius:12px}
+.fsec,.fsb.fhead{border-color:#EEF0E9}
+.pnav{border:1px solid #E6E8E1;border-radius:14px}
+.fnote{background:#F6F7F3;border-radius:10px}
+.fchips button.on{background:#5C7340;border-color:#5C7340}
+.pdate,.phint,.fld label{color:#7b8076}
+.tl i.stage{background:#5C7340}
+.fsec summary:after{color:#5C7340}
+.pfres{border-radius:12px}
+
+/* ===== profile: color pass ===== */
+.pfbar{background:linear-gradient(90deg,#4A5E34,#5C7340);color:#fff;border-bottom:3px solid #C4611A}
+.pfbrand .logo{background:#fff;border-radius:8px;padding:5px 10px}
+.pfbrand em{color:rgba(255,255,255,.7)}
+.pftop button{color:rgba(255,255,255,.85)}
+.pftop button:hover{background:rgba(255,255,255,.16);color:#fff}
+.pfsearch input{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff}
+.pfsearch input::placeholder{color:rgba(255,255,255,.75)}
+.pfx{background:#C4611A;color:#fff}
+.pfL .ph{background:linear-gradient(135deg,#5C7340,#7A9356);color:#fff;border:0}
+.pfR .pnav{background:#FBF1E6;border-color:#F0D9C0}
+.pfR .pnb{color:#C4611A}
+.pfC .ptabs{background:#F1F5EA}
+.pt.on{background:#5C7340;color:#fff}
+.pt .tcount{background:#C4611A}
+.pfC .pcard2:nth-of-type(2) .ptitle,.pfC .pcard2+.pcard2 .ptitle{background:#FBF1E6;color:#8A4B12;border-bottom:1px solid #F0D9C0}
+.pfL .fsec summary{color:#3F5A2A}
+.pfL .fsec:nth-of-type(even) summary{color:#8A4B12}
+.pfR .fsec summary{color:#3F5A2A}
+.pfR .fsec:nth-of-type(even) summary{color:#8A4B12}
+.fsec summary:before{content:"";width:8px;height:8px;border-radius:50%;background:#5C7340;margin-right:9px;flex:none}
+.fsec:nth-of-type(even) summary:before{background:#C4611A}
+.fsec summary{justify-content:flex-start}
+.fsec summary:after{margin-left:auto}
+.fbox{background:#F1F5EA;border-color:#DDE6CF}
+.fld label{color:#6B7F52}
+.aiS{background:#F1F5EA;border-radius:10px;padding:8px 2px;width:31%;margin-right:1%}
+.aiS:nth-child(2){background:#FBF1E6}.aiS:nth-child(2) b{color:#C4611A}
+.aiS:nth-child(3){background:#FBF4D9}.aiS:nth-child(3) b{color:#9A7A12}
+.fchips button.on{background:#C4611A;border-color:#C4611A}
+.pbtn{background:#C4611A}
+.pbtn.ghost{background:#fff;color:#C4611A;border-color:#C4611A}
+.fnote{background:#FBF4D9;color:#7A6212}
+.pp textarea,.tixnew input,.tixnew textarea{background:#FAFBF7;border-color:#DDE6CF}
+.tixb{background:#F1F5EA;border-color:#DDE6CF}
+.pcard2{border-color:#DDE6CF}
+
+.pfC .pcard2+.pcard2{border:2px solid #C4611A}
+.pfC .pcard2+.pcard2 .ptitle{background:#fff;color:#1A1C1E;border-bottom:1px solid #C4611A}
+
+.pfR .pnav{background:#fff;border:2px solid #C4611A}
+
+/* ===== profile: cleaner pass ===== */
+.pfC .pcard2+.pcard2,.pfR .pnav{border:1px solid #E9C9AE;border-radius:14px;box-shadow:0 1px 3px rgba(196,97,26,.08)}
+.pfC .pcard2+.pcard2 .ptitle{border-bottom:1px solid #F3E2D2}
+.pfR .pnav{border-top:3px solid #C4611A}
+.pfC .pcard2+.pcard2{border-top:3px solid #C4611A}
+.pfbar{border-bottom:0}
+.pfC .ptabs{background:#fff}
+.pt{background:#F1F5EA;color:#3F5A2A}
+.pt.on{background:#5C7340;color:#fff}
+.aiS,.aiS:nth-child(2),.aiS:nth-child(3){background:#fff;border:1px solid #E6E8E1}
+.aiS:nth-child(3) b{color:#5C7340}
+.tix{border:1px solid #E6E8E1;border-left:4px solid #C4611A}
+.tix.st-resolved,.tix:has(.st-resolved){border-left-color:#5C7340}
+
+/* ===== profile: no accent stripes, green borders ===== */
+.tix,.tix.st-resolved,.tix:has(.st-resolved){border:1px solid #DDE6CF;border-left:1px solid #DDE6CF}
+.pfC .pcard2+.pcard2,.pfR .pnav{border:1px solid #BFD0A8;border-top:1px solid #BFD0A8;box-shadow:none}
+.pfC .pcard2+.pcard2 .ptitle{border-bottom:1px solid #DDE6CF}
+.pfR .pnb{color:#5C7340}
 </style>
 </head>
 <body>
@@ -463,7 +644,7 @@ function openApp(i){
   $('saveNote').addEventListener('click',()=>patch(r,{admin_note:$('nt').value.trim()||null},'Note saved'));
   if($('delBtn'))$('delBtn').addEventListener('click',()=>delApp(r));
 }
-function closeDrawer(){$('drawerRoot').innerHTML='';}
+function closeDrawer(){$('drawerRoot').innerHTML='';document.body.style.overflow='';}
 async function patch(r,fields,okMsg){
   const [k,v]=keyOf(r);
   const {error}=await db.from('founding_tester_consents').update(fields).eq(k,v);
@@ -646,7 +827,7 @@ const peso=n=>'&#8369;'+Number(n).toLocaleString('en-PH');
 const myEmail=()=>$('whoEmail').textContent||'admin';
 const empty=t=>'<div class="empty">'+esc(t)+'</div>';
 
-async function loadAll(){await Promise.all([loadApps(),loadWait(),loadPlans(),loadStages(),loadPayments(),loadInvites()]);buildPeople();renderBoard();renderOver();renderPayTab();}
+async function loadAll(){await Promise.all([loadApps(),loadWait(),loadPlans(),loadStages(),loadPayments(),loadInvites(),loadTickets()]);buildPeople();renderBoard();renderOver();renderPayTab();}
 async function loadStages(){
   const st=await db.from('crm_stages').select('*').order('position');
   if(st.error){crmOk=false;return;}
@@ -794,8 +975,8 @@ async function openPerson(em,list){
   if(list&&list.length)pfList=list;
   let p=people.find(x=>x.email===em);if(!p){buildPeople();p=people.find(x=>x.email===em);}if(!p)return;
   const u=p.kinds.acct,a=p.kinds.app,w=p.kinds.wait;
-  $('drawerRoot').innerHTML='<div class="ov" id="ov"></div><aside class="dr wide"><div class="hd"><div class="sub">Loading profile</div></div></aside>';
-  $('ov').addEventListener('click',closeDrawer);
+  document.body.style.overflow='hidden';
+  $('drawerRoot').innerHTML='<div class="pfview"><div class="pfpage"><span class="sub">Loading profile</span></div></div>';
   const [relR,evR]=await Promise.all([
     u?db.rpc('admin_person',{p_user:u.user_id,p_email:em}):Promise.resolve({data:null}),
     crmOk?db.from('crm_events').select('*').eq('email',em).order('created_at',{ascending:false}).limit(100):Promise.resolve({data:[]})]);
@@ -810,63 +991,93 @@ async function openPerson(em,list){
   if(rel.last_active)T.push({at:rel.last_active,k:'',t:'Last active in the app'});
   if(u)ledger.filter(l=>l.user_id===u.user_id).forEach(l=>T.push({at:l.created_at,k:'plan',t:'Plan: '+(TIER_LABEL[l.from_tier]||l.from_tier||'none')+' to '+(TIER_LABEL[l.to_tier]||l.to_tier)+' ('+l.action+')',d:l.reason,by:l.changed_by_email}));
   payments.filter(x=>lc(x.email)===em).forEach(x=>T.push({at:x.paid_at,k:'plan',t:(x.status==='refunded'?'Refund of ':x.status==='paid'?'Payment of ':'Payment ('+x.status+') of ')+'\u20B1'+Number(x.amount).toLocaleString('en-PH'),d:[x.plan?TIER_LABEL[x.plan]||x.plan:'',x.method||'',x.reference||''].filter(Boolean).join(' | '),by:x.recorded_by}));
-  invites.filter(i=>lc(i.email)===em).forEach(i=>T.push({at:i.sent_at,k:'ref',t:'Invitation '+(i.status==='failed'?'could not be sent':'sent')+' ('+(INV_KIND[i.kind]||i.kind)+')',d:i.error||'',by:i.invited_by}));
-  evs.forEach(e=>T.push({at:e.created_at,k:e.kind==='note'?'note':e.kind==='stage'?'stage':'ref',t:e.kind==='note'?'Note':e.body,d:e.kind==='note'?e.body:'',by:e.by_email}));
+  invites.filter(i=>lc(i.email)===em).forEach(i=>T.push({at:i.sent_at,k:'ref',t:'Invitation '+(i.status==='failed'?'could not be sent':'sent')+' ('+(INV_KIND[i.kind]||i.kind)+')',d:i.error||i.note||'',by:i.invited_by}));
+  evs.forEach(e=>{const call=e.kind==='note'&&String(e.body).startsWith('[Call] ');T.push({at:e.created_at,k:call?'call':e.kind==='note'?'note':e.kind==='stage'?'stage':'ref',t:e.kind==='note'?(call?'Call log':'Note'):e.body,d:e.kind==='note'?(call?String(e.body).slice(7):e.body):'',by:e.by_email});});
   T.sort((x,y)=>new Date(y.at||0)-new Date(x.at||0));
   const kindBadge=u?'<span class="badge b-acct">Member</span>':a?'<span class="badge b-app">Applicant</span>':w?'<span class="badge b-wait">Waitlist</span>':'<span class="badge b-app">Invited</span>';
-  const stageSel=crmOk&&p.stage?'<select id="pfStage" aria-label="Pipeline stage" style="width:auto">'+stages.map(s=>'<option value="'+esc(s.id)+'"'+(s.id===p.stage.id?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select>':'';
+  const stageSel=crmOk&&p.stage?'<select id="pfStage" aria-label="Pipeline stage">'+stages.map(s=>'<option value="'+esc(s.id)+'"'+(s.id===p.stage.id?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select>':'';
   const link=x=>'<a data-open="'+esc(x.email)+'">'+esc(x.name||x.email)+'</a>';
-  const left=
-   '<div class="sec"><h3>Details</h3><dl class="kv">'+
-    '<dt>Email</dt><dd>'+esc(p.email)+'</dd>'+
-    (u?'<dt>Role</dt><dd>'+esc(u.role||'patient')+'</dd><dt>Place</dt><dd>'+esc(u.city||'not given')+'</dd><dt>Age band</dt><dd>'+esc(u.age_band)+'</dd>':(a?'<dt>Place</dt><dd>'+esc(a.city||'not given')+'</dd><dt>Mobile</dt><dd>'+esc(a.mobile||'not given')+'</dd>':'')+(w&&w.specialty?'<dt>Specialty</dt><dd>'+esc(w.specialty)+'</dd>':''))+
-    '<dt>First sign up date</dt><dd>'+esc(fmtDate(p.first)||'Not signed up yet')+'</dd>'+
-    (a&&a.heard_from?'<dt>Heard about us</dt><dd>'+esc(a.heard_from)+'</dd>':'')+
-    (rel.last_active?'<dt>Last active</dt><dd>'+esc(fmtDate(rel.last_active))+'</dd><dt>Activity, 90 days</dt><dd>'+(rel.activity_90d||0)+' actions</dd>':'')+
-   '</dl></div>'+
-   (u?'<div class="sec"><h3>AI features used</h3>'+aiRow('Meal analysis (per food)',rel.ai_food)+aiRow('Label Reader scans',rel.ai_labels)+'<div class="sub" style="margin-top:8px">Counts only, never what was analyzed. Daily, weekly and monthly summaries, document reading and meal photo recognition are not logged per person yet.</div></div>':'')+
-   '<div class="sec"><h3>Lead source</h3><div style="margin:0 0 2px"><b>'+esc(src.label)+'</b></div><div class="sub">'+esc(src.detail)+'</div>'+(srcP?'<div style="margin-top:6px"><span class="sub">Invited by</span> '+link(srcP)+'</div>':'')+
-    '<div style="margin-top:12px"><span class="sub">People they referred ('+referred.length+')</span>'+mini(referred,x=>'<div class="mini">'+link(x)+'<span class="sub">'+esc(x.stage?x.stage.name:'')+'</span></div>','')+'</div></div>'+
-   '<div class="sec"><h3>Doctors</h3>'+
-    mini(rel.doctors||[],d=>'<div class="mini"><span>'+esc(d.name||'Doctor')+(d.clinic?'<div class="sub">'+esc(d.clinic)+'</div>':'')+'</span><span class="sub">'+esc(fmtDate(d.since))+'</span></div>','Not connected to a doctor')+
-    ((rel.patients||[]).length?'<div style="margin-top:10px"><span class="sub">Connected patients ('+rel.patients.length+')</span>'+rel.patients.map(x=>'<div class="mini"><span>'+esc(x.name||x.email)+'</span></div>').join('')+'</div>':'')+'</div>'+
-   '<div class="sec"><h3>Family and caregivers</h3>'+
-    mini(rel.caregivers||[],c=>'<div class="mini"><span>'+esc(c.name||c.email)+'<div class="sub">'+esc(c.email||'')+'</div></span><span class="sub">'+esc(c.tier||'')+(c.status?' | '+esc(c.status):'')+'</span></div>','No caregivers added')+
-    ((rel.caregiver_for||[]).length?'<div style="margin-top:10px"><span class="sub">Looks after</span>'+rel.caregiver_for.map(x=>'<div class="mini"><span>'+esc(x.name||x.email)+'</span><span class="sub">'+esc(x.tier||'')+'</span></div>').join('')+'</div>':'')+
-    (rel.kids?'<div class="sub" style="margin-top:10px">'+rel.kids+' dependent profile'+(rel.kids>1?'s':'')+' (names are not shown)</div>':'')+'</div>';
-  const mid=
-   '<div class="sec"><h3>Add a note</h3><textarea id="noteIn" rows="3" placeholder="Add notes here"></textarea><div class="acts" style="margin-top:8px"><button class="btn sm" id="noteSave">Save note</button></div></div>'+
-   '<div class="sec"><h3>Activity</h3>'+(T.length?T.map(x=>'<div class="tl"><i class="'+x.k+'"></i><b>'+esc(x.t)+'</b>'+(x.d?'<div>'+esc(x.d)+'</div>':'')+'<div class="by">'+esc(fmtDate(x.at))+(x.by?' by '+esc(x.by):'')+'</div></div>').join(''):'<span class="sub">Nothing yet.</span>')+'</div>';
-  const right2=
-   (u?planBlock(u):'<div class="sec"><h3>Plan</h3><span class="sub">No account yet, so there is no plan to manage.</span></div>')+payBlock(em)+
-   (a?'<div class="lock">The answers below are shown only because this person gave them on their Founding Tester application. Nothing here comes from their app records.</div>'+
-     sec('Contact',['mobile','date_of_birth','city','preferred_channel','social_handle','language','lives_in_ph'],a)+
-     sec('In their words',['motivation','heard_from'],a)+
-     sec('Health (from the application)',['health_conditions','takes_medicines','lab_frequency','specialists_seen','records_location','regular_doctor'],a)+
-     sec('Day to day',['lifestyle','tracks_already','eating_pattern','household_size','works_abroad','caregiver_for_other'],a):'');
+  const dt=v=>{if(!v)return '';const d=new Date(v);if(isNaN(d))return '';const n=Math.floor((Date.now()-d)/864e5);return d.toLocaleString('en-PH',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' · '+(n<=0?'today':n===1?'yesterday':n+' days ago');};
+  const F=(l,h)=>'<div class="fld"><label>'+l+'</label>'+h+'</div>';
+  const FB=h=>'<div class="fbox">'+h+'</div>';
+  const S=(t,h,open)=>'<details class="fsec"'+(open===false?'':' open')+'><summary>'+t+'</summary><div class="fsb">'+h+'</div></details>';
+  // ----- left: brief
+  let L='<div class="fsb fhead">'+F('Name','<div class="fname">'+avatar(p.name,p.email)+'<b>'+esc(p.name||'No name')+'</b></div><div style="margin-top:7px">'+kindBadge+(u?' '+tierBadge(u)+dueBadge(u):'')+'</div>')+'</div>';
+  L+=S('Details',F('Email',FB(esc(p.email)))+F('Phone',FB(esc((a&&a.mobile)||'Not given')))+
+    ((u||a)?F('Place',esc((u&&u.city)||(a&&a.city)||'Not given')):'')+(u?F('Age band',esc(u.age_band))+F('Role',esc(u.role||'patient')):'')+
+    (w&&w.specialty?F('Specialty',esc(w.specialty)):'')+F('First sign up date',esc(fmtDate(p.first)||'Not signed up yet'))+
+    (rel.last_active?F('Last active',esc(fmtDate(rel.last_active))+'<div class="sub">'+(rel.activity_90d||0)+' actions in 90 days</div>'):''));
+  L+=S('Lead source','<b>'+esc(src.label)+'</b><div class="sub">'+esc(src.detail)+'</div>'+(srcP?'<div style="margin-top:6px">Invited by '+link(srcP)+'</div>':''));
+  L+=S('People referred ('+referred.length+')',referred.length?referred.map(x=>'<div class="mini">'+link(x)+'<span class="sub">'+esc(x.stage?x.stage.name:'')+'</span></div>').join(''):'<span class="sub">None</span>');
+  L+=S('Doctors',mini(rel.doctors||[],d=>'<div class="mini"><span>'+esc(d.name||'Doctor')+(d.clinic?'<div class="sub">'+esc(d.clinic)+'</div>':'')+'</span><span class="sub">'+esc(fmtDate(d.since))+'</span></div>','Not connected to a doctor')+
+    ((rel.patients||[]).length?'<div style="margin-top:8px"><span class="sub">Connected patients ('+rel.patients.length+')</span>'+rel.patients.map(x=>'<div class="mini"><span>'+esc(x.name||x.email)+'</span></div>').join('')+'</div>':''));
+  L+=S('Family and caregivers',mini(rel.caregivers||[],c=>'<div class="mini"><span>'+esc(c.name||c.email)+'<div class="sub">'+esc(c.email||'')+'</div></span><span class="sub">'+esc(c.tier||'')+(c.status?' | '+esc(c.status):'')+'</span></div>','No caregivers added')+
+    ((rel.caregiver_for||[]).length?'<div style="margin-top:8px"><span class="sub">Looks after</span>'+rel.caregiver_for.map(x=>'<div class="mini"><span>'+esc(x.name||x.email)+'</span><span class="sub">'+esc(x.tier||'')+'</span></div>').join('')+'</div>':'')+
+    (rel.kids?'<div class="sub" style="margin-top:8px">'+rel.kids+' dependent profile'+(rel.kids>1?'s':'')+' (names not shown)</div>':''));
+  if(u)L+=S('AI features used',aiRow('Meal analysis',rel.ai_food)+aiRow('Label Reader scans',rel.ai_labels)+'<div class="sub" style="margin-top:6px">Counts only. Summaries, document reading and meal photos are not logged per person yet.</div>');
+  if(a){
+    const grp=(t,ks)=>S(t,ks.map(k=>F(LABEL[k],FB(val(k,a[k])))).join(''),false);
+    L+='<div class="fnote">Shown only because this person gave these answers on their Founding Tester application.</div>'+
+      grp('Application: contact',['date_of_birth','preferred_channel','language','lives_in_ph'])+
+      grp('Application: in their words',['motivation','heard_from'])+
+      grp('Application: health',['health_conditions','takes_medicines','lab_frequency','specialists_seen','records_location','regular_doctor'])+
+      grp('Application: day to day',['lifestyle','tracks_already','eating_pattern','household_size','works_abroad','caregiver_for_other']);
+  }
+  // ----- center: tabs and activity
+  const BADGE={note:'NOTE',call:'CALL',stage:'STAGE',plan:'PLAN',ref:'INVITE','':'ACCOUNT'};
+  const posts=T.length?'<div class="tlw">'+T.map(x=>'<div class="tl post" data-k="'+x.k+'"><i class="'+x.k+'"></i><b>'+esc(x.t)+'</b>'+(x.d?'<div>'+esc(x.d)+'</div>':'')+'<div class="by">'+esc(fmtDate(x.at))+(x.by?' by '+esc(x.by):'')+'</div></div>').join('')+'</div>':'<div class="sub" style="padding:16px">Nothing yet.</div>';
+  const C=
+   '<div class="pcard2"><div class="ptabs"><button class="pt on" data-p="note">Create Note</button><button class="pt" data-p="plan">Plan</button><button class="pt" data-p="pay">Payments</button><button class="pt" data-p="tix">Support tickets<span class="tcount" id="tixCount"></span></button></div>'+
+   '<div class="pp" id="pp-note"><textarea id="noteIn" rows="6" placeholder="Write a note about this member..."></textarea><div class="phint">Notes are visible to admins only.</div><div class="pact"><button class="pbtn" id="noteSave">Save note</button></div></div>'+
+      '<div class="pp hide" id="pp-plan">'+(u?planBlock(u):'<div class="sub">No account yet, so there is no plan to manage.</div>')+'</div>'+
+   '<div class="pp hide" id="pp-pay">'+payBlock(em)+'</div>'+
+   '<div class="pp hide" id="pp-tix">'+tixHtml(em)+'</div></div>'+
+   '<div class="pcard2" style="margin-top:20px"><div class="ptitle">Recent activity<span class="fchips" id="fchips"><button class="on" data-f="">All</button><button data-f="note">Notes</button><button data-f="stage">Stages</button><button data-f="plan">Plan and payments</button><button data-f="ref">Invites</button></span></div><div class="posts" id="posts" style="padding:18px 20px 14px">'+posts+'</div></div>';
+  // ----- right
   const at=pfList.indexOf(em),total=pfList.length;
-  const navHtml=at>=0&&total>1?'<div class="pfNav" id="pfNav"><button class="iconb" id="pfPrev" aria-label="Previous person"'+(at<=0?' disabled':'')+'>&#8249;</button><span><b>'+(at+1)+'</b> out of '+total+'</span><button class="iconb" id="pfNext" aria-label="Next person"'+(at>=total-1?' disabled':'')+'>&#8250;</button></div>':'';
-  $('drawerRoot').innerHTML='<div class="ov" id="ov"></div><aside class="dr wide'+(pfMax?' max':'')+'" role="dialog" aria-label="Profile"><div class="hd"><div class="pfhd">'+avatar(p.name,p.email,'pfav')+'<div><h2>'+esc(p.name||'No name')+'</h2><div class="sub">'+kindBadge+' '+(u?tierBadge(u):'')+(u?dueBadge(u):'')+'</div></div></div>'+navHtml+'<div style="display:flex;gap:10px;align-items:center">'+stageSel+(!u?'<button class="btn sm" id="invBtn">Send invitation</button>':'')+'<button class="iconb" id="maxBtn" aria-label="'+(pfMax?'Make smaller':'Make full screen')+'" title="'+(pfMax?'Make smaller':'Full screen')+'">'+(pfMax?'&#10529;':'&#10530;')+'</button><button class="x" id="xBtn" aria-label="Close">&times;</button></div></div><div class="bd">'+
-   (relR.error?'<div class="lock">Doctors, family and activity need supabase/admin_crm.sql to be run.</div>':'')+
-   '<div class="pfgrid"><div>'+left+'</div><div class="pfmain"><div>'+mid+'</div><div>'+right2+'</div></div></div></div></aside>';
-  $('ov').addEventListener('click',closeDrawer);$('xBtn').addEventListener('click',closeDrawer);
+  const myInv=invites.filter(i=>lc(i.email)===em);
+  const due=u?dueHtml(u):'<div class="sub">No plan until they have an account.</div>';
+  const R=
+   '<div class="pnav"><button class="pnb" id="pfPrev" aria-label="Previous person"'+(at<=0?' disabled':'')+'>&#8249;</button><div><b>'+esc(p.name||p.email)+'</b><div class="sub">'+(at>=0&&total>1?(at+1)+' out of '+total:'')+'</div></div><button class="pnb" id="pfNext" aria-label="Next person"'+(at<0||at>=total-1?' disabled':'')+'>&#8250;</button></div>'+
+   '<div class="pcard2" style="margin-top:20px">'+
+   (stageSel?S('Pipeline stage',stageSel):'')+
+   S('Billing',due+(u?'<div class="sub" style="margin-top:6px">Plan: '+esc(TIER_LABEL[u.tier])+' | '+priceHtml(u)+'</div><div class="pact" style="margin-top:8px"><button class="pbtn ghost" id="goPlan">Manage plan</button></div>':''))+
+   S('Invitations',(myInv.length?myInv.map(i=>'<div class="mini"><span>'+esc(INV_KIND[i.kind]||i.kind)+'<div class="sub">'+esc(fmtDate(i.sent_at))+'</div></span><span class="sub">'+esc(i.status)+'</span></div>').join(''):'<div class="sub">None sent</div>')+(!u?'<div class="pact" style="margin-top:8px"><button class="pbtn ghost" id="invBtn">Send invitation</button></div>':''))+
+   (u?S('AI activity','<div class="aiS"><b>'+((rel.ai_food&&rel.ai_food.total)||0)+'</b><span>Meals analyzed</span></div><div class="aiS"><b>'+((rel.ai_labels&&rel.ai_labels.total)||0)+'</b><span>Labels scanned</span></div><div class="aiS"><b>'+(rel.activity_90d||0)+'</b><span>Actions, 90 days</span></div>'):'')+
+   '</div>';
+  $('drawerRoot').innerHTML='<div class="pfview" role="dialog" aria-label="Member profile"><div class="pfbar"><div class="pfbrand"><span class="logo"></span><em>MEMBER PROFILE</em></div>'+
+   '<nav class="pftop"><button data-go="over">Dashboard</button><button data-go="board">Pipeline</button><button data-go="users">Members</button><button data-go="pay">Payments</button></nav>'+
+   '<div class="pfsearch"><input id="pfSearch" placeholder="Search members..." autocomplete="off"><div class="pfres hide" id="pfRes"></div></div><button class="pfx" id="xBtn">Close</button></div>'+
+   '<div class="pfpage">'+(relR.error?'<div class="fnote" style="margin:0 0 14px">Doctors, family and activity need supabase/admin_crm.sql to be run.</div>':'')+
+   '<div class="pfcols"><aside class="pfL"><div class="pcard2"><div class="ph">Member brief</div><div class="pr">'+L+'</div></div></aside><section class="pfC">'+C+'</section><aside class="pfR">'+R+'</aside></div></div></div>';
+  const lg=document.querySelector('.brand img');if(lg){const im=document.createElement('img');im.src=lg.src;im.alt='Bridgette';document.querySelector('.pfbrand .logo').appendChild(im);}
+  $('xBtn').addEventListener('click',closeDrawer);
   const again=()=>openPerson(em);
+  document.querySelectorAll('.pftop [data-go]').forEach(b=>b.addEventListener('click',()=>{closeDrawer();const t=document.querySelector('.tab.nav[data-tab="'+b.dataset.go+'"]');if(t)t.click();}));
+  const showTab=k=>{document.querySelectorAll('.pt').forEach(x=>x.classList.toggle('on',x.dataset.p===k));['note','plan','pay','tix'].forEach(x=>$('pp-'+x).classList.toggle('hide',x!==k));};
+  document.querySelectorAll('.pt').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.p)));
+  if($('goPlan'))$('goPlan').addEventListener('click',()=>{showTab('plan');window.scrollTo(0,0);document.querySelector('.pfview').scrollTo(0,0);});
+  document.querySelectorAll('#fchips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#fchips button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('#posts .post').forEach(x=>{x.style.display=(!f||x.dataset.k===f)?'':'none';});}));
   if($('invBtn'))$('invBtn').addEventListener('click',()=>openInvite([{email:em,name:p.name}],(w&&w.role==='provider')?'provider':a?'founding_tester':'patient',()=>openPerson(em)));
-  $('maxBtn').addEventListener('click',()=>{pfMax=!pfMax;try{localStorage.setItem('pfMax',pfMax?'1':'0');}catch(_){}again();});
   if($('pfPrev'))$('pfPrev').addEventListener('click',()=>openPerson(pfList[at-1]));
   if($('pfNext'))$('pfNext').addEventListener('click',()=>openPerson(pfList[at+1]));
   if($('pfStage'))$('pfStage').addEventListener('change',async e=>{await moveStage(em,e.target.value);again();});
   document.querySelectorAll('[data-open]').forEach(x=>x.addEventListener('click',()=>openPerson(x.dataset.open)));
-  $('noteSave').addEventListener('click',async()=>{
-    const b=$('noteIn').value.trim();if(!b){toast('Write a note first');return;}
-    const r=await db.from('crm_events').insert({email:em,kind:'note',body:b,by_email:myEmail()});
-    if(r.error){toast('Could not save: '+(crmOk?r.error.message:crmHelp));return;}toast('Note saved');again();});
+  $('pfSearch').addEventListener('input',e=>{const q=lc(e.target.value),r=$('pfRes');if(!q){r.classList.add('hide');return;}
+    const m=people.filter(x=>lc(x.name+' '+x.email).includes(q)).slice(0,8);
+    r.innerHTML=m.length?m.map(x=>'<button data-em="'+esc(x.email)+'"><b>'+esc(x.name||x.email)+'</b><span>'+esc(x.email)+'</span></button>').join(''):'<div class="sub" style="padding:10px">No match</div>';r.classList.remove('hide');
+    r.querySelectorAll('button').forEach(b=>b.addEventListener('mousedown',()=>openPerson(b.dataset.em)));});
+  const addEv=async(id,prefix,okMsg)=>{const b=$(id).value.trim();if(!b){toast('Write something first');return;}
+    const r=await db.from('crm_events').insert({email:em,kind:'note',body:prefix+b,by_email:myEmail()});
+    if(r.error){toast('Could not save: '+(crmOk?r.error.message:crmHelp));return;}toast(okMsg);again();};
+  $('noteSave').addEventListener('click',()=>addEv('noteIn','','Note saved'));
   if(u)wirePlan(u,again);
   wirePay(em,again);
+  wireTix(em,()=>{openPerson(em);setTimeout(()=>{const b=document.querySelector('.pt[data-p=tix]');if(b)b.click();},50);});
 }
 
 document.addEventListener('keydown',e=>{
-  const d=document.querySelector('.dr.wide');if(!d)return;
+  const d=document.querySelector('.pfview');if(!d)return;
   const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
   if(e.key==='Escape'){closeDrawer();return;}
   const b=e.key==='ArrowLeft'?$('pfPrev'):e.key==='ArrowRight'?$('pfNext'):null;if(b&&!b.disabled)b.click();
@@ -953,6 +1164,29 @@ function dueHtml(u){
 /* ---------- invitations ---------- */
 const INV_KIND={founding_tester:'Founding tester',patient:'Patient',provider:'Doctor'};
 const INV_LINK={founding_tester:'bridgette.com.ph/founding-testers.html',patient:'bridgette.com.ph',provider:'provider.bridgette.com.ph'};
+let tickets=[],tixOk=false;
+async function loadTickets(){const r=await db.from('support_tickets').select('*').order('created_at',{ascending:false});tixOk=!r.error;tickets=r.error?[]:(r.data||[]);}
+
+const TIX_ST={open:'Open',pending:'Pending',resolved:'Resolved'};
+function tixHtml(em){
+  if(!tixOk)return '<div class="sub">Support tickets are not set up yet. Run supabase/admin_tickets.sql in the Supabase SQL Editor, then refresh.</div>';
+  const list=tickets.filter(t=>lc(t.email)===em);
+  return '<div class="tixnew"><input id="tixSub" placeholder="Ticket subject" maxlength="140"><textarea id="tixBody" rows="3" placeholder="What does this member need help with?"></textarea>'+
+   '<div class="pact" style="justify-content:space-between;align-items:center"><select id="tixPri" aria-label="Priority"><option value="low">Low priority</option><option value="normal" selected>Normal priority</option><option value="high">High priority</option></select><button class="pbtn" id="tixAdd">Create ticket</button></div></div>'+
+   (list.length?list.map(t=>'<div class="tix" data-id="'+t.id+'"><div class="tixh"><b>'+esc(t.subject)+'</b><select class="tixst st-'+t.status+'" data-id="'+t.id+'" aria-label="Status">'+Object.keys(TIX_ST).map(k=>'<option value="'+k+'"'+(k===t.status?' selected':'')+'>'+TIX_ST[k]+'</option>').join('')+'</select></div>'+
+     (t.body?'<div class="tixb">'+esc(t.body).replace(/\n/g,'<br>')+'</div>':'')+
+     '<div class="sub">'+esc(fmtDate(t.created_at))+(t.created_by?' by '+esc(t.created_by):'')+' | '+esc(t.priority)+' priority'+(t.resolved_at?' | resolved '+esc(fmtDate(t.resolved_at)):'')+'</div></div>').join(''):'<div class="sub" style="margin-top:12px">No tickets for this member.</div>');
+}
+function wireTix(em,again){
+  if(!$('tixAdd'))return;
+  const cnt=tickets.filter(t=>lc(t.email)===em&&t.status!=='resolved').length;if(cnt&&$('tixCount'))$('tixCount').textContent=cnt;
+  $('tixAdd').addEventListener('click',async()=>{const sub=$('tixSub').value.trim();if(!sub){toast('Add a subject first');return;}
+    const r=await db.from('support_tickets').insert({email:em,subject:sub,body:$('tixBody').value.trim()||null,priority:$('tixPri').value,created_by:myEmail()});
+    if(r.error){toast('Could not save: '+r.error.message);return;}toast('Ticket created');await loadTickets();again();});
+  document.querySelectorAll('.tixst').forEach(sel=>sel.addEventListener('change',async()=>{
+    const v=sel.value,r=await db.from('support_tickets').update({status:v,updated_at:new Date().toISOString(),resolved_at:v==='resolved'?new Date().toISOString():null}).eq('id',sel.dataset.id);
+    if(r.error){toast('Could not update: '+r.error.message);return;}toast('Ticket '+TIX_ST[v].toLowerCase());await loadTickets();again();}));
+}
 async function loadInvites(){const r=await db.from('crm_invites').select('*').order('sent_at',{ascending:false});invites=r.error?[]:(r.data||[]);}
 function parseRecipients(txt){
   const out=[],bad=[],seen=new Set();
@@ -964,28 +1198,42 @@ function parseRecipients(txt){
   });
   return {out,bad};
 }
+const INV_TPL={
+  founding_tester:{subject:'You are invited to be a Bridgette Founding Tester',button:'Apply as a Founding Tester',message:'Hi {first_name},\n\n'},
+  patient:{subject:'You are invited to Bridgette',button:'Join Bridgette',message:'Hi {first_name},\n\n'},
+  provider:{subject:'You are invited to Bridgette for doctors',button:'See Bridgette for doctors',message:'Hello {first_name},\n\n'}
+};
 function openInvite(prefill,kind,back){
   const pre=(prefill||[]).map(x=>(x.name?x.name+', ':'')+x.email).join('\n');
-  $('drawerRoot').innerHTML='<div class="ov" id="ov"></div><div class="modal" role="dialog" aria-label="Invite people" style="width:min(620px,94vw)"><h2>Invite people</h2>'+
-   '<p class="sub" style="margin:0 0 12px">Sends a Bridgette invitation email from hello@bridgette.com.ph. Everyone gets their own email, and replies come to you.</p>'+
-   '<div class="f"><label for="ivKind">Invitation</label><select id="ivKind">'+Object.keys(INV_KIND).map(k=>'<option value="'+k+'"'+(k===kind?' selected':'')+'>'+INV_KIND[k]+'</option>').join('')+'</select><div class="sub" id="ivLink" style="margin-top:4px"></div></div>'+
-   '<div class="f"><label for="ivTo">Who (one per line: Name, email)</label><textarea id="ivTo" rows="5" placeholder="Ana Cruz, ana@example.com">'+esc(pre)+'</textarea></div>'+
-   '<div class="f"><label for="ivNote">Personal note (optional)</label><textarea id="ivNote" rows="3" placeholder="Hi Ana, it was great meeting you at..."></textarea></div>'+
-   '<div class="f"><label for="ivFrom">Signed as</label><input type="text" id="ivFrom" value="Janah from Bridgette"></div>'+
-   '<label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0 0 14px"><input type="checkbox" id="ivOk" style="margin-top:4px"><span>These people gave us their email or asked to hear from us. Each email says they can reply "stop".</span></label>'+
+  $('drawerRoot').innerHTML='<div class="ov" id="ov"></div><div class="modal" role="dialog" aria-label="Invite people" style="width:min(660px,94vw)"><h2>Invite people</h2>'+
+   '<p class="sub" style="margin:0 0 12px">You write the email. Nothing is filled in for you. It goes out from hello@bridgette.com.ph, one email per person, and replies come to you.</p>'+
+   '<div class="f"><label for="ivTo">Who (one per line: Name, email)</label><textarea id="ivTo" rows="4" placeholder="Ana Cruz, ana@example.com">'+esc(pre)+'</textarea></div>'+
+   '<div class="form2"><div><label for="ivKind">The button links to</label><select id="ivKind">'+Object.keys(INV_KIND).map(k=>'<option value="'+k+'"'+(k===kind?' selected':'')+'>'+INV_KIND[k]+' page</option>').join('')+'</select><div class="sub" id="ivLink" style="margin-top:4px"></div></div>'+
+   '<div><label for="ivTpl">Start from a template (optional)</label><select id="ivTpl"><option value="">Blank</option>'+Object.keys(INV_KIND).map(k=>'<option value="'+k+'">'+INV_KIND[k]+' starter</option>').join('')+'</select></div></div>'+
+   '<div class="f" style="margin-top:12px"><label for="ivSubj">Subject</label><input type="text" id="ivSubj" maxlength="150"></div>'+
+   '<div class="f"><label for="ivMsg">Message</label><textarea id="ivMsg" rows="8" placeholder="Write your message. Leave a blank line between paragraphs. Use {first_name} to greet each person by name."></textarea></div>'+
+   '<div class="form2"><div><label for="ivBtn">Button text (optional)</label><input type="text" id="ivBtn" maxlength="60" placeholder="Leave empty to show the plain link"></div>'+
+   '<div><label for="ivFrom">Invited by (shown in the footer)</label><input type="text" id="ivFrom" value="Janah from Bridgette"></div></div>'+
+   '<p class="sub" style="margin:10px 0">Bridgette adds the logo, your address and a line saying they can reply "stop". You write everything else.</p>'+
+   '<label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0 0 14px"><input type="checkbox" id="ivOk" style="margin-top:4px"><span>These people gave us their email or asked to hear from us.</span></label>'+
    '<div id="ivOut"></div><div class="acts" style="margin-top:6px"><span style="flex:1"></span><button class="btn ghost sm" id="ivCancel">Close</button><button class="btn sm" id="ivSend">Send invitations</button></div></div>';
   const done=()=>{closeDrawer();if(back)back();};
   $('ov').addEventListener('click',done);$('ivCancel').addEventListener('click',done);
-  const link=()=>{$('ivLink').textContent='Button links to '+INV_LINK[$('ivKind').value];};link();$('ivKind').addEventListener('change',link);
+  const link=()=>{$('ivLink').textContent=INV_LINK[$('ivKind').value];};link();$('ivKind').addEventListener('change',link);
+  $('ivTpl').addEventListener('change',e=>{const t=INV_TPL[e.target.value];if(!t)return;
+    if(($('ivSubj').value||$('ivMsg').value.trim())&&!confirm('Replace what you have written with the starter?')){e.target.value='';return;}
+    $('ivSubj').value=t.subject;$('ivMsg').value=t.message;$('ivBtn').value=t.button;$('ivKind').value=e.target.value;link();});
   $('ivSend').addEventListener('click',async()=>{
     const {out,bad}=parseRecipients($('ivTo').value);
     if(!out.length){toast('Add at least one email');return;}
     if(bad.length){toast('No email found in: '+bad[0]);return;}
     if(out.length>25){toast('Send up to 25 at a time');return;}
+    const subject=$('ivSubj').value.trim(),message=$('ivMsg').value.trim();
+    if(!subject||!message){toast('Write a subject and a message first');return;}
     if(!$('ivOk').checked){toast('Tick the box to confirm first');return;}
-    if(!confirm('Send '+out.length+' invitation email'+(out.length>1?'s':'')+'?'))return;
+    if(!confirm('Send "'+subject+'" to '+out.length+' '+(out.length>1?'people':'person')+'?'))return;
     $('ivSend').disabled=true;$('ivOut').innerHTML='<div class="sub">Sending...</div>';
-    const {data,error}=await db.functions.invoke('send-invite',{body:{kind:$('ivKind').value,invites:out,note:$('ivNote').value.trim(),sender_name:$('ivFrom').value.trim()||'The Bridgette team'}});
+    const {data,error}=await db.functions.invoke('send-invite',{body:{kind:$('ivKind').value,invites:out,subject,message,button_text:$('ivBtn').value.trim(),sender_name:$('ivFrom').value.trim()||'The Bridgette team'}});
     $('ivSend').disabled=false;
     if(error||(data&&data.error)){
       let m=(data&&data.error)||'';
