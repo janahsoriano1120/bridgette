@@ -42,10 +42,35 @@ footer p{margin:0 0 6px}
   .npc{flex-direction:column;align-items:center;text-align:center}
   footer .in{flex-direction:column;align-items:center;text-align:center}
 }
+
+/* ===== Bridgette warm rebrand ===== */
+:root{--green:#BFD3A5;--ink:#fff;--muted:#DCE6D0;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.28)}
+html{background:#33201a}
+body{background:transparent!important;color:#EAF1E0}
+body::before{content:"";position:fixed;inset:-30px;background:url(/assets/bg-warm2.jpg) center/cover no-repeat;filter:blur(4px);z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(48,28,18,.6);z-index:-1}
+header{position:relative;background:linear-gradient(to bottom,rgba(40,22,14,.78) 0,rgba(40,22,14,.4) 70%,rgba(40,22,14,0) 100%)!important;border:0!important;padding-bottom:26px}
+.bar{max-width:920px}
+.brand img{height:44px;width:auto;display:block}
+.back{color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:8px 18px;border-radius:100px;font-weight:600;font-size:14px}
+.back:hover{background:rgba(255,255,255,.12);text-decoration:none}
+main{max-width:920px;background:rgba(36,20,13,.42);border:1px solid rgba(255,255,255,.28);border-radius:24px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:44px 52px 40px;margin:8px auto 56px}
+h1,h2,h3{color:#fff}
+.eff{color:#DCE6D0}
+a{color:#fff;text-underline-offset:2px}
+strong{color:#fff}
+.npc{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28)}
+.npc h3{color:#fff}.npc .meta{color:#DCE6D0}
+.npc img,footer img{background:#fff;border-radius:8px;padding:4px}
+footer{background:rgba(0,0,0,.22);border-top:1px solid rgba(255,255,255,.2);color:#DCE6D0}
+footer a{color:#fff}
+table{color:#EAF1E0}th,td{border-color:rgba(255,255,255,.28)!important}
+footer .in{max-width:920px}
+@media(max-width:700px){main{padding:28px 22px 26px;border-radius:18px;margin:4px 12px 40px}.brand img{height:36px}}
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="/">Bridgette</a><a class="back" href="/">Back to bridgette.com.ph</a></div></header>
+<header><div class="bar"><a class="brand" href="/" aria-label="Bridgette home"><img src="/assets/logo-light.png" alt="Bridgette" width="170" height="39"></a><a class="back" href="/">Back to bridgette.com.ph</a></div></header>
 <main>
 <h1>Terms of Service</h1>
 <p class="eff">Effective date: October 25, 2026</p>
