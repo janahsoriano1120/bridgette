@@ -15,8 +15,41 @@
   to = "/shared/index.html"
   status = 200
 
-# Provider sign-up page.
+# Provider site: provider.bridgette.com.ph
+# force = true because landing/ already has an index.html and demo.html at the root.
 [[redirects]]
   from = "https://provider.bridgette.com.ph/"
+  to = "/provider-home/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://provider.bridgette.com.ph/login"
+  to = "/provider-home/login.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://provider.bridgette.com.ph/signup"
   to = "/provider-signup/index.html"
   status = 200
+  force = true
+
+[[redirects]]
+  from = "https://provider.bridgette.com.ph/app"
+  to = "/provider-app/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://provider.bridgette.com.ph/app/*"
+  to = "/provider-app/index.html"
+  status = 200
+  force = true
+
+# Interactive demo with sample data.
+[[redirects]]
+  from = "https://provider.bridgette.com.ph/demo"
+  to = "/provider-test/index.html"
+  status = 200
+  force = true

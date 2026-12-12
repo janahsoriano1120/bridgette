@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridgette for providers</title>
+<meta name="description" content="Your patients share their health story with you, with their consent. See it in one place before the visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ol:#5C7340;--old:#465A31;--fo:#27341F;--cr:#FAF6EE;--ink:#1A1C1E;--mu:#6b6c64;--ln:#E6DFCF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55;background:var(--cr)}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.012em;margin:0}
+.btn{display:inline-flex;align-items:center;border-radius:999px;padding:13px 26px;font-weight:700;font-size:15px;border:1.5px solid var(--ol);background:var(--ol);color:#fff;font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--old);border-color:var(--old)}
+.btn.g{background:transparent;color:var(--fo);border-color:var(--fo)}.btn.g:hover{background:var(--fo);color:#fff}
+.btn.s{padding:9px 20px;font-size:14px}
+.top .btn,.sec .btn,.close .btn{background:#fff;border-color:#fff;color:var(--fo)}.top .btn:hover,.sec .btn:hover,.close .btn:hover{background:#EEF3E6;border-color:#EEF3E6}
+.top .btn.g,.sec .btn.g,.close .btn.g{background:transparent;color:#fff;border-color:#fff}.top .btn.g:hover,.sec .btn.g:hover,.close .btn.g:hover{background:#fff;color:var(--fo)}
+a:focus-visible,button:focus-visible{outline:3px solid #8FB06A;outline-offset:3px}
+.sec{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#24402B var(--img) var(--pos,center)/cover no-repeat;display:flex;flex-direction:column;justify-content:center}
+.sec::before{content:"";position:absolute;inset:0;background:var(--img) var(--pos,center)/cover no-repeat;filter:blur(11px);-webkit-mask-image:linear-gradient(var(--dir,90deg),#000 0,#000 40%,transparent 68%);mask-image:linear-gradient(var(--dir,90deg),#000 0,#000 40%,transparent 68%);z-index:-2}
+.sec::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--dir,90deg),rgba(22,56,33,.92) 0,rgba(22,56,33,.8) 40%,rgba(22,56,33,0) 70%);z-index:-1}
+.sec.r{--dir:270deg}.sec.r .in{margin-left:auto}
+.sec .in{max-width:470px}
+.sec.pad{padding:110px 0;min-height:clamp(480px,38vw,620px)}
+.top::before{-webkit-mask-image:none;mask-image:none}.top::after{background:linear-gradient(180deg,rgba(22,56,33,.96) 0,rgba(22,56,33,.6) 80px,rgba(22,56,33,0) 150px),linear-gradient(90deg,rgba(22,56,33,.94) 0,rgba(22,56,33,.86) 40%,rgba(22,56,33,.72) 100%)}
+.mk{position:absolute;right:0;top:50%;transform:translateY(-46%);width:min(55%,820px);z-index:0;margin:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%);mask-image:linear-gradient(90deg,transparent 0,#000 5%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}.mk img{display:block;width:100%;height:auto;border-radius:16px 0 0 16px}
+
+.top{min-height:clamp(560px,44vw,700px)}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1260px;margin:0 auto;padding:20px 28px}
+header img{height:56px;display:block}
+header nav{display:flex;align-items:center;gap:22px;font-size:15px}
+header nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.hero{padding:56px 28px 70px;width:100%;max-width:1260px;margin:auto}
+.hero h1{font-size:clamp(34px,3.7vw,52px);line-height:1.08;max-width:500px;margin:0 0 20px}
+.hero p{font-size:18px;color:#E6EDDD;max-width:430px;margin:0 0 28px}
+.sec h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin-bottom:16px}.sec p{color:#DCE6D0;font-size:17.5px;margin:0 0 22px}
+.sec ul.l{list-style:none;padding:0;margin:0}.sec ul.l li{padding:13px 0;border-top:1px solid rgba(255,255,255,.25);font-size:16.5px}.sec ul.l li b{font-weight:700}.sec ul.l li span{display:block;color:#CFDAC3;font-size:14.5px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero p.fine{font-size:14px;color:#CFDAC3;margin:18px 0 0}
+.clinic{padding:84px 0 0;text-align:center}
+.clinic h2{font-size:clamp(30px,3.8vw,46px);line-height:1.1;max-width:720px;margin:0 auto 14px}
+.clinic p{color:var(--mu);font-size:18px;max-width:560px;margin:0 auto 44px}
+.clinic img{display:block;width:100%;height:auto}
+.row{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;padding:96px 0}
+.row.rev{grid-template-columns:1.1fr 1fr}.row.rev .ph{order:-1}
+.row h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin-bottom:16px}
+.row p{color:#4a4b45;font-size:17px;margin:0 0 22px}
+.row ul{list-style:none;padding:0;margin:0}
+.row li{padding:14px 0;border-top:1px solid var(--ln);font-size:16px}.row li b{font-weight:700}
+.row li span{display:block;color:var(--mu);font-size:14.5px}
+.ph{border-radius:22px;overflow:hidden;box-shadow:0 22px 56px rgba(39,52,31,.22)}.ph img{display:block;width:100%;height:auto}
+.blurx{position:relative;color:#fff;overflow:hidden;isolation:isolate;background:#24402B}
+.blurx::before{content:"";position:absolute;inset:-24px;background:var(--img) center/cover no-repeat;filter:blur(var(--b,7px));z-index:-2}
+.blurx::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(22,56,33,var(--o1,.84)),rgba(22,56,33,var(--o2,.76)));z-index:-1}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding:96px 0}
+.bh{font-size:clamp(28px,3.4vw,40px);text-align:center;padding-top:84px;margin:0}
+.three h3{font-size:34px;margin-bottom:10px}.three p{margin:0;color:#DCE6D0;font-size:16.5px}
+.fam ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fam li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}.fam li svg{flex:none;margin-top:4px}
+.head{padding-top:96px}.head h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}.head p{color:var(--mu);font-size:17px;margin:0}
+.tbl{margin-top:30px;border-top:2px solid var(--fo)}
+.tr{display:grid;grid-template-columns:1fr 1.3fr 1.6fr;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--ln)}
+.tr h3{font-size:24px}.tr .am{font-family:Georgia,serif;font-size:30px}.tr .am small{font-family:'DM Sans';font-size:14px;color:var(--mu)}
+.tr span{color:#4a4b45;font-size:15.5px}
+.note{color:var(--mu);font-size:14.5px;margin:16px 0 0}
+.close{margin-top:100px;padding:100px 28px;text-align:center;color:#fff;position:relative;isolation:isolate;overflow:hidden;background:#24402B var(--img) center/cover}.close::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;filter:blur(6px);z-index:-2}.close::after{content:"";position:absolute;inset:0;background:rgba(22,56,33,.8);z-index:-1}
+.close h2{line-height:1.12;font-size:clamp(30px,4vw,48px);max-width:700px;margin:0 auto 14px}.close p{color:#DCE6D0;font-size:18px;margin:0 0 28px}
+.close .cta{justify-content:center}
+footer{background:var(--fo);color:#AEB9A0;font-size:14px;padding:0 28px 34px}footer div{max-width:1120px;margin:0 auto;border-top:1px solid #3a4930;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.mk{position:static;transform:none;width:100%;margin-top:30px;-webkit-mask-image:none;mask-image:none}.sec::after{background:rgba(22,56,33,.8)}.sec::before{-webkit-mask-image:none;mask-image:none}.sec.pad{padding:70px 0}.sec.r .in{margin-left:0}.row,.row.rev,.three{grid-template-columns:1fr;gap:34px}.row.rev .ph{order:0}.tr{grid-template-columns:1fr;gap:6px}header nav a.h{display:none}.row{padding:60px 0}.fam{padding:70px 0}.fam::after{background:rgba(22,56,33,.84)}}
+
+.bento{padding-top:84px}.bento h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;max-width:680px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(2,minmax(280px,1fr));gap:18px}
+.tile{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;color:#fff;display:flex;align-items:flex-end;background:#24402B var(--img) var(--pos,center)/cover no-repeat}
+.tile.big{grid-row:span 2;min-height:560px}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,56,33,.94) 0,rgba(22,56,33,.78) 38%,rgba(22,56,33,0) 72%);z-index:-1}
+.tile .tx{padding:30px;max-width:520px}.tile h3{font-size:clamp(22px,2.2vw,30px);line-height:1.15;margin-bottom:8px}.tile p{margin:0;color:#DCE6D0;font-size:15.5px}.tile p b{color:#fff}
+.demo{padding:90px 0;margin-top:90px;text-align:center}.demo h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:12px}.demo p{color:#DCE6D0;font-size:18px;max-width:520px;margin:0 auto 26px}.demo .cta{justify-content:center}.demo .btn{background:#fff;border-color:#fff;color:var(--fo)}
+.sec.ctr{margin-top:0;padding:110px 0;text-align:center;min-height:0}.sec.ctr::before{-webkit-mask-image:none;mask-image:none}.sec.ctr::after{background:rgba(22,56,33,.84)}
+.sec.ctr .w{max-width:820px}.sec.ctr h2{font-size:clamp(30px,3.8vw,46px)}.sec.ctr p{max-width:560px;margin:0 auto 30px}
+.sec ul.g4{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;text-align:left}
+@media(max-width:900px){.grid{grid-template-columns:1fr;grid-template-rows:none}.tile,.tile.big{min-height:380px;grid-row:auto}.sec ul.g4{grid-template-columns:1fr}.demo{margin-top:60px}}
+.trends{padding-top:96px}.trends .th h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;max-width:760px;margin-bottom:14px}.trends .th p{color:var(--mu);font-size:18px;max-width:640px;margin:0}
+.steps{list-style:none;margin:40px 0 36px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s;border-top:2px solid var(--fo)}
+.steps li{counter-increment:s;padding:20px 28px 0 0}.steps li::before{content:counter(s);display:block;font-family:Georgia,serif;font-size:30px;color:var(--ol);margin-bottom:6px}.steps li b{display:block;font-size:17px;margin-bottom:4px}.steps li span{color:#4a4b45;font-size:15.5px}
+.lab{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(39,52,31,.22);border:1px solid var(--ln);background:#fff}.lab img{display:block;width:100%;height:auto}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.trends{padding-top:64px}}
+.bg{padding-bottom:96px}.bg .bento h2,.bg .trends .th h2{color:#fff}.bg .trends .th p{color:#DCE6D0}
+.bg .steps{border-top-color:rgba(255,255,255,.55)}.bg .steps li::before{color:#BFD3A5}.bg .steps li b{color:#fff}.bg .steps li span{color:#DCE6D0}
+.bg .lab{border-color:rgba(255,255,255,.4);box-shadow:0 28px 70px rgba(0,0,0,.4)}
+/* one fixed background for the whole page */
+body{background:#1f3a27}
+body::before{content:"";position:fixed;inset:-30px;background:url(/provider-home/teamtable.jpg) center/cover no-repeat;filter:blur(9px);z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,56,33,.8);z-index:-1}
+.top.sec,.sec.ctr,.bg.blurx,.demo.blurx,.close{background:none}
+.top.sec::before,.top.sec::after,.sec.ctr::before,.sec.ctr::after,.bg.blurx::before,.bg.blurx::after,.demo.blurx::before,.demo.blurx::after,.close::before,.close::after{display:none}
+.demo.blurx{background:rgba(255,255,255,.07);border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.close{background:rgba(0,0,0,.16)}
+.head h2{color:#fff}.head p{color:#DCE6D0}.tbl{border-top-color:rgba(255,255,255,.55)}.tr{border-bottom-color:rgba(255,255,255,.25)}
+.tr h3,.tr .am{color:#fff}.tr .am small{color:#CFDAC3}.tr span{color:#DCE6D0}.note{color:#CFDAC3}
+footer{background:var(--fo)}
+.admin{display:block;padding-top:96px;padding-bottom:96px;color:#fff}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-bottom:44px}.admin h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;margin-bottom:16px;color:#fff}.admin p{color:#DCE6D0;font-size:17.5px;margin:0 0 24px}
+.al{list-style:none;margin:0;padding:0}.al li{padding:13px 0;border-top:1px solid rgba(255,255,255,.25);font-size:16.5px}.al li b{font-weight:700}.al li span{display:block;color:#CFDAC3;font-size:14.5px}
+.admin figure.lab{margin-top:24px}.lab.an{border-color:rgba(255,255,255,.4);box-shadow:0 28px 70px rgba(0,0,0,.4)}
+@media(max-width:900px){.ad{grid-template-columns:1fr;gap:28px}.admin{gap:34px;padding-top:64px;padding-bottom:64px}}
+.feat{padding-top:96px;padding-bottom:96px;color:#fff}.feat h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;margin-bottom:12px}.feat .fl{color:#DCE6D0;font-size:17.5px;max-width:640px;margin:0 0 36px}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:24px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ft{min-height:28px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.fn{font-size:13.5px;font-weight:700;color:#BFD3A5}
+.tg{font-size:12px;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:2px 10px;color:#fff}
+.fc h3{font-size:22px;line-height:1.2;margin-bottom:8px}.fc p{margin:0;color:#DCE6D0;font-size:15.5px}
+@media(max-width:900px){.fg{grid-template-columns:1fr}.feat{padding-top:64px;padding-bottom:64px}}@media(min-width:901px) and (max-width:1100px){.fg{grid-template-columns:repeat(2,1fr)}}
+.nt{margin-bottom:96px}.admin figure.lab.nm{margin-top:0}
+@media(max-width:900px){.nt{margin-bottom:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="sec top" style="--img:url(/provider-home/teamtable.jpg);--pos:center 40%"><header><a href="/" aria-label="Bridgette for providers"><img src="/provider-home/logo-white.png" alt="Bridgette"></a>
+<nav aria-label="Main"><a class="h" href="#see">What you see</a><a class="h" href="#trends">Trends</a><a class="h" href="#consent">Consent</a><a class="h" href="#pricing">Pricing</a><a href="/login">Login</a><a class="btn s" href="/signup">Request access</a></nav></header>
+<figure class="mk"><img src="/provider-home/hero-hist.jpg" alt="Patient history and family history, with prescribed medications"></figure><section class="hero"><h1>Your patients' whole story, ready before the visit.</h1>
+<p>Patients share their labs, medications and daily logs with you, with their consent. You open one page and see it all. You decide what it means.</p>
+<div class="cta"><a class="btn" href="/signup">Request doctor access</a><a class="btn g" href="/provider-test/">Try the demo</a></div>
+<p class="fine">First 10 providers get 3 months free and a locked-in rate for life.</p></section></div>
+
+<main>
+<div class="bg blurx" style="--img:url(/provider-home/sofa.jpg);--b:7px;--o1:.74;--o2:.66"><section class="w bento" id="see"><h2>Everything the patient chose to share, in one place.</h2>
+<div class="grid">
+<article class="tile big" style="--img:url(/provider-home/clinic.jpg);--pos:20% center"><div class="tx"><h3>One page. The whole picture, in the room.</h3><p>Open your patient's record on your laptop while they sit across from you. Labs, medications and logs, already organized.</p></div></article>
+<article class="tile" style="--img:url(/provider-home/phone-full.jpg);--pos:70% 8%"><div class="tx"><h3>Your patient sends their story. You open it.</h3><p><b>Share link</b> works for any provider. <b>Live connection</b> adds two-way messages on a paid plan.</p></div></article>
+<article class="tile" style="--img:url(/provider-home/office.jpg);--pos:40% center"><div class="tx"><h3>Shown the way the lab printed it.</h3><p>Results sit next to the report's own ranges. Bridgette organizes what the patient shared. It does not interpret it.</p></div></article>
+</div></section></div>
+
+<div class="bg blurx" style="--img:url(/provider-home/office.jpg);--b:7px;--o1:.74;--o2:.66"><section class="trends w" id="trends"><div class="th"><h2>From a lab upload to a trend on your dashboard.</h2><p>Your patient adds their lab reports to Bridgette. AI reads the values, and every result arrives as a trend you can check against the original.</p></div>
+<ol class="steps"><li><b>The patient uploads their labs</b><span>A photo or PDF of the lab report, added in the Bridgette app.</span></li><li><b>AI reads the values</b><span>It reads each value and the range printed on the report. It does not interpret them.</span></li><li><b>You see the trend</b><span>Each result reaches your dashboard with the lab's own range and a link to the original file.</span></li></ol>
+<figure class="lab"><img src="/provider-home/labs.jpg" alt="Lab results in Bridgette: HbA1c, fasting glucose, LDL and creatinine as trends, with each report listed and linked to its original file"></figure></section></div>
+
+<section class="w admin" id="admin"><div class="nt"><div class="ad"><div><h2>Write a note once. It goes to your patient's Bridgette app.</h2>
+<p>Add a note for any patient, on Bridgette or not. The patient accepts it before other doctors can see it, and the record is added to their Bridgette vault.</p></div>
+<ul class="al"><li><b>Sent to their Bridgette app</b><span>Your note, vitals, prescription and referral reach the patient, not a paper file.</span></li><li><b>Not on Bridgette yet? We invite them</b><span>Add their name and email, so they start owning their health data too.</span></li><li><b>They are reminded to book the follow-up</b><span>Set the date once. The patient gets reminders so the next consultation does not get missed.</span></li><li><b>Added to their vault</b><span>The record stays with the patient, for every doctor they choose to share it with.</span></li></ul></div>
+<figure class="lab an nm"><img src="/provider-home/note-form.jpg" alt="The full Add a note form: patient on Bridgette or invited, note, vitals, prescription, supplements, referral, follow-up date and attached original"></figure></div>
+<div class="ad"><div><h2>Copy what is already there. Your notes join the patient's story.</h2>
+<p>Bridgette is meant to take admin work off your day. With the patient's consent, their history, medications and the notes from their other doctors are already in one place. Copy what you need into your own note instead of typing it from scratch. What you write is then added to the patient's story, so the next doctor can copy yours.</p></div>
+<ul class="al"><li><b>Copy the history</b><span>Conditions, allergies and family history, ready for your note.</span></li><li><b>Copy the medications</b><span>What each doctor prescribed and when, without retyping the list.</span></li><li><b>Copy care team notes</b><span>Observations, action items and follow-ups, with who wrote them and when.</span></li><li><b>Your notes join the patient's story</b><span>You review and edit your note first. Then it is added to their record.</span></li></ul></div>
+<figure class="lab an"><img src="/provider-home/card-full.jpg" alt="Medications, history and care team in one card, ready to copy into your note"></figure>
+<figure class="lab an"><img src="/provider-home/notes.jpg" alt="Doctors' notes grouped by who wrote them, newest first, with action items and prescribed medications"></figure></section>
+
+<section class="w feat" id="more"><h2>And the rest of your practice's day.</h2><p class="fl">For doctors and the allied health team around the patient: coaches, therapists, dietitians and more.</p><div class="fg"><article class="fc"><div class="ft"><span class="fn">Lifestyle logs</span></div><h3>See what happens between visits</h3><p>Food, activity and sleep the patient chose to share, right next to their labs.</p></article><article class="fc"><div class="ft"><span class="fn">Care Between Visits</span><span class="tg">Coming soon</span></div><h3>Your guidance, as reminders</h3><p>Turn what you said in the visit into gentle reminders the patient sees every day.</p></article><article class="fc"><div class="ft"><span class="fn">Adherence</span><span class="tg">Coming soon</span></div><h3>See if the plan is being followed</h3><p>Know whether patients follow your guidance. On Premium, you and the patient both get a supportive reminder when a log falls outside the plan you set.</p></article><article class="fc"><div class="ft"><span class="fn">Care Triggers</span><span class="tg">Premium, coming soon</span></div><h3>Alerts you set, patients approve</h3><p>Pick a lab or plan rule. The patient accepts, denies or revokes each one. Alerts are factual matches, never judgments.</p></article><article class="fc"><div class="ft"><span class="fn">Scribe Hub</span><span class="tg">Add-on, coming soon</span></div><h3>Talk. Scribe Hub drafts the note.</h3><p>Taglish and English consultations become a SOAP note draft. You review and edit before anything reaches the patient.</p></article><article class="fc"><div class="ft"><span class="fn">Messages</span></div><h3>Message your patients</h3><p>Two-way chat on a live connection. If the patient allows it, a caregiver can message you too, always labelled as from the caregiver.</p></article><article class="fc"><div class="ft"><span class="fn">Schedule</span></div><h3>Your day in one view</h3><p>Today's visits, follow-ups you set and notes waiting for your review.</p></article><article class="fc"><div class="ft"><span class="fn">Practice panel</span><span class="tg">Group, coming soon</span></div><h3>One panel for the whole practice</h3><p>With the patient's consent, a patient seen by one doctor can be picked up by another without losing their story.</p></article><article class="fc"><div class="ft"><span class="fn">Clinic admin</span><span class="tg">Clinic</span></div><h3>Run the practice, not the records</h3><p>Admins manage seats, billing and usage. They never see patient health data.</p></article></div></section>
+
+<section class="demo blurx" style="--img:url(/provider-home/demo.jpg);--b:9px;--o1:.86;--o2:.82"><div class="w"><h2>Try the full demo.</h2><p>Click through the dashboard, patient records, messages and schedule with sample data. No sign-up.</p><div class="cta"><a class="btn" href="/provider-test/">Open the interactive demo</a></div></div></section>
+
+<section class="sec fam ctr" id="consent" style="--img:url(/provider-home/sofa.jpg);--pos:center 40%"><div class="w"><h2>Behind every record is a family.</h2>
+<p>Bridgette is built around the patient and the people who look after them. Philippine Data Privacy Act first.</p>
+<ul class="l g4">
+<li>Specific, informed and revocable consent</li>
+<li>Every clinical judgment stays with you</li>
+<li>Doctor review before any note reaches a patient</li>
+<li>Clinic admins see seats and billing, never patient health data</li></ul></div></section>
+
+<div class="w head" id="pricing"><h2>Pricing per doctor, per month.</h2><p>The same platform at every size.</p>
+<div class="tbl">
+<div class="tr"><h3>Solo</h3><div class="am">₱199<small> / doctor</small></div><span>Patient management, full health story view, care between visits.</span></div>
+<div class="tr"><h3>Group</h3><div class="am">₱149<small> / doctor</small></div><span>3 to 10 doctors. Shared practice panel, one invoice, 1 free Premium patient account per doctor.</span></div>
+<div class="tr"><h3>Clinic</h3><div class="am">Custom</div><span>11 or more doctors. Practice admin dashboard, onboarding and training.</span></div></div>
+<p class="note">Scribe Hub is an optional per-seat add-on. Care between visits and Scribe Hub are coming to the web app.</p></div>
+
+<section class="close" style="--img:url(/provider-home/office.jpg)"><h2>See your patients' story before they walk in.</h2><p>Request access and we will set up your workspace with you.</p>
+<div class="cta"><a class="btn" href="/signup">Request doctor access</a><a class="btn g" href="/login">Login</a></div></section>
+</main>
+<footer><div><span>Bridgette Health Inc., Bonifacio Global City, Taguig</span><a href="https://bridgette.com.ph">For patients</a></div></footer>
+</body></html>

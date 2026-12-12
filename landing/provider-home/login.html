@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | Bridgette for providers</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fo:#27341F;--tc:#5C7340;--tcd:#465A31;--cr:#FAF6EE;--mu:#6b6c64;--ln:#E3DACA}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);font-family:'DM Sans',system-ui,sans-serif;color:#1A1C1E;background:var(--cr);line-height:1.5}
+a{color:inherit}
+.l{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(28px,7vw,96px)}
+.l img.lg{height:44px;display:block;margin:0 0 44px}
+.l h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(32px,3.4vw,42px);line-height:1.1;margin:0 0 10px;letter-spacing:-.012em}
+.l .sub{color:var(--mu);margin:0 0 28px;font-size:16.5px}
+form{max-width:400px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+input{width:100%;border:1.5px solid var(--ln);border-radius:14px;background:#fff;padding:14px 16px;font:inherit;font-size:16px}
+input:focus{outline:3px solid #C8D8B4;border-color:var(--tc)}
+.go{width:100%;margin-top:22px;border:0;border-radius:999px;background:var(--tc);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:15px;cursor:pointer}
+.go:hover{background:var(--tcd)}.go:disabled{opacity:.6;cursor:default}
+.row{display:flex;justify-content:space-between;margin-top:16px;font-size:14.5px}
+.row button{background:none;border:0;padding:0;font:inherit;color:var(--fo);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.er,.ok{display:none;margin-top:16px;border-radius:12px;padding:11px 14px;font-size:14.5px}
+.er{background:#FBE4DA;color:#9A3412}.ok{background:#E9F0DE;color:#3F5229}
+.new{margin-top:34px;padding-top:22px;border-top:1px solid var(--ln);max-width:400px;font-size:15px;color:var(--mu)}
+.new a{color:var(--fo);font-weight:700}
+.r{background:linear-gradient(90deg,rgba(12,48,28,.0),rgba(12,48,28,0)),#1F5A3A url(/provider-home/clinic.jpg) 52% center/cover no-repeat;min-height:100vh}
+a:focus-visible,button:focus-visible{outline:3px solid var(--tc);outline-offset:3px}
+@media(max-width:860px){body{grid-template-columns:1fr}.r{display:none}}
+</style></head><body>
+<main class="l"><a href="/"><img class="lg" src="/provider-home/logo-full.png" alt="Bridgette"></a>
+<h1>Welcome back, Doc.</h1><p class="sub">Login to see your patients' stories.</p>
+<form id="f"><label for="e">Email</label><input id="e" type="email" autocomplete="username" required>
+<label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required>
+<button class="go" id="b" type="submit">Login</button>
+<div class="row"><button type="button" id="fg">Forgot password</button></div>
+<div class="er" id="er" role="alert"></div><div class="ok" id="ok"></div></form>
+<p class="new">New to Bridgette? <a href="/signup">Request provider access</a></p></main>
+<aside class="r" aria-hidden="true"></aside>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const sb=window.supabase&&window.supabase.createClient('https://rkyxxxmbrwvgrljiqzdp.supabase.co','sb_publishable_0CYJ10mUwscehXGMBSf-UA_jOXpRipg');
+const $=id=>document.getElementById(id);
+const err=m=>{$('er').style.display=m?'block':'none';$('er').textContent=m||'';$('ok').style.display='none'};
+const ok=m=>{$('ok').style.display='block';$('ok').textContent=m;$('er').style.display='none'};
+async function go(){const {data}=await sb.auth.getSession();if(!data.session)return false;
+  const r=(await sb.from('profiles').select('role').eq('id',data.session.user.id).maybeSingle()).data;
+  if(r&&r.role==='provider'){location.href=location.pathname.indexOf('/provider-home')===0?'/provider-app/':'/app/';return true}
+  await sb.auth.signOut();err('This account is not a provider account. Patients use the Bridgette app.');return false}
+$('f').addEventListener('submit',async e=>{e.preventDefault();err('');if(!sb){err('Could not load. Refresh the page.');return}
+  $('b').disabled=true;const r=await sb.auth.signInWithPassword({email:$('e').value.trim(),password:$('p').value});
+  if(r.error){$('b').disabled=false;err(r.error.message==='Invalid login credentials'?'That email or password is not right.':r.error.message);return}
+  await go();$('b').disabled=false});
+$('fg').addEventListener('click',async()=>{const m=$('e').value.trim();if(!m){err('Type your email first, then click Forgot password.');return}
+  const r=await sb.auth.resetPasswordForEmail(m,{redirectTo:location.origin+'/login'});r.error?err(r.error.message):ok('Check your email for a reset link.')});
+if(/notprovider/.test(location.search))err('This account is not a provider account. Patients use the Bridgette app.');
+if(sb)go();
+</script></body></html>
