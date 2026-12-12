@@ -462,6 +462,45 @@ body{font-size:16px}
 #lgv .ok{margin-top:12px;background:#E9F0DE;color:#3F5229;border-radius:10px;padding:10px 12px;font-size:13.5px;display:none}
 .ldg{padding:40px;text-align:center;color:#6b6c64}
 #dock{display:none!important}
+
+#dock{display:none!important}
+.mgw{display:grid;grid-template-columns:340px 1fr;background:#fff;border-radius:22px;box-shadow:var(--sh);overflow:hidden;height:calc(100vh - 150px);min-height:480px}
+.mgl{border-right:1px solid #EFEAE0;display:flex;flex-direction:column;min-width:0}
+.mgs{margin:12px;border:1px solid #E3DCCB;border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;outline:0;background:#fff}
+.mgi{overflow:auto;flex:1}
+.mgr{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid #F1ECE0;cursor:pointer;align-items:flex-start;width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;font:inherit;color:inherit}
+.mgr:hover{background:#FBF8F1}.mgr.on{background:#F4EDE0}
+.mgr .g{flex:1;min-width:0}.mgr .nm{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}.mgr .nm small{font-weight:500;color:var(--mu);font-size:12.5px;white-space:nowrap}
+.mgr .pv{color:var(--mu);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.mgr .un{background:var(--t);color:#fff;border-radius:999px;font-size:11.5px;font-weight:700;padding:1px 7px;align-self:center}
+.mgt{display:flex;flex-direction:column;min-width:0;min-height:0}
+.mgh{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #EFEAE0}
+.mgb{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:8px;background:#FDFBF6}
+.mgm{max-width:72%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.mgm small{display:block;margin-top:3px;font-size:11.5px;opacity:.7}
+.mgm.them{background:#EEE8DB;align-self:flex-start;border-bottom-left-radius:5px}
+.mgm.cg{background:#E9F0DE;align-self:flex-start;border-bottom-left-radius:5px}
+.mgm.me{background:var(--t);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.mgm b.who{display:block;font-size:12px;margin-bottom:2px}
+.mgm .att{display:inline-block;margin-top:5px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.08);font-size:12.5px;font-weight:600}
+.mgn{align-self:center;background:#F1ECE0;color:#5b4a38;font-size:12.5px;text-align:center;border-radius:12px;padding:6px 12px;max-width:92%}
+.mgf{display:flex;gap:10px;padding:12px 14px;border-top:1px solid #EFEAE0;align-items:flex-end}
+.mgf textarea{flex:1;border:1px solid #E3DCCB;border-radius:14px;padding:10px 13px;font:inherit;font-size:14.5px;resize:none;max-height:120px;outline:0}
+.mgf textarea:focus{border-color:var(--t)}
+.mgx{display:flex;flex:1;align-items:center;justify-content:center;color:var(--mu);text-align:center;padding:30px}
+@media(max-width:900px){.mgw{grid-template-columns:1fr;height:auto;min-height:0}.mgw.sel .mgl{display:none}.mgw:not(.sel) .mgt{display:none}.mgb{min-height:50vh;max-height:60vh}.mgback{display:inline-flex!important}}
+.mgback{display:none;border:0;background:none;font:inherit;font-weight:600;color:var(--t);padding:0;cursor:pointer}
+
+.wnb{position:fixed;inset:0;background:rgba(30,20,10,.45);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.wnc{background:#fff;border-radius:22px;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:24px 26px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.wnc h3{font-size:20px;margin:0 0 4px}.wnc label{display:block;font-weight:600;margin:14px 0 6px;font-size:13.5px}
+.wnc input,.wnc textarea{width:100%;border:1px solid #E3DCCB;border-radius:12px;padding:10px 12px;font:inherit;font-size:14.5px;outline:0;background:#fff}
+.wnc input:focus,.wnc textarea:focus{border-color:var(--t)}.wnc textarea{resize:vertical;min-height:110px}
+.wnm{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px;margin-bottom:8px}
+.wnr{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.wnerr{color:#B5451B;font-size:13.5px;margin-top:10px}
+.wntoast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2B3226;color:#fff;padding:12px 18px;border-radius:14px;z-index:95;font-size:14px;max-width:92vw}
+@media(max-width:600px){.wnm{grid-template-columns:1fr 1fr}.wnm input:first-child{grid-column:1/3}}
 </style></head><body>
 <div class="frame"><nav class="rail" id="nav" aria-label="Main"></nav><div class="col"><header class="tb2"><div class="lg"><img class="logo" alt="Bridgette" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJMAAABPCAYAAADvGfdBAAAqoElEQVR4nO29e7xmZ1Xn+V3refbe7+WcU/eqJAQwRBpFPgKjqGNjI8olqSTY4w2bptVmQJQWEIxJVSXEALkHFERtbcd7+xm1Z9QWCYwI4+ggqIy3YRBR7rlWUnXqXN7L3vt51po/9n5PnaQSsJuQClWsfN6cU+fU+9Z+9/vb6/Jbv7W28CX7rPafj1zMIEEZSlQDqvpdbbbzFftZEa0daHNDisZ3X3fb6T7c02p6ug/g0Wy/cvhiKpQqREpxxrTPTVluDHH84yvBX1J4lsIzpQiS4NeOXHS6D/m02pfA9BD21h95DiMVSgIRKLAnzup840qwC3cw37E2szcOJV8UMSJOJUpl8IuHLz7dh37a7Etgegjbt1QSLVDgRGxFnDcsDUdfM2onVM2G7x0We2atXxM8Pz7gRIFKIgP8dB/6abMvgelB7BePXIymQAEEdxkIr0pSfWfVTryg9dIaQjPxsqy+HrM3KjYO7gQgmPJrV52d3ulLYHqA/cfDFzPIxkCFCAzVv2OS44/tkHksSIgZ4ERpGflcUhj+m8Lt3we8//tKZcrPn4Xh7ktg2mY3v7rLkwZaUOKUkr9yo41vXI6+UtjchYyoIyKIOzHPfawprqV41UDseRGnACoJjDTw01eeXYD6Epi22a6lgtg60R31vESbrl4ZFF9RpNowQ8xxEwDUu5NXpNp2D8pz5hZvDuTHBZzgRplhuTy7Tu/Z9W4/i73t8EUMkzNUJYrLQHm5x/F3D9oJkVbUQaQD0tZXc4InKdPEQyyfFiW+JrgVEacEYm38xyNnj3f6Eph6G2tgqAWlwFD9WaszPzIKTVSvvccO0AHJvQ91Il3S7YmhzVmr+YFRlG8PQCkwCIGxRN566OwA1JfAROeVitwl3BE/r23sjfuXqt0hzV3F0M9S7ftWFdf43lEcnZjm15fkp0egFGFAYBzloV/gDLKzHkw/cfhihikzFChwBiovi+XSNxbN1AsByQ8NBOkfAMGN2E59NBw9yaV8ffC8FNwpPFM0xlvOgururAfTWISlUFIApeRnrDfxFWMaLcgE8/uFtQeaA8giIXcKSwxpqCkvHkZe2FV3zjBExgRuPcOru7MaTG85cjEDD5QiFPieXLev2zMM+4M13vFJnbkK+X7M9nafxDawOZpr3xGauD7Lr4piFyzypxHK6AwPd2ctmG64/PmMsjNEeq/Ey6VavjQ0Gx5Ip3iiRcK9/c89S4CqbkEr4hRpxnC09NV4uCq6F4XDABgl502HDz4i7+902FkLpmEVGIlSilOJPa2x+NJlNSnFEHeQk55JvXu4L7yT434yMXd3nA5g6o5a9oHXPvPiRUO15yzIzFEoGOqZ653OSjDdfOggVWMUCMFNQ8rfPyriBTHNXLMhnj+v1w9AzImdkWHd+GuC296IEd0pWufmM9Q7nZVgGqsz1kAhUClPR4vLRl4TvPdGrltM93Yzgfv9WAzEtjIowRAMJ6PWUuY5lEvPGgR5fui905IqS5YegXf5yNtZB6abDx9kYN5TAYzreTqsQZ8QU+0RR/vc6MGqt/8W67in2iuacn1uLw3YOGJUOMMMt5yB3umsA1PVE4mFwEjy8yUOLhqL9V6lT4J6j/NAW+ROW+baeTHoH4rT/az/CxTWUAzH31zl9sUBKEQYxZIlPfNO/Zn3jj6HDVQpRImw5Nm/Z2fJWHPr6g+fqG3BTQFEMV+hZZrkZRHb36k2hcqFGw+dWd7prALTrUcOInVLcKfCvybL4FtibtA+V1p4mIXHWdj9WSU+58+Bvm8nYAnNrYfhyv9QqbxwS5WJUJ1hZ/8Mezuf3UY4oxApRChDeF6EPcFaF04NaZ+PufvWQxzUWipPMs/6goCXi2S8ymdWIn7WgOmmQwcZoVQiFGKPP3pi+h3Lg0hw43OFuC2P9RA/9wc8v9OrGK4dKy4YpSSSFF9XYk/vQp1TuZxRNMFZA6YYlJihcGfg9m27du5+Is2UwKlg+Gy23essnqcPkUyrQ6CTqUhufViEFWvb/6kT0HWKzEGMD8O7e3TYWQOmQCcVifhYCRePaZTc+PYm7ik80gPsFA/UP+8UMLp2ENpWFUacobdkCd8UsD0RJ4oQP08K4tFkZ85l8RB2zaufC0BwCCKUypdv1vlrD5SZwIOrAR7MtgPmoVQEn80Eg3bmjVRPX47+jCb5uwJCOIMmo84az6R0IafEzosaVoInV79/NRaQhxTCiUiXAwUViVHsnwMmvz/npJYJwlBFnqi9p1SD6684M6QpZw2YAFERzHhqVRQlff/tgR4HeFCvYyIklMalaV2mSSLpc+Ra28NmB1yjVGiNp4iD9v9OOEOav2cTmFwAE3YssCIisI1gPOUJfZJtZiSEuQ7Fm9m7S5pfmEolHsr7JeKfK5EXAVWYtZyPePh8WzaPNjubwNSrInXuIriLLwRvD/xQFwASEQiKhwLKJdnIumFF+VNrHv7TNOVPtnEoWQL2AEB+NlCJBJJICaIPTXl+cdpZA6aO8QEV7swumAbZkuRy6scaQuhABTRayPFGbcjsp6ZSvbeW8sNLhb/+6KSdpGIkjgKyFdYW4FQM7QlRE3ARWodRlI87kgwenMD6IrUzHkxveOu7ecNb3433bdws8oFk+a6kpSQCrno/UtJVMBFaF9pQ0hRLsm7FdOgbN2WR6xskNSibxq/uKNorVltZbaodUoeSLAGXbRLfXspiAlkCjVQy95gKsXdlEX8oMvSL1c54MC3MAQNa48PR6l9Y17E1oZREB55Ml2QbkEVpQymzuCR3rU0+NZT6Na3G12cJs1YCNYEW9ZnEnxuG9qV3r21+eFKuSBMGkugSo4WX6sAaaLWQWbUTbdZ+bZ7ze7aAJGcOoM54nmlhJo4ZmEhOIdwa08auEzp+6TAUw1JB3AiqJIfGYNa0x8Z54527R+FNc5e/zQgJaAVm7lQiKNjM+J3lkX4otJNXrTb+HYNq+ZxKnCiGSCAbNObMLMzLev13YhkPJXQ90wHYFaab7ek+PQ+LnTVgaoEao0ARdBPl0HJs/jiZfMvc5EIj7JpP5tWwjPeUan+1XNm7mhz+MiOzDCQRGocG2JAEFID0YU0+mtxfMx7Ib6k3/3Ja56e12c8LIh4DqzHop5aDvn+e/V1GONEBU2ncaYA3vvXdp/PUPGx21oCpbo1NNaJU0OVP081kvyPwewFfUXw4rohO3qyd1WydXC47tP1jIyXqKrDuSgpGWRsrRUHRTbi0KfufKvxpjLo8iLYk4I7MWmSjzpiJsgDSXIS1dk7XHTwz7MyqTT+H3XToIDuAJS27xRJCX4ed/GruGI55l2NlnNoyczE2VLj8hnduvd4tRw6yA6Wybg1hALoMSbZes9MMnFQYZBEaYOKZExhX3njmLFU9q8AEHaDGRaRwIbqgCN4PXC7oA8cxd1yFJE4tTp2Mwzed+sHfcOXFDIpACYTsSH5wqgERXMBUaBWm2Th0BgEJzkIwLewNl19EWfTDk/3/vD8bLpB7jsndEdXOY7lvtUCk/10QoZctdcMIANYH0geKCYCmNa5507sekff4SNtZkzMt7KYjl3T6I1WmTUuTjVmbSOYk95Mggo4xXzwWtvh2i5jqQWPdyFNACAJBoAyBUVUwqgqigKVMOJNkAg+ws8Iz3XzkElyFFmdSt0zbTJ3yVk6UDVwoUM4VlRHCflHZJRp2N229L2gU82yj0dJsMtk8R0U3QtS1nHKjqo2KnLBkt7uzhnHMzdfpc6cgHbgUGFeRYdHtNig1gPkZFerOWDDddOggGpWEcHw6Z56NLEJ2J7mRzXZrDAc06ldsTGbfCHLBbNp8RVVWo2y2I8Q4EDwSQtG3XRzcVEM0MxeVlHMmuLq7t5ZtPeVmM+V836AqPrq0NPy7oPKh1LQfxrk7iKRCA1GVKEKhyjAoUZxxVWJt4sob3nG6T9vnZWccmG668iAUwkab2KwTLdCaYYAJ5xLk6zP+VZuT2b/KrXz1fD7fu7JzJYo6MQYMB+sqOhE/pWlrZi4ioqrbfqdb0l1FaZtMqhObm5N2ZcfoY9UgfFDwvyxC/DOMfxSXtdCRnohDVGGgwq5BQYF+0YLqjAHTLUcO4qrcubrOzMCDdvmPUHqQp0gI33JibfLtqsVTy0E1MloQxyy5SAcK6yW22gvaTGxLVfnArwvb/ufF9+qKu7tI0I4wECQHB7+3LPUvm7b+6/Fo+OdtXb9fXI5thUPvhkT3L48ocJo6c/UXUbL+RQ+mWw4fxINwz+aM2qFORsa7HCjK8+qUXzidNs8squoCCRCiYpZIvmCSYAGm7V5oMSJu2/Y0bR+ufCCAtn9/8utJ5WYXLQO5zd0eg+yNa3r/oIq/pCZvV2S1Gz7oQmCpsFIWrMTI5df/wRf8PD4c9kULppuuuJjBeMgn71tjmhKmfXceOyBBn333vavfV8ThM5d2jpeSN5g1viCbFx/4/T/87pfbfxboFABRFHfZ9ty8JTXZ0j2xAKOd4sFO8WoZVKMELWnmKdez6f+zZ+/Kb3rKv68mnwgipiIUCDFnHrt3J7SJKx7l4e+LDkw3XH4R5SCy1rRstplpMlo3HB95Id+6tj59bYjDrwuFjiRmcm67CRTtyn7glLDVhTVFRGShY4qxxFJGNJDaFjehKAqapiFEwdwZDAZkS+Sc8V4GbN2GE3d3XP1+wNXQA84VkYCZUWiBEsUaSNZ8ZFCF3y9UfxbjU0q376nUQCXOgeUR0eDHHqWg+qIC05uOXMJMlOOzhtoyyZ1kOcRB9ey7j544krI9fde+lZ1trnHPnvs7CmzlQJwMZepKjKWYgabe8wizNjWTbO0q5E8XRbE5mWxOdu3e+RkR5pPJLCwtL4H7MKW0vDmZLuXsO4fV6Hw3eYyKaDIfl2VRSr91XsQxM8+dyOXBd2O6QDaKYijqJfcdPfp3j33svp9p6+YdYtwRpK8ARVkpCnaWCsk5dMs7T3mt02mPajC9oR9TGo0KiIE71zZoQkFjRnZTojx92rQvqWt7QSyL8yU6OddOOKnfhk4quz0fKrQSRWlm1prnu2KQjy2tDN7Tts0/BNXbLef7zPxeIAnUIGnrRC1Y8m4Uzh0fiLJHVB+nIsFFHpca+wbR8KSN9dmFKuEx5SAWoRSSJ3KufQtQiwSfRYgVokRUCmnmmbadfXDHyvCnJfP76l1OFUUI3SApj929g9e+8e2PwCfxz7NHPZiWlkpOJGOtNmpryQIZP99DfPXmtH2xi50TK6VtZ96NY99/b4BIQF1RjSIuTDZrRNKHYiHvGw6rD4jx57jcjssG9A1fEZyTPbatOxJsX4qKb42GP3BEvP/dLo3yWHN/GiIXTqfNM830qUF1z2BcklJDJjt0gEIF2bbq0F2owkhmkzoPy/KPi8LepiZ/EESz0m1SGRcFuwcFpTuXPwpC36MWTG8+fBAZlNxxYkKNSGPm2W0khT7v6LHVVy/t2PPNrc0QcV+U9IvKK/Rvy6yvoizgiclkuv7n+8/Z+StN3fyJZ/+MiFhAEVHUT3b6FcAzihO1Y7BjCAQVQgjknGlzB4U2d7lYdnBRkIVKwLeUlIbh+C6N+mU5c9nRu1b/3e59+y9EW8mSMEve8VT9NpZt1WAgoF5KatJGU09+d8/uHdeT/aOKUGig1EBpLectj/nR0+ylHpVg+okjl7DpcHTSUPeVk6s/qcn8WD2XF8WRD9tcY5L8/uV6QEwQVxkMhsymLYOq+JhJ81/F7d0YH8DlhPhCdtJ9IIUqEaEMyjAGxmVE3JCFosB7JYGdTOBlMTig0nsyaM07VWWbqJOR6Nj2rudnnRJBQJTHtJZ/KITiGesb82eMBoNdBOuKBb3/Pk0RQUwIoRKyQrYPVwP9T5L9l1RkI4gSHEYhsGcQKV254sbTQyU86sD0k6+7jNs3JsxdqM3I2LAYDV5037HNKwbj8b9IPsc9u0k6SRICbtKFNKJYq+3qiXv/4jHn7//fckrv9sxHFMnST+x2071OVGWgwqiMjMui44T8JEjoQYKA+batJ0CPsD4U9kk9HaMt0LVsgGmTmOVMa06drU/DHcPV8aFG/eY28X2zSfu8ahR3uGR37wqHLdXCFmelLkQt4yhPJ6t/uLI8ukYyHxSHKEqpwnIR2FUWXHndIw+oRw2YfuLQQdog3LkxZ+5GFkj4ea7h6tXV+Q8OV6Jkb911kVPkbaV9JGop1kDdTP9pecfwJzzZbwiyrqJ9y0K3WGZ1qATO2bmEp4wgJIFJnWjdac3J5mQ6KYr3a0878X+nN+mWgvWein7jSQ/sTjGgVALLgxIF5mbcfWKTrAHTDmxGT1cIkchzp5P2Gg3VN2gwjI6ZX4Tw7aCKEgUv8NY+WVZ+S3D5X4Jo2yXoSinCSqGMQuTIjY9cLnXawXTdjzyX4VLJ8SZxYt7QuJNwtAjPX12fXhvK6htMkqvaA+4S0FmUKNZGrG0+MhyHXxSX33LjM90HK1uN1TJGhkEZBqESUBcsCBtNy31rm5gEXDtNtzmFC8uhiOdq1AOI7HXYISIrOeclEWkQyCnNReQ+geNu3OnZbnfzexd5l+CIOQXGgZ3LVKLMUqZ2mLQtySFZFwJ71v7cjL/crXyZC+e5tpg1vmjrwKIY0C1Q5YZcRP/dMurNYvLBQHfRFKLsGkbGqhy5/pEB1GkF01uOXMJ6ajleZ+ZuNN3VWnrQl6ytNdcOlssD2dv+ZOatEwmKukoMBZPJ5NM7d45+OtXt76jLx6RXTwY6L1GIULhx7q4V1AxEmZuxOpnTAsmdJmcMSgn6eFf9ptm8eVYIxeNysi8DdoroACESJG5vr3RNX23FqM3zRiziJ1M7/5vxePAez/YXZLt9AaxSAxFhGJXdwwpVYb3JbNQtdQ+mbumz48ozs/FDx46tH9y1Z8fOJs1NosgDK1WAKKWQI57tMxryz5Ua3qropMsHhRJh/7jkddd/4aUupw1Mtxx6PpsoJ5pEbUbyLBY4OG/tB9c36ovGy4No3jphi1XuWx5KpBCssLre+JOlpfJqT7yv57AJKAodyYdzzsqIIncjRatNYrPtEuLUJcTiygUW+Lr5vP22O+84+qy9e/fvH4yrYGSQ7XsEMt5ZfyxdKyXGKCIBy46qohqZbMzajfXjn3zM+ft/z3O+TUz+KoquK4swKIyCsH88RICjkzkzg0SXTyUzDNM4KJ51z11rb1vZtfJVri3Jk7vYFoWwxVdl9RgqtVooh/bzAW4Uk08FUSLKMCq7BgXXfoE91CMOprdcfSl3b0zYSEZWJeFk8f215VfO57ycwvdpKbh3iSicrGjcg8RQUWq5mpn+tDo/JS73LdblBDrRWQnsGZZUqhjO3JyjGzOSKskdEx9LkK9vzZ+3dmJyWTUYfTnBy1h1TeCOse5CVNdaidK2rXfNWsGzgfpCjgJ0k8Dd94ZqFHWlnWc8cxzSny2Nq1/H/DZ1NqWnKQu6hHnfaMg0Z9aTU5tTp3Yr9EmUp25MZtcm0+cNx+UoeeoS9G3NaVUlZ6cMpXgKWJv/ejjSV4rJ+7TPo6ILu0cFlTg/fuMXRonwiIHpJ48cpBHhnsmMmTntYo6fdGkoBq+ezNJzQuk0ee5dfyx3ZbSDmBC1ElLMbZ6+czgs3iIm71VRDyKijkeBgQoHxkNCNtw74f6xWcMs25amydWfMs92RW70X3uw5aKKtGkOXUFIoaFThEvAkzCdzilDyNNp7VFDKsrY1E0bzXJVFDFIDJRlRGN3sJnWt5q/GWIsRVyYzZo6iv3fo1F1K9n/UBHvak+hEmHfqKQKgY2UOLY5p/Eu5FnHU1Ue5NvW1+pbq/HwccipFEJnChkKHYpl+2hV8eOe/DeVjhAtVAip4dwdy1z7BQCU/PsrH7Cg0+GXb3n44uubD19CDsLxWcPMYZ4TyQ0PfNXq+uSVZsULi1GxUzR1vTTxU0k7oqR5vmvH7sG1zaz5TUXXgyiLqy7gVG6cuzzkiuvewa2vu4x7NqZMka71gmPi55vw/avHpi9d2rny+EyNiHt3pQuFFiooniE1aTXn5g7H/mHHrpX3q8gduK/jTN29QShVddndD2T382eT+Vc2TX5iWVQXSJAdsVAxOt5o0doptBBL0MzzWgj2m0vDwZsx/8dFfjfQwEoh7CxLiqrg40dPUIuQesrTBKSQZ00n7S3lYOnr6jTpi5KT3tvMUI0dL6Wl1Jt5c7wcbhWzn8E5ptAVBO6ct3uZN1z/8Pb25MWveR7IyUaBOxSlECQg7vzCzZ8bWEf6Htp22zUqaMmcqBObqeNXMpDFHm9Bv/PEiekPDpbGX55JZGtNxGXhurvj6KoVsYJ23nxotKSvlizvVVG6xqcSVRiGyEp0xhLI5tRkjk5r5tbNqJn4igd58WTavMxcnzYYR1Jq+hCqFEUl9TzR1M1dw2HxwbKIH1Th/W7+925+t5unLk9aLAVw3PsZA+nHUkSiBtkrKk8tYvl1k2nzzMnm7GvKQbFnMC6pU+1gW81lT4FmPv/oaBRuVeNXBWljT1uMVDh3eUihgbs2p2ymTOtO7v95E7/QRa/e3EjfO1optEmLNhKcZNC7QkVdJVCxubn6eztXxq8Sk88shh5KVXYMCwrghpv/8L8HO6eYvOiVz182syTCTKSfQVVHFQZlSVkEcEetk7O+7UG81gJMS8OCEASCcnxSd+HFu0eGXRT6XZNJ+xJC8QzXVk1OJpTdSTipVBQpxGtSYvarS8PhdWQ+GUR6P6VUGhhIZu+wItVGUQVOtJmN5MxyS3KDqF+5tjm7JsThd6IpmnZ52KJXR1Ymm5t3jJfL3y7L8tetzR8VZNIRkd0F5h1ziHjPtC+S3y3mu++rSTci1bdRdoQyPDmbPf/uu49/7769+y5wzZilXj2gqAWRFGsNzS+UMbxRXY52hYMyEGXfsGAgiqlw+/qUGu+21/Vym9btcFPrq+NAlnNP4p6qStDOS1GxfuLE3+3dt3LIkr9Lka0LclgElislN5mbb/38xtTlu3/wW/5tzv7tWtpvBg3v9+zHVGXmbqh2s2CKE0OH5kFRMIhxi/wL9GSxwqRuZJ6yJ+9aC9mdhO1J5OfM6/zSJslzRksV5l1l8sA3v9AWFWEgnkIt2rwpCNcpOu+SbKVAGMXAY1ZGeN1y+Y23cevrLuVTqxs0oh3Z6VYlse/f3Gx/LA7KCyWCeXLoeCkMUp2PDUfF/w72s27+t4vbD/Z7cjvPJ0IhQhWEYVkwrkq0Z8XNnXmbmDYtdTJa70al2mwnS3wBDfLUNvPKqNWlbW4PJG1wz/2xlJJqw3P6s+VxeTnG+xc8USnKjtiFvRCVuzbn1KLMU+rCtluQQv/1+nr7hnJYPjn5nO6eHballeo8lSISpNSK2cb86HApvk2Mtymy1nn5nkIhs3s85IYb/vtzKfmeH37uD2iufr5O0/lsvvH34+Xx7cNB8Rdtbt+L+0fc2cBpt1Su3m8kpuNz6L2JKIh2JxDxsRb62FjGZ5w4MX2ZSPE1caCjlGs3OfUuk/QfYyAgHsSz3KGhuTkSfrbrkgvBu7t7DyTwmOWSH7v+Nm668mIahTvXpzR9XkHQC1rz17mX/7aVedm1YwFXogRp6rxexPx7ZVn8Apn3i3te3Joi9FMjpXQd+cVYEubkbFx18/1zjOuvvJgQtCM6VZk0ic26oXXrc7Wt1kmQKM9ok7+irvmuahgGrTed9jxD1FLaWbp9MJDXB/RXFWkDndJyJM6BpRFBYD07x6Y1DScZdAJPnLXt1WUYvaihjsk75nyhCF0oEjCh0ErauVNE/T/LSt5mbX6XILPFBRQss2/XMpaNm/+ZCfoPHLoY1e4Ckxe96rn/4vbP3PHbFz7hgqfOmhkpNwgFbVMfy5o+bDndE4v44fFw+CFBP2nZJ559FSd1BTsRwVVljPqTYxmeeOLE+rNViqdq0AOxiAOXTGutL0rnDsYntTydeC1KoGB99cRH9+xdejW5c8dRAopQAsvB2T8a8drr38ENV1zEzDPHGmOeMxlDCv2Xx1Y33zIYjb9WopO88Q4onXJgbXXtb/ftX/nxnPJt4rQLljyIEBGCG7tHFctlibUPPg7+2ezGwwfRGKjNuHt9g8WKwty3TZJbFaviO+/49NFr9p2zf6vPKCKolmJz5hran6lCca0gm4sLaKRw3vIIMdjIidU6d9ycdBWxYWOJ4Yc2N9rDxSjuTrm+XysGFtIWJUoUtwgumynN/uvScHCtm/9TQFARiqCoO+NhSVDFs5PNyNlpBSToVu/SgJSNps2YOfI9/+FbkejP3lyb/vZoZbA3W9MPs4pIKIgS8Aybm7Occ54286YZVMN1kLYqo5l7DKJ+z9F7lg8cOLA7Sy6HSwU5t7hnkpuL+FaZ378228vnIgzFW83JJv9lPBxcjfnHtGeyyxApRdlTKkui/OhNt3HL4YMcb1rWk9G403ouTXj58dXJVcu7lg60uXbXngWXQrxltcmT3xgNhrdifFqlS0IXoaxUZWdVMg7CoYeJ2Lv56ktZazIzhybnThlquRuhCvqkWdP+uGf99lBKlfsQLBJE2kDbzn5laVRdLsYx7QVxA3ceu2OMt4ZWse9hOkm2CFiy2mXTWX59UQyeLjHTtrMt3ft2kjM7BEqpdMjxY0f/5sA5u29JTXq/Zz6p0gV8Ve3BFaiqSB+EyAZtNlKyk0qIPo+TF/7Qt+JihEL+zWR9/tOjHeXulOZ9Q1X78ly6/deLI+vZXjfr3BuOxkDyLoRt6a63EWuniuu7RLsqhrKxunH7jt3DW7y1X1ZkU/sQGh2WyoJdhVB54Ipb3smtV13CJ+47TioqkggZC42lI00bropDqToZhyAmUsUxd99114fOOXfXIUt2m4IH0a1cbxADy1HZMajIjXH1wyyDve6KiwmlstEm1hpj1rb9bksnu49DGV98/Njk8NLK0uObPHfVXsyXotTN5B1Lo+qVZD6hgJoTU8OX79/LZLNhx/KAY3XNxIVZyp1KwQ1XedLaxvT6IIMXxCFFtrkRkO0X8MlCJ1KESiTLbGOy/vHlHaM/DBrel5P9pRv3Ao2I5JO38+j17Hjw7l7ZOzTKheDPSK19k3zXDz2rr0qMogrfe+zutZ/csWdptwQn5+wE7cXyfYxevOw2L+N0fTNz6SUhD7UOWfupj4BKIbmFpt5498rK6HUk/nwBokV3P+bME3avcHnvLW44fDFHZ4lpTl3rQXzXPOVrzeIrKHPMZDczSq1kPk1NiOnnh2X5Jjf/9EniTlFzCnMet3cFbzJHbv7CaqlvOHQQKSOfuOc4VsRuisY7ElUK/erNaftTMVbPWgxAiASJUjLd2HjvjuXhS9z8U+pdPrEUI+eMK2aTluVxRa3CPZM5tXVVc7cSyMZShm9fPT65djgePKH7LE8qLha34OhuHasEgkQtaBsjN26T2eQzB87Z97Hs7R1u+eNlVR5zl4GZ7QAGOfljcrLHpdbOwfwciTKKBcgLf/jZ0FUHgGtRxmdONmevqcLo+QQbmiR3ddzbDjB9adtB4/6J9GKLyMne0WKRVV9VmHTyWStIdf2x0XL4eU/2i+JyPPSvF1GqEBiLcc54xI9c9wfcdOhi4mjAJ+5bo+6rJgKPu+e+42/euefAd2ZqWmsNVylDJbPN2ceXV8obPPkvC1gH0O4cjorISIy9oxFXPkLd9IXdcvVlHJvXTPIiz+sSdBfOya7XzKb1/xxHoVxUe+qlHLvv6J+eu3/Py8j+D4pIFPGYM0/Yt4vJ2pw3vPXdXH/VQY5Oa6bJSUD2jIvjyjca+tp6li6NlVbZG98+MXPSOm/d9z6FngYxM6IWLHrb3ee7qMAN6R1Wd7yGvPSqS5lszMg5sVB7Cb4kUZ8znzSvNtNvWlkZhybPcW+37c6+v+dZ9IgMR5H+ALTLWzRKGUsmmzV4+mhZyduj6i9hfDj0kAxIdwNmhPNWRhTZee2Nt3HzkYOsZ+PYpN5qMbj6C+aNXl8Mi6fUaYaZeVlU0tagof1fi6BvwPhIJwPpBHERQdqGJ+zfxWyj5o1v/aMvDGI+h914+CAWA3euTbqqDMTc3PDggR9ZOzG/ZnnneKVuZy4ilGEk9XT2/w4H4ZVi/F9KR8kMVNm/NGAoyqEbb+PGqy/lrrVOVNi6YeK4OIbvrEaDl51YrQ+FQndrYTR5McV8/wT9ZCpy/2FTsb5SRtnOCy4wsBVCAX7g6stYvW8N0S7x8i0toe+uquIFd91+72t27dr9pFBolT2BZFy3Fq/7yTyoe14UFVDwABbITZqcWDv+sfMes+/X3fJ/ceMzilh3HXSy0ygw9Mz5O5Z47XUdiGq63lqDULeJjFfV0uDFd955/KbhcrWXbuuyqEfmk9kdyzuHN1iyXxZ8tgiZ6lCqsCMqu4eDhy3B/nzt5tddyp0bM2qE1myRRGus4sV33Xnslp17dz850zoYUUs5fu/qp845sOsV1to7F7nfIEaGCnuHJYevewfXHTqIFcrdaxNa6TsObmT3EIrw7GOrmz9aDcbPDlEqpOP6tu9TWESSfjxrK9Ioi+lm2D5kivb5V+/VBOD7XnsRo1HJ5uYUDGyRpff/qXJ+9vSvBsPhV6bGvrWe1V/mIqOUfYcqBFFS6mQiMRY5t828qOLtKnJXKORvgup7LdlfinP34p4hUU6KuLYaneZdUq1w76Rmlk82hDP2lIS85th9G/9u94GVom5rj6GQ1FgelPrbiL8J468W3ihIVwUVBueuDPA6c82b/o9HFjGfxa569XNZGpdsZOdEXXdhz/uFGVGfPG/yTSEOLsvekC15GUtZPz45vnPn8M3q/KwiJ4J0nr8U2DeuGGjg0PVv5/VHLmYzGZOUaRZNbnEcVkz9RUL54snG7Knj5dFSazVmCfduMGMxFr+lZBXAHryA6sbJhEExkFTb/ZOel195CSHCdFKTspGtYycXUmjHQXyfBjlXVJbN/Em4HKibZjAaDY7N53MbDgerlvKqu30Ek2N0kou8CGWdvBWGMTIOynJZUITQregDTszm3UmwXj6L7/egPzCdti+LVfW4up16EaMIgdnG5FMrO4fXeeY3RGSmLBj7Toy2HGF3WXL4hkffDqSr+hbUsIqkCHdvdEm0bbVl2GEqPzzZaH60GlW7TJLjIuLRsfSeQRmuF5M/XihJqxi6fLAMRCClRBZYnbXMUuqlN4vE3/eHGL6mTfl5ueU5nvWrpMi92KoLo53XOhlttirAbvtLp+FqHPHIdDL9p6Vd5c89qATlhw9dQhEDR+87gaiiQfs+Z7eKb/F9Xyb2Wmjh5JzZgiFX8H5V30LMb85IQaWgtYBJxyC7sE1tmHGxx7jy7LX16StE4v9YDLp1N0EUa7GmnfzR8tLwWsv+/gWIFt4ounPO8oiYnSP/jcTj6bDXX34R1ajkE/eukkMgq/RrDyGU4QWrJyY3DUbjr3RJnTKAgnpaH11ZGbxZTX5ZJdwb+91PCzWF5dzfLtZJuSXRqSey9tKWblJGRP3CWMZvms+bb7Qsz5jPmwuKWC2FICoiSKDbjq+djmvhjeqmXh8txT8KMfxJSuk9bnzoIfVML3vVc1leqsiWCCF2TGfKHRtqfQlqPbj6NrpsmxYJPZsa6MT1ZVAGMTBQRcy5a3UOsXyKlMXXGv5xg+wqyxk7N2Fffeddd19cDkdPHAyjujtuQqqtFvEPjEfFL1my3wHfDNq1p4MIVQjsKCPLUTnyCMhUH2678epLuG/WMHOhzpm0yFuEJ2XnP8xn9iKJsqcoBcvQNObDKv7NeDD4kxji+3Jj/58lPq2ic3E3xSsNemFq27IM/tdO8qxO62wRjlvAwgXlHA36FSJyQdumx4HuMbMDnqUU0SJEOeHkT8Qi3mOW/z6n/AGQzcVEz2cF03bbNS5QUVQ7KtSBbNbXYr7VZe/aY4LgRA3drscecJaMa259FzcduYS7Vud4LL75Hz+z+rYD5553PsFD8lSiXs3bOSGChC75m6xPm9TO3rd33+5fym2+Dee4yMmByQCUAgeWh0QTrvoi8EYPZdcfPkiNc9+k2Qp7mW4cXaM+MyV/6dGjxy/as2f3nlgNSG3Gk1OEIldFdWfAPxZCPJbatrXsO++9d/XAeQeWb4liv+W59eWlSO3WNaeNLUVn9kWk6UhVYKGHKOm6OsG7HfizrYPteHtg23LYR9oWYCIUSIwXnpjOXp4kfH0WeaJq2FW3cwVv3PJRUfvAcFD8rpu/C9hkMVLUt0uiQIlxzsqIzY2aG05Tyf9w2w3XXMYdJya0IiTvVArZDXdCURZPbdt8Wcp8rWV5MuiBGIqRqp7cRm7SjEr9QJDmV8TyfxastdyyMo6YZbxQNEbmbaJJfdTxRSrTzwf6ydF42JJzdfRRn8osvh9Uxenftptz/ti4qq5A2eVBvixj5w4H5dDxjZzzJ1NKn7TsjUovdaEboCwlMAzC7lGJZGdzoz7db+VhtSNveDs3XHUpmymzXmcaN9rsuJBzm/9Kkb+qogxDpeeXRXk+IvtUdEklLAfVY57yZ6xt/sbd1055cYNbb+wq21e86lsYjUvGVYEjXRrTpzDZemD14BJhq9pT7ZQioV/HmLPx/wPzFE6kdOZV9wAAAABJRU5ErkJggg=="></div><h2 id="ttl">Dashboard</h2><span class="sp"></span><select id="role" aria-label="Preview as"><option value="doc">Preview: Dr. Raymond (doctor)</option><option value="adm">Preview: Ms. Rivera (clinic admin)</option></select><div class="me"><div class="av" style="width:34px;height:34px;background:var(--g);font-size:13px" id="meav">RU</div><div class="nm"><b id="men" style="font-size:13px">Dr. Raymond</b><span class="sub" id="mer">Physician</span></div></div></header><div id="tabs"></div><main class="main" id="main"></main></div></div>
 <script>
@@ -591,7 +630,7 @@ const TO=[];for(let m=360;m<=1320;m+=30)TO.push(m);
 const opt=(arr,v,f)=>arr.map(x=>`<option value="${x}" ${x==v?'selected':''}>${f?f(x):x}</option>`).join('');
 function slots(){const c=S.sch;const d=c.days.find(x=>x.on&&x.r.length);if(!d)return [];const out=[];d.r.forEach(r=>{for(let t=r[0];t+c.len<=r[1];t+=c.len+c.buf)out.push(fm(t))});return out}
 function schedule(){const c=S.sch,sl=slots(),d1=c.days.find(x=>x.on);
- return `<div class="c" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:24px">Availability</h1><div class="sub">Set when patients can book you. Changes apply to new requests only.</div></div><div style="display:flex;gap:10px;align-items:center">${c.saved?'<span class="sent">Saved</span>':'<span class="sub">Unsaved changes</span>'}<button class="btn" data-sch-save="1" ${c.saved?'disabled':''}>Save changes</button></div></div>
+ return `<div class="c" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:24px">Availability</h1><div class="sub">Set the hours you see patients. Changes apply to new requests only.</div></div><div style="display:flex;gap:10px;align-items:center">${c.saved?'<span class="sent">Saved</span>':'<span class="sub">Unsaved changes</span>'}<button class="btn" data-sch-save="1" ${c.saved?'disabled':''}>Save changes</button></div></div>
 <div class="r3"><div class="c"><div class="ch"><div><h3>Weekly hours</h3><div class="sub">Times are Philippine time. Add a second range for a break.</div></div><button class="btn o sm" data-copy="1">Copy Monday to all</button></div>
 ${c.days.map((x,i)=>`<div class="dayr"><b>${x.d}</b><label class="sw"><input type="checkbox" data-sd-on="${i}" ${x.on?'checked':''} aria-label="${x.d} available"><i></i></label><div class="rngs">${x.on?x.r.map((r,j)=>`<div class="rg2"><select class="sel" data-sd-t="${i},${j},0" aria-label="Start">${opt(TO,r[0],fm)}</select><span class="t">to</span><select class="sel" data-sd-t="${i},${j},1" aria-label="End">${opt(TO,r[1],fm)}</select>${x.r.length>1?`<button class="xb" data-sd-rm="${i},${j}" aria-label="Remove">x</button>`:''}</div>`).join('')+`<div><button class="btn o sm" data-sd-add="${i}">Add hours</button></div>`:'<span class="sub" style="padding-top:3px">Unavailable</span>'}</div></div>`).join('')}</div>
 <div style="display:grid;gap:14px;align-content:start"><div class="c"><h3 style="margin-bottom:4px">Appointments</h3>
@@ -609,7 +648,7 @@ ${c.days.map((x,i)=>`<div class="dayr"><b>${x.d}</b><label class="sw"><input typ
 <div class="r21"><div class="c"><div class="ch"><div><h3>Time off</h3><div class="sub">Patients cannot book these dates.</div></div></div>${c.off.length?c.off.map((o,i)=>`<div class="row"><div class="g"><b>${o.d}</b><br><span class="sub">${o.why||'No reason added'}</span></div><button class="btn o sm" data-off-rm="${i}">Remove</button></div>`).join(''):'<div class="sub">No time off added yet.</div>'}
 <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input type="date" class="fld" id="offd" style="width:auto" aria-label="Date"><input class="fld" id="offw" placeholder="Reason (optional)" style="flex:1;min-width:120px" aria-label="Reason"><button class="btn sm" data-off-add="1">Block date</button></div></div>
 <div class="c"><h3 style="margin-bottom:4px">What patients see</h3><div class="sub" style="margin-bottom:8px">${d1?`Open times on ${d1.d}, ${c.len} min visits`:'No open days yet'}</div>${sl.length?sl.map(x=>`<span class="slot">${x}</span>`).join(''):'<div class="sub">Turn on a day to show times.</div>'}
-<div class="sub" style="margin-top:10px">Your booking link</div><div style="display:flex;gap:8px;margin-top:4px"><input class="fld" readonly value="bridgette.com.ph/dr/raymond-uy" aria-label="Booking link"><button class="btn o sm" data-copylink="1">Copy</button></div></div></div>`}
+<div class="sub" style="margin-top:12px">Booking from the Bridgette app opens in the next phase. Your hours are saved now, so they are ready when it does.</div></div></div></div>`}
 V.schedule=schedule;
 const _render=render;
 render=function(){_render();const c=S.sch;const ch=()=>{c.saved=false;render()};
@@ -1259,7 +1298,7 @@ function clearObj(o){Object.keys(o).forEach(k=>delete o[k]);}
 async function loadData(){
   const q=async(t,f)=>{try{const r=await f(sb.from(t));return r.data||[];}catch(_){return [];}};
   const me=(await sb.from('profiles').select('*').eq('id',ME.id).maybeSingle()).data||{};
-  ME.name=me.full_name||'';ME.email=me.email||'';ME.code=me.user_code||'';ME.clinic=me.clinic||'';ME.specialty=me.specialty||'';ME.role=me.role;
+  ME.prc=me.prc_number||'';ME.name=me.full_name||'';ME.email=me.email||'';ME.code=me.user_code||'';ME.clinic=me.clinic||'';ME.specialty=me.specialty||'';ME.role=me.role;
   const links=await q('provider_patients',t=>t.select('patient_id,created_at').eq('provider_id',ME.id).eq('is_active',true));
   const ids=links.map(l=>l.patient_id);
   P.length=0;clearObj(DATA);clearObj(ALG);
@@ -1339,35 +1378,213 @@ function patient(){
   if(pt==='meds')body=`<h3>Medications</h3>${meds}`;
   if(pt==='life'){const rows=[].concat(F.slice(0,8).map(x=>[x.log_date,'Meal',(x.meal_type?x.meal_type+': ':'')+(x.description||'')]),A.slice(0,6).map(x=>[x.log_date,'Activity',(x.activity_type||'Activity')+(x.duration_minutes?', '+x.duration_minutes+' min':'')]),SL.slice(0,6).map(x=>[x.log_date,'Sleep',(x.hours_slept!=null?x.hours_slept+' hours':'Sleep')+(x.quality_rating?', quality '+x.quality_rating:'')])).sort((a,b)=>String(b[0]).localeCompare(String(a[0])));
     body=`<h3>Recent logs</h3><div class="sub" style="margin-bottom:8px">What ${E(f)} logged in the app. Plans and reminders are not in the web app yet.</div>${rows.length?rows.map(r=>`<div class="row"><b style="width:86px">${E(fdate(r[0]))}</b><span class="pill pn">${r[1]}</span><div class="g" style="margin-left:8px">${E(r[2])}</div></div>`).join(''):'<div class="lockb">No logs shared with you yet.</div>'}`;}
-  if(pt==='notes')body=`<h3>Doctors' notes</h3>${N.length?N.map(noteHtml).join(''):'<div class="lockb">No visit notes on file.</div>'}`;
+  if(pt==='notes')body=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Doctors' notes</h3><button class="btn sm" data-addnote="${E(U)}">Add a visit note</button></div>${N.length?N.map(noteHtml).join(''):'<div class="lockb">No visit notes on file.</div>'}${sentHtml(U)}`;
   if(pt==='consent'){const cats=[['Lab results',p.nLabs],['Visit notes',p.nNotes],['Medications and supplements',SU.length],['Food logs',F.length],['Activity logs',A.length],['Sleep logs',SL.length]];
     body=`<div class="ledger"><h3>${E(f)} controls this record</h3><div class="sub">${E(f)} chose to connect with you${p.since?' on '+E(fdate(p.since)):''} and can stop at any time.</div><div class="led">${cats.filter(c=>c[1]).map(c=>`<span><svg width="20" height="20" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#5C7340"/><path d="M4.5 8.3l2.3 2.3 4.7-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${c[0]}</span>`).join('')||'<span>Nothing shared yet</span>'}</div></div>`;}
   return strip+`<div class="cw"><div>${nav2}</div><div>${body}</div></div>`;}
+
+// ---------- messages ----------
+const MG={rows:[],sel:null,q:'',seen:{},timer:null,names:{},loaded:false};
+try{MG.seen=JSON.parse(localStorage.getItem('bg_seen_'+'x')||'{}');}catch(_){}
+const mgKey=r=>r.patient_id+'|'+(r.kid_id||'');
+const mgTime=d=>{const x=new Date(d);if(isNaN(x))return '';const n=new Date();return x.toDateString()===n.toDateString()?x.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):x.toLocaleDateString('en-US',{month:'short',day:'numeric'});};
+function mgSeenSave(){try{localStorage.setItem('bg_seen_'+ME.id,JSON.stringify(MG.seen));}catch(_){}}
+async function loadMsgs(){
+  try{MG.seen=JSON.parse(localStorage.getItem('bg_seen_'+ME.id)||'{}');}catch(_){MG.seen={};}
+  let r=await sb.from('messages').select('id,patient_id,kid_id,kid_name,sender_id,sender_role,sender_name,body,attachments,created_at').eq('provider_id',ME.id).order('created_at',{ascending:true}).limit(3000);
+  if(r.error)r=await sb.from('messages').select('id,patient_id,sender_id,sender_role,sender_name,body,created_at').eq('provider_id',ME.id).order('created_at',{ascending:true}).limit(3000);
+  MG.rows=r.data||[];
+  const need=[...new Set(MG.rows.map(x=>x.patient_id))].filter(id=>!P.some(p=>p.uid===id));
+  if(need.length){const pr=await sb.from('profiles').select('id,full_name').in('id',need);(pr.data||[]).forEach(x=>{MG.names[x.id]=x.full_name;});}
+  MG.loaded=true;mgBadge();
+}
+function mgThreads(){
+  const m={};MG.rows.forEach(r=>{const k=mgKey(r);(m[k]=m[k]||{k,pid:r.patient_id,kid:r.kid_id||null,kidName:r.kid_name||'',msgs:[]}).msgs.push(r);});
+  const out=Object.values(m).map(t=>{const p=P.find(x=>x.uid===t.pid);t.name=(p&&p.n)||MG.names[t.pid]||'Patient';t.last=t.msgs[t.msgs.length-1];
+    const seen=MG.seen[t.k]||'';t.unread=t.msgs.filter(x=>x.sender_id!==ME.id&&x.created_at>seen).length;return t;});
+  if(MG.sel&&!out.some(t=>t.k===MG.sel)){const pid=MG.sel.split('|')[0];const p=P.find(x=>x.uid===pid);if(p)out.push({k:MG.sel,pid,kid:null,kidName:'',msgs:[],name:p.n,last:{created_at:'',body:'',sender_id:''},unread:0});}
+  out.sort((a,b)=>String(b.last.created_at).localeCompare(String(a.last.created_at)));return out;
+}
+function mgBadge(){const u=mgThreads().reduce((a,t)=>a+t.unread,0);NAVD.forEach(x=>{if(x[0]==='messages')x[3]=u?String(u):'';});const el=document.querySelector('[data-v="messages"] .bd,[data-v2="messages"] .bd');}
+function mgPreview(r){return r.body||(r.attachments&&r.attachments.length?'Attachment':'');}
+function mgListH(){
+  const q=(MG.q||'').toLowerCase();const T=mgThreads().filter(t=>!q||(t.name+' '+t.kidName).toLowerCase().includes(q));
+  if(!MG.rows.length)return '<div class="mgx" style="padding:24px">No conversations yet. When a patient or caregiver messages you from the Bridgette app, it shows here.</div>';
+  if(!T.length)return '<div class="sub" style="padding:18px">No match.</div>';
+  return T.map(t=>`<button class="mgr ${MG.sel===t.k?'on':''}" data-mg="${E(t.k)}">${av(t.name,40)}<div class="g"><div class="nm"><span>${E(t.name)}${t.kid?' <span class="pill pn">'+E(t.kidName||'Child')+'</span>':''}</span><small>${mgTime(t.last.created_at)}</small></div><span class="pv">${t.last.sender_id===ME.id?'You: ':''}${E(mgPreview(t.last))}</span></div>${t.unread?'<span class="un">'+t.unread+'</span>':''}</button>`).join('');
+}
+function mgAtt(a){if(!Array.isArray(a))return '';return a.map(x=>x&&x.type==='share'?'<span class="att">Shared: '+E(x.label||'record')+'</span>':x&&x.type==='file'?'<span class="att">File: '+E(x.name||'file')+'</span>':x&&x.type==='photo'?'<span class="att">Photo</span>':'').join('');}
+function mgThreadH(){
+  const t=mgThreads().find(x=>x.k===MG.sel);if(!t)return '<div class="mgx">Pick a conversation to read it.</div>';
+  const hasCg=t.msgs.some(m=>m.sender_role==='caregiver');
+  const bub=t.msgs.map(m=>{const mine=m.sender_id===ME.id,cg=m.sender_role==='caregiver';
+    return `<div class="mgm ${mine?'me':cg?'cg':'them'}">${!mine?`<b class="who">${E(m.sender_name||(cg?'Caregiver':t.name))}${cg?' (caregiver)':''}</b>`:''}${E(m.body||'')}${mgAtt(m.attachments)}<small>${mgTime(m.created_at)}</small></div>`;}).join('');
+  return `<div class="mgh"><button class="mgback" data-mgback>Back</button>${av(t.name,42)}<div><b style="font-size:16px">${E(t.name)}</b>${t.kid?' <span class="pill pn">'+E(t.kidName||'Child')+'</span>':''}<br><span class="sub">${hasCg?'Includes a caregiver':'Patient'}</span></div><button class="btn o sm" style="margin-left:auto" data-open-uid="${E(t.pid)}">Open record</button></div>
+  <div class="mgb" id="mgBody">${hasCg?'<div class="mgn">Caregiver messages are labeled. They are from the caregiver, not the patient.</div>':''}${bub}</div>
+  <form class="mgf" id="mgForm"><textarea id="mgTxt" rows="1" maxlength="4000" placeholder="Write a message" aria-label="Message"></textarea><button class="btn" id="mgSend" type="submit">Send</button></form>`;
+}
+function messagesView(){
+  return `<div class="c" style="margin-bottom:14px"><h1 style="font-size:24px">Messages</h1><div class="sub">Patient and caregiver messages. Caregiver messages are labeled.</div></div><div class="mgw ${MG.sel?'sel':''}" id="mgw"><div class="mgl"><input class="mgs" id="mgQ" placeholder="Search conversations" aria-label="Search conversations" value="${E(MG.q||'')}"><div class="mgi" id="mgList">${mgListH()}</div></div><div class="mgt" id="mgThread">${mgThreadH()}</div></div>`;
+}
+function mgMarkSeen(){const t=mgThreads().find(x=>x.k===MG.sel);if(t){MG.seen[t.k]=t.last.created_at;mgSeenSave();mgBadge();}}
+function mgDraw(keepInput){
+  const L=document.getElementById('mgList'),T=document.getElementById('mgThread'),W=document.getElementById('mgw');if(!L||!T)return;
+  L.innerHTML=mgListH();W.classList.toggle('sel',!!MG.sel);
+  const tx=document.getElementById('mgTxt'),v=tx?tx.value:'',had=document.activeElement===tx;
+  const b=document.getElementById('mgBody'),atEnd=!b||b.scrollHeight-b.scrollTop-b.clientHeight<80;
+  T.innerHTML=mgThreadH();mgBindThread();
+  const nb=document.getElementById('mgBody');if(nb&&(atEnd||!keepInput))nb.scrollTop=nb.scrollHeight;
+  const nt=document.getElementById('mgTxt');if(nt&&keepInput){nt.value=v;if(had)nt.focus();}
+  nav();
+}
+function mgBindThread(){
+  document.querySelectorAll('[data-mgback]').forEach(e=>e.onclick=()=>{MG.sel=null;mgDraw();});
+  document.querySelectorAll('[data-open-uid]').forEach(e=>e.onclick=()=>{const p=P.find(x=>x.uid===e.dataset.openUid);if(p){S.v='patient';S.pid=p.id;if(!S.open.includes(p.id))S.open.push(p.id);S.pt='overview';window.render();}});
+  const f=document.getElementById('mgForm');if(!f)return;const tx=document.getElementById('mgTxt');
+  tx.addEventListener('input',()=>{tx.style.height='auto';tx.style.height=Math.min(120,tx.scrollHeight)+'px';});
+  tx.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit();}});
+  f.onsubmit=async e=>{e.preventDefault();const body=tx.value.trim();if(!body)return;const t=mgThreads().find(x=>x.k===MG.sel);if(!t)return;
+    const btn=document.getElementById('mgSend');btn.disabled=true;
+    const row={patient_id:t.pid,provider_id:ME.id,sender_id:ME.id,sender_role:'provider',sender_name:ME.name||'Doctor',body};
+    if(t.kid){row.kid_id=t.kid;if(t.kidName)row.kid_name=t.kidName;}
+    let r=await sb.from('messages').insert(row);
+    if(r.error&&t.kid){delete row.kid_name;r=await sb.from('messages').insert(row);}
+    btn.disabled=false;
+    if(r.error){alert('Could not send. Try again.');return;}
+    tx.value='';await loadMsgs();mgMarkSeen();mgDraw();};
+}
+function mgBind(){
+  const q=document.getElementById('mgQ');if(q)q.oninput=()=>{MG.q=q.value;const L=document.getElementById('mgList');L.innerHTML=mgListH();mgBindList();};
+  mgBindList();mgBindThread();
+  const b=document.getElementById('mgBody');if(b)b.scrollTop=b.scrollHeight;
+  clearInterval(MG.timer);MG.timer=setInterval(async()=>{if(S.v!=='messages'){clearInterval(MG.timer);return;}const n=MG.rows.length;await loadMsgs();if(MG.rows.length!==n){if(MG.sel)mgMarkSeen();mgDraw(true);}},5000);
+}
+function mgBindList(){document.querySelectorAll('[data-mg]').forEach(e=>e.onclick=()=>{MG.sel=e.dataset.mg;mgMarkSeen();mgDraw();});}
+function mgOpenFor(uid){const t=mgThreads().find(x=>x.pid===uid&&!x.kid);MG.sel=t?t.k:(uid+'|');}
+window.openChat=function(id){const p=P.find(x=>x.id===id);if(!p)return;mgOpenFor(p.uid);S.v='messages';window.render();};
+
+// ---------- visit notes (sent to the patient to accept) ----------
+const NIL='00000000-0000-0000-0000-000000000000';
+function wnProfession(){const sp=ME.specialty||'';return /nurse|nutrition|pharmac|therap|trainer|psycholog|coach|other health|midwi|dentist/i.test(sp)?sp:'Physician';}
+function wnName(){const n=(ME.name||'').trim();return wnProfession()==='Physician'&&!/^(dr|dra)\.?\s/i.test(n)?'Dr. '+n:n;}
+function wnToast(t){const d=document.createElement('div');d.className='wntoast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4200);}
+function wnMedRow(){return '<div class="wnm"><input data-m="name" placeholder="Medicine" maxlength="80" aria-label="Medicine"><input data-m="dose" placeholder="Dose" maxlength="40" aria-label="Dose"><input data-m="frequency" placeholder="How often" maxlength="60" aria-label="How often"><button type="button" class="btn o sm" data-wnx aria-label="Remove">x</button></div>';}
+function wnOpen(uid){
+  const p=P.find(x=>x.uid===uid);if(!p)return;const f=p.n.split(' ')[0];
+  const b=document.createElement('div');b.className='wnb';b.id='wnb';
+  b.innerHTML=`<form class="wnc" role="dialog" aria-label="Add a visit note"><h3>Add a visit note for ${E(f)}</h3><div class="sub">${E(f)} reads it first and decides whether it goes into their care team. It is sent as ${E(wnName())}${ME.prc?', PRC '+E(ME.prc):''}.</div>
+  <label for="wnT">What was the visit for</label><input id="wnT" required maxlength="140" placeholder="e.g. Diabetes follow-up">
+  <label for="wnD">Diagnosis <span class="sub">(optional)</span></label><input id="wnD" maxlength="200">
+  <label for="wnN">Note</label><textarea id="wnN" required maxlength="6000" placeholder="What you found and what you advised"></textarea>
+  <label>Medications prescribed <span class="sub">(optional)</span></label><div id="wnM"></div><button type="button" class="btn o sm" id="wnAdd">Add a medication</button>
+  <div class="wnerr" id="wnE" style="display:none"></div>
+  <div class="wnr"><button type="button" class="btn o" id="wnC">Cancel</button><button type="submit" class="btn" id="wnS">Send to ${E(f)}</button></div></form>`;
+  document.body.appendChild(b);
+  const close=()=>b.remove();b.querySelector('#wnC').onclick=close;b.onclick=e=>{if(e.target===b)close();};
+  const M=b.querySelector('#wnM');const addRow=()=>{if(M.children.length>=20)return;M.insertAdjacentHTML('beforeend',wnMedRow());M.lastChild.querySelector('[data-wnx]').onclick=ev=>ev.target.closest('.wnm').remove();};
+  b.querySelector('#wnAdd').onclick=addRow;
+  b.querySelector('form').onsubmit=async e=>{e.preventDefault();const er=b.querySelector('#wnE');er.style.display='none';
+    const meds=[...M.children].map(r=>{const g=k=>r.querySelector('[data-m='+k+']').value.trim();return {name:g('name'),dose:g('dose'),frequency:g('frequency')};}).filter(m=>m.name).map(m=>{const o={name:m.name};if(m.dose)o.dose=m.dose;if(m.frequency)o.frequency=m.frequency;return o;});
+    const btn=b.querySelector('#wnS');btn.disabled=true;btn.textContent='Sending...';
+    const row={link_id:NIL,patient_id:uid,provider_id:ME.id,provider_name:wnName(),provider_profession:wnProfession(),provider_prc:ME.prc||null,provider_specialty:ME.specialty||null,title:b.querySelector('#wnT').value.trim(),note:b.querySelector('#wnN').value.trim(),diagnosis:b.querySelector('#wnD').value.trim()||null,meds,status:'pending'};
+    const r=await sb.from('share_notes').insert(row);
+    if(r.error){btn.disabled=false;btn.textContent='Send to '+f;er.style.display='block';er.textContent=/row-level|policy|permission/i.test(r.error.message)?'Notes are not switched on for this account yet. The Bridgette team needs to finish setup.':r.error.message;return;}
+    close();await loadSent();window.render();wnToast('Sent. '+f+' decides whether it goes into their care team.');};
+  setTimeout(()=>b.querySelector('#wnT').focus(),30);
+}
+async function loadSent(){const r=await sb.from('share_notes').select('id,patient_id,title,diagnosis,status,created_at').eq('provider_id',ME.id).order('created_at',{ascending:false});LIVE.sent=r.error?[]:(r.data||[]);}
+function sentHtml(uid){const L=(LIVE.sent||[]).filter(x=>x.patient_id===uid);if(!L.length)return '';
+  const pill=st=>st==='accepted'?'<span class="pill pg">Accepted</span>':st==='declined'?'<span class="pill po">Declined</span>':'<span class="pill pn">Waiting for the patient</span>';
+  return `<h4 style="margin:18px 0 8px">Notes you sent</h4>`+L.map(n=>`<div class="row"><div class="g"><b>${E(n.title||'Visit note')}</b><br><span class="sub">${E(fdate(n.created_at))}${n.diagnosis?' | '+E(n.diagnosis):''}</span></div>${pill(n.status)}</div>`).join('');}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-addnote]');if(t)wnOpen(t.dataset.addnote);});
+
+// ---------- schedule (availability) ----------
+async function loadSched(){
+  const c=S.sch;c.off=[];c.link='';c.saved=true;
+  const r=await sb.from('provider_schedule').select('settings').eq('provider_id',ME.id).maybeSingle();
+  const st=r.data&&r.data.settings;if(!st)return;
+  ['days','len','buf','notice','win','auto','acc','types','link','off'].forEach(k=>{if(st[k]!==undefined)c[k]=st[k];});
+  c.saved=true;
+}
+async function saveSched(){
+  const c=S.sch,o={};['days','len','buf','notice','win','auto','acc','types','link','off'].forEach(k=>{o[k]=c[k];});
+  const r=await sb.from('provider_schedule').upsert({provider_id:ME.id,settings:o,updated_at:new Date().toISOString()});
+  if(r.error){wnToast(/relation|does not exist|schema cache/i.test(r.error.message)?'Saving hours is not switched on yet. The Bridgette team needs to finish setup.':'Could not save: '+r.error.message);return;}
+  c.saved=true;window.render();wnToast('Your hours are saved.');
+}
+
+// ---------- practice panel ----------
+const PR={loaded:false,loading:false,me:null,roster:[],panel:[],invites:[],msg:''};
+async function loadPractice(){
+  PR.loading=true;
+  try{
+    const m=await sb.rpc('my_practice');
+    if(m.error){PR.err=m.error.message;PR.me=null;PR.roster=[];PR.panel=[];PR.invites=[];}
+    else{PR.err='';PR.me=(m.data&&m.data[0])||null;
+      if(PR.me){const [r,p]=await Promise.all([sb.rpc('practice_roster',{p_practice:PR.me.practice_id}),sb.rpc('practice_panel',{p_practice:PR.me.practice_id})]);PR.roster=r.data||[];PR.panel=p.data||[];PR.invites=[];}
+      else{const i=await sb.rpc('my_practice_invites');PR.invites=i.data||[];PR.roster=[];PR.panel=[];}}
+  }catch(e){PR.err=String(e&&e.message||e);}
+  PR.loading=false;PR.loaded=true;
+}
+function practiceView(){
+  const head=`<div class="c" style="margin-bottom:14px"><h1 style="font-size:24px">Practice panel</h1><div class="sub">Patients can be picked up by another doctor in your practice, only if the patient agrees.</div></div>`;
+  if(!PR.loaded)return head+'<div class="c"><div class="lockb">Loading...</div></div>';
+  if(PR.err){const off=/function|does not exist|schema cache|404/i.test(PR.err);return head+`<div class="c"><div class="lockb">${off?'Practice panels are not switched on yet. The Bridgette team needs to finish setup.':'Could not load: '+E(PR.err)}</div></div>`;}
+  if(!PR.me){
+    const inv=PR.invites.length?`<div class="c" style="margin-bottom:14px"><h3>Invitations</h3>${PR.invites.map(i=>`<div class="row"><div class="g"><b>${E(i.practice_name)}</b><br><span class="sub">Invited by ${E(i.owner_name||'a colleague')}</span></div><button class="btn o sm" data-pr-no="${E(i.practice_id)}">Decline</button><button class="btn sm" data-pr-yes="${E(i.practice_id)}">Join</button></div>`).join('')}</div>`:'';
+    return head+inv+`<div class="c"><h3>Start a practice</h3><div class="sub" style="margin-bottom:10px">Add the doctors you work with. Each doctor keeps their own patients. A patient is visible to colleagues only if that patient agrees.</div><form id="prNew" style="display:flex;gap:8px;flex-wrap:wrap"><input class="fld" id="prName" required maxlength="80" placeholder="Practice or clinic name" aria-label="Practice name" style="flex:1;min-width:200px"><button class="btn" type="submit">Create practice</button></form>${PR.msg?'<div class="sub" style="margin-top:10px">'+E(PR.msg)+'</div>':''}</div>`;
+  }
+  const own=PR.me.my_role==='owner';
+  const roster=`<div class="c" style="margin-bottom:14px"><div class="ch"><div><h3>${E(PR.me.practice_name)}</h3><div class="sub">Doctors in this practice</div></div><button class="btn o sm" data-pr-leave="1">${own?'Close practice':'Leave practice'}</button></div>${PR.roster.map(r=>`<div class="row">${av(r.full_name||'Dr',34)}<div class="g"><b>${E(r.full_name||'Doctor')}</b><br><span class="sub">${E(r.specialty||'')}</span></div>${r.status==='invited'?'<span class="pill pn">Invited</span>':r.role==='owner'?'<span class="pill pg">Owner</span>':''}</div>`).join('')}
+  ${own?`<form id="prInv" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input class="fld" id="prCode" required maxlength="20" placeholder="Colleague's provider code" aria-label="Provider code" style="flex:1;min-width:200px"><button class="btn sm" type="submit">Invite</button></form><div class="sub" style="margin-top:6px">They find their code in Settings. ${PR.msg?E(PR.msg):''}</div>`:''}</div>`;
+  const rows=PR.panel.length?PR.panel.map(x=>{const nm=x.patient_name;
+    return `<tr><td>${nm?`<div style="display:flex;gap:10px;align-items:center">${av(nm,32)}<b>${E(nm)}</b></div>`:'<span class="sub">Private patient</span>'}</td><td>${x.is_mine?'You':E(x.seen_by_name||'')}</td><td>${x.shared?'<span class="pill pg">Patient agreed to practice access</span>':x.is_mine?'<span class="pill pn">Only you</span>':'<span class="sub">Not shared with the practice</span>'}</td></tr>`;}).join(''):'<tr><td colspan="3" class="sub">No patients yet.</td></tr>';
+  return head+roster+`<div class="c" style="overflow:auto"><table><tr><th>Patient</th><th>Seen by</th><th>Continuity</th></tr>${rows}</table></div>`;
+}
+function practiceBind(){
+  const redo=async()=>{await loadPractice();if(S.v==='practice')document.getElementById('main').innerHTML=practiceView(),practiceBind();};
+  const f=document.getElementById('prNew');if(f)f.onsubmit=async e=>{e.preventDefault();const r=await sb.rpc('create_practice',{p_name:document.getElementById('prName').value});PR.msg=r.error?(/already/.test(r.error.message)?'You are already in a practice.':r.error.message):'';await redo();};
+  const iv=document.getElementById('prInv');if(iv)iv.onsubmit=async e=>{e.preventDefault();const r=await sb.rpc('invite_to_practice',{p_practice:PR.me.practice_id,p_code:document.getElementById('prCode').value});
+    const t={ok:'Invitation sent.',not_found:'No provider has that code.',self:'That is your own code.',in_practice:'That doctor is already in a practice.',full:'A practice holds up to 10 doctors.'};PR.msg=r.error?r.error.message:(t[r.data]||'');await redo();};
+  document.querySelectorAll('[data-pr-yes]').forEach(b=>b.onclick=async()=>{await sb.rpc('respond_practice',{p_practice:b.dataset.prYes,p_accept:true});await redo();});
+  document.querySelectorAll('[data-pr-no]').forEach(b=>b.onclick=async()=>{await sb.rpc('respond_practice',{p_practice:b.dataset.prNo,p_accept:false});await redo();});
+  document.querySelectorAll('[data-pr-leave]').forEach(b=>b.onclick=async()=>{if(!confirm(PR.me.my_role==='owner'?'Close this practice for everyone?':'Leave this practice?'))return;await sb.rpc('leave_practice',{p_practice:PR.me.practice_id});await redo();});
+}
 const V2={overview,patients,patient,
-  messages:()=>soon('Messages','Patient messages are in the Bridgette app for now.'),
+  messages:messagesView,
   cbv:()=>soon('Care Between Visits','Turning visit guidance into reminders is coming to the web app.'),
   triggers:()=>soon('Care Triggers','Care Triggers are coming to the web app.'),
   scribe:()=>soon('Scribe Hub','Scribe Hub is not in the web app yet.'),
-  practice:()=>soon('Practice panel','Practice panel is coming to the web app.'),
-  schedule:()=>soon('Availability','Scheduling is coming to the web app.'),
+  practice:practiceView,
+  schedule:schedule,
   settings:()=>`<div class="c"><div class="ch"><h3>Your account</h3></div><div class="row"><div class="g"><b>${E(ME.name||'Provider')}</b><br><span class="sub">${E(ME.email)}</span></div></div>${ME.specialty?'<div class="row"><div class="g">Specialty</div><b>'+E(ME.specialty)+'</b></div>':''}${ME.clinic?'<div class="row"><div class="g">Clinic</div><b>'+E(ME.clinic)+'</b></div>':''}${ME.code?'<div class="row"><div class="g">Provider code</div><b>'+E(ME.code)+'</b></div>':''}<div style="margin-top:14px"><button class="btn o" id="sgo">Sign out</button></div></div>`};
 function install(){
   Object.keys(V2).forEach(k=>{V[k]=V2[k];});window.overview=overview;window.patients=patients;window.patient=patient;
   S.role='doc';S.v='overview';S.pid=null;S.open=[];S.pending=[];S.pt='overview';S.q='';
-  NAVD.forEach(x=>{if(x[0]==='messages')x[3]='';if(['cbv','triggers','practice','schedule','scribe'].includes(x[0]))x[3]='Soon';});
+  window.calCard=function(){return '';};
+  try{const g=GRP3.doc[0][1];if(!g.includes('schedule'))g.splice(2,0,'schedule');}catch(_){}
+  NAVD.forEach(x=>{if(x[0]==='messages')x[3]='';if(['cbv','triggers','scribe'].includes(x[0]))x[3]='Soon';});
   const _nav=window.nav;window.nav=function(){_nav();const nm=ME.name||'Provider';const ini=nm.split(' ').filter(w=>!/^dr\.?$/i.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'DR';
     $('#meav').textContent=ini;$('#men').textContent=nm;$('#mer').textContent=ME.specialty||'Physician';};
-  const _r=window.render;window.render=function(){_r();const s=document.getElementById('sgo');if(s)s.onclick=signOut;};
+  const _r=window.render;window.render=function(){_r();const s=document.getElementById('sgo');if(s)s.onclick=signOut;if(S.v==='messages')mgBind();if(S.v==='practice'){if(!PR.loaded&&!PR.loading)loadPractice().then(()=>{if(S.v==='practice'){document.getElementById('main').innerHTML=practiceView();practiceBind();}});else practiceBind();}if(S.v==='schedule')document.querySelectorAll('[data-sch-save]').forEach(e=>e.onclick=saveSched);};
   document.title='Bridgette for providers';
 }
+async function ensureProv(sb,u){
+  const have=(await sb.from('profiles').select('role').eq('id',u.id).maybeSingle()).data;if(have)return have;
+  const m=u.user_metadata||{};if(m.role!=='provider')return null;
+  const ini=(m.full_name||'').trim().split(/\s+/).filter(Boolean);const f=(ini[0]||'X')[0],l=ini.length>1?ini[ini.length-1][0]:((ini[0]||'XX')[1]||'X');
+  for(let i=0;i<5;i++){const code=(f+l).toUpperCase()+Math.floor(10000+Math.random()*90000);
+    const r=await sb.from('profiles').upsert({id:u.id,full_name:m.full_name||null,email:u.email,user_code:code,role:'provider',specialty:m.specialty||null,sub_specialty:m.sub_specialty||null,clinic:m.clinic||null,additional_clinics:m.additional_clinics||null,offers_telemedicine:m.offers_telemedicine==null?null:m.offers_telemedicine,prc_number:m.prc_number||null});
+    if(!r.error)return {role:'provider'};if(!/duplicate|23505/i.test(r.error.message||''))return null;}
+  return null;}
 async function start(){
   $$('lgB').disabled=true;
   const {data}=await sb.auth.getSession();if(!data.session){location.replace(LOGIN);return;}
   ME.id=data.session.user.id;
-  const pr=(await sb.from('profiles').select('role').eq('id',ME.id).maybeSingle()).data;
+  const pr=await ensureProv(sb,data.session.user);
   if(!pr||pr.role!=='provider'){await sb.auth.signOut();location.replace(LOGIN+'?notprovider=1');return;}
   document.getElementById('main').innerHTML='<div class="ldg">Loading your patients...</div>';
-  await loadData();install();ov.style.display='none';window.render();$$('lgB').disabled=false;
+  await loadData();install();try{await loadMsgs();}catch(_){}try{await loadSent();}catch(_){LIVE.sent=[];}try{await loadSched();}catch(_){}ov.style.display='none';window.render();$$('lgB').disabled=false;
 }
 if(sb)sb.auth.getSession().then(r=>{if(r.data&&r.data.session)start();else location.replace(LOGIN);});
 })();

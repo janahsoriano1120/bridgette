@@ -51,6 +51,7 @@ input:focus,select:focus{outline:2.5px solid #5C7340;outline-offset:1px}
     <div id="licSelWrap" class="hide"><label for="pSub">Other PRC license</label><select id="pSub"><option value="">Select your license</option><option>Registered Nurse (RN)</option><option>Registered Nutritionist-Dietitian (RND)</option><option>Pharmacist (RPh)</option><option>Physical Therapist (RPT)</option><option>Occupational Therapist (OT)</option><option>Medical Technologist (RMT)</option><option>Radiologic Technologist (RRT)</option><option>Respiratory Therapist (RT)</option><option>Midwife (RM)</option><option>Dentist</option><option>Optometrist (OD)</option><option>Psychologist (RPsy)</option><option>Psychometrician (RPm)</option><option>Speech-Language Pathologist (SLP)</option><option>Social Worker (RSW)</option><option>Other PRC-licensed professional</option></select></div></div>
    <div id="prcWrap" class="hide"><label for="pPrc" id="prcLbl">PRC License Number</label><input type="text" id="pPrc" maxlength="40" placeholder="e.g. 0123456" inputmode="numeric" autocomplete="off"></div>
    <label for="pEmail">Email</label><input type="email" id="pEmail" required maxlength="200" placeholder="your@email.com" autocomplete="email">
+   <label for="pPass">Password</label><input type="password" id="pPass" required minlength="8" maxlength="72" placeholder="At least 8 characters" autocomplete="new-password">
    <a class="demo" href="https://bridgette.com.ph/demo.html" target="_blank" rel="noopener">See how Bridgette works first</a>
    <button class="btn" id="go" type="submit">Create free provider account</button>
    <div id="err" class="err hide"></div>
@@ -61,7 +62,7 @@ input:focus,select:focus{outline:2.5px solid #5C7340;outline-offset:1px}
   <a class="pat" href="https://bridgette.com.ph/#waitlist">Create my patient account*<small>*Included free in provider plan</small></a>
   <p class="fine">By creating an account you agree to our <a href="https://bridgette.com.ph/terms.html">Terms</a> and <a href="https://bridgette.com.ph/privacy.html">Privacy Notice</a>. Bridgette does not verify your identity at sign-up.</p>
   </div>
-  <div id="done" class="ok hide"><h2>You are in.</h2><p class="sub">Your provider account request is received. We will email you at <b id="doneMail"></b> as soon as your account is ready, with your founding provider perks.</p><div id="verify" class="hide" style="text-align:left;margin-top:18px;padding-top:18px;border-top:1px solid #E6DFD0"><h2 style="font-size:20px;margin:0 0 6px">Step 2: Verify your license</h2><p class="sub" style="margin:0 0 12px">Upload a clear photo or PDF of your PRC ID. Only the Bridgette team can see it, and we use it only to verify your license. You can also do this later.</p><input type="file" id="prcFile" accept="image/jpeg,image/png,application/pdf"><div id="vErr" class="err hide"></div><button type="button" class="btn" id="vGo" style="margin-top:12px">Upload PRC ID</button></div><div id="vOk" class="hide" style="margin-top:18px"><p class="sub"><b>PRC ID received.</b> We will verify it and email you when your account is marked verified.</p></div><a class="demo" href="https://bridgette.com.ph/demo.html">See how Bridgette works</a></div>
+  <div id="done" class="ok hide"><h2>You are in.</h2><p class="sub">Your provider account is created. Check <b id="doneMail"></b> for a confirmation email, confirm it, then <a href="/login" style="color:#3F5229;font-weight:600">log in</a>. Your founding provider perks are saved to your account.</p><div id="verify" class="hide" style="text-align:left;margin-top:18px;padding-top:18px;border-top:1px solid #E6DFD0"><h2 style="font-size:20px;margin:0 0 6px">Step 2: Verify your license</h2><p class="sub" style="margin:0 0 12px">Upload a clear photo or PDF of your PRC ID. Only the Bridgette team can see it, and we use it only to verify your license. You can also do this later.</p><input type="file" id="prcFile" accept="image/jpeg,image/png,application/pdf"><div id="vErr" class="err hide"></div><button type="button" class="btn" id="vGo" style="margin-top:12px">Upload PRC ID</button></div><div id="vOk" class="hide" style="margin-top:18px"><p class="sub"><b>PRC ID received.</b> We will verify it and email you when your account is marked verified.</p></div><a class="demo" href="https://bridgette.com.ph/demo.html">See how Bridgette works</a></div>
  </div>
 </div>
 <script>
@@ -105,7 +106,16 @@ $('f').addEventListener('submit',function(e){
  send(row)
  .then(function(r){if(r!=='cols')return r;var x=[row.specialty];if(sub)x.push(sub);if(clinic)x.push(clinic);if(more)x.push(more);if(tele!==null)x.push(tele?'Telemedicine: yes':'Telemedicine: no');if(prc)x.push('PRC '+prc);return send({full_name:row.full_name,email:row.email,role:row.role,specialty:x.join(' | ')})})
  .then(function(s){
-  if(s==='ok'||s==='dup'){mail=row.email;if(!tr)$('verify').classList.remove('hide');$('doneMail').textContent=row.email;$('formWrap').classList.add('hide');$('done').classList.remove('hide');window.scrollTo(0,0);return}
-  throw new Error('x')})
+  if(s!=='ok'&&s!=='dup')throw new Error('x');
+  var meta={full_name:row.full_name,role:'provider',specialty:spec,sub_specialty:sub||null,clinic:clinic||null,additional_clinics:(more&&!tr)?more:null,offers_telemedicine:tele,prc_number:prc||null};
+  return fetch(URL_+'/auth/v1/signup?redirect_to='+encodeURIComponent('https://provider.bridgette.com.ph/login'),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:row.email,password:$('pPass').value,data:meta})})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+   .then(function(x){
+    var msg=(x.j&&(x.j.msg||x.j.error_description||x.j.message))||'';
+    if(!x.ok){if(/already|registered|exists/i.test(msg)){er.innerHTML='This email already has an account. <a href="/login">Log in</a> or use a different email.';er.classList.remove('hide');b.disabled=false;b.textContent='Create free provider account';return}
+     er.textContent=msg||'We could not create your account. Try again.';er.classList.remove('hide');b.disabled=false;b.textContent='Create free provider account';return}
+    /* an already-registered email can come back as a fake user with no identities */
+    if(x.j&&x.j.user&&x.j.user.identities&&x.j.user.identities.length===0){er.innerHTML='This email already has an account. <a href="/login">Log in</a> or use a different email.';er.classList.remove('hide');b.disabled=false;b.textContent='Create free provider account';return}
+    mail=row.email;if(!tr)$('verify').classList.remove('hide');$('doneMail').textContent=row.email;$('formWrap').classList.add('hide');$('done').classList.remove('hide');window.scrollTo(0,0)})})
  .catch(function(){er.textContent='We could not save that. Check your connection and try again.';er.classList.remove('hide');b.disabled=false;b.textContent='Create free provider account'})});
 </script></body></html>

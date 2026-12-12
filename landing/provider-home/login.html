@@ -42,8 +42,16 @@ const sb=window.supabase&&window.supabase.createClient('https://rkyxxxmbrwvgrlji
 const $=id=>document.getElementById(id);
 const err=m=>{$('er').style.display=m?'block':'none';$('er').textContent=m||'';$('ok').style.display='none'};
 const ok=m=>{$('ok').style.display='block';$('ok').textContent=m;$('er').style.display='none'};
+async function ensureProv(sb,u){
+  const have=(await sb.from('profiles').select('role').eq('id',u.id).maybeSingle()).data;if(have)return have;
+  const m=u.user_metadata||{};if(m.role!=='provider')return null;
+  const ini=(m.full_name||'').trim().split(/\s+/).filter(Boolean);const f=(ini[0]||'X')[0],l=ini.length>1?ini[ini.length-1][0]:((ini[0]||'XX')[1]||'X');
+  for(let i=0;i<5;i++){const code=(f+l).toUpperCase()+Math.floor(10000+Math.random()*90000);
+    const r=await sb.from('profiles').upsert({id:u.id,full_name:m.full_name||null,email:u.email,user_code:code,role:'provider',specialty:m.specialty||null,sub_specialty:m.sub_specialty||null,clinic:m.clinic||null,additional_clinics:m.additional_clinics||null,offers_telemedicine:m.offers_telemedicine==null?null:m.offers_telemedicine,prc_number:m.prc_number||null});
+    if(!r.error)return {role:'provider'};if(!/duplicate|23505/i.test(r.error.message||''))return null;}
+  return null;}
 async function go(){const {data}=await sb.auth.getSession();if(!data.session)return false;
-  const r=(await sb.from('profiles').select('role').eq('id',data.session.user.id).maybeSingle()).data;
+  const r=await ensureProv(sb,data.session.user);
   if(r&&r.role==='provider'){location.href=location.pathname.indexOf('/provider-home')===0?'/provider-app/':'/app/';return true}
   await sb.auth.signOut();err('This account is not a provider account. Patients use the Bridgette app.');return false}
 $('f').addEventListener('submit',async e=>{e.preventDefault();err('');if(!sb){err('Could not load. Refresh the page.');return}
