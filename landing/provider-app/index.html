@@ -616,7 +616,7 @@ body.bg-cream .col{background:#FBF9F5!important}
 /* editor */
 .dmod{position:fixed;inset:0;z-index:95;background:#FBF9F5;display:flex;flex-direction:column}
 .dbar{display:flex;align-items:center;gap:12px;padding:10px 20px;background:#fff;border-bottom:1px solid #EFEAE0}.dbar h2{margin:0;font:700 19px Georgia,serif}
-.dbody{flex:1;display:grid;grid-template-columns:470px minmax(0,1fr);min-height:0}
+.dbody{flex:1;display:grid;grid-template-columns:var(--fw,58%) 9px minmax(0,1fr);min-height:0}.dsplit{cursor:col-resize;background:#E4DDCE;position:relative;touch-action:none}.dsplit:after{content:'';position:absolute;left:3px;top:50%;width:3px;height:36px;margin-top:-18px;border-radius:2px;background:#B8AE97}.dsplit:hover,.dsplitting .dsplit{background:#F2CBA9}.dsplitting{user-select:none}
 .dform{overflow:auto;padding:16px 20px 60px;background:#fff;border-right:1px solid #EFEAE0}
 .dprev{overflow:auto;background:#EFEAE0;padding:22px 20px}
 #dpaper{width:fit-content;margin:0 auto}
@@ -627,7 +627,7 @@ details.dsec>summary{cursor:pointer;font-weight:700;color:#3b3c38}
 .dfd .fld,.dfd .sel{width:100%;box-sizing:border-box}.dfd textarea.fld{resize:vertical;font:inherit}
 .dck2{display:flex;gap:8px;align-items:center;margin:10px 0 4px;font-size:14px}
 .dsh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
-.drl{border:1px solid #EFEAE0;border-radius:8px;padding:10px;margin-bottom:10px;background:#FDFCFA}
+.drl{--mc:#C4611A;--mt:#FBEEE3;border:1px solid var(--mt);border-left:6px solid var(--mc);border-radius:8px;padding:10px;margin-bottom:12px;background:var(--mt);transition:box-shadow .2s}.drl:focus-within,.drl.dnew{box-shadow:0 0 0 2px var(--mc)}.dmn{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mc);color:#fff;font-size:13px;margin-right:8px}.drl .fld{background:#fff}
 .drh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .dsw{position:relative}.dsw .fld{width:100%;box-sizing:border-box}
 .dsl{position:absolute;left:0;right:0;top:100%;margin-top:2px;background:#fff;border:1px solid #DCD3C1;border-radius:8px;box-shadow:0 8px 24px rgba(60,40,10,.18);z-index:6;max-height:300px;overflow:auto}
@@ -635,7 +635,7 @@ details.dsec>summary{cursor:pointer;font-weight:700;color:#3b3c38}
 .dvr{display:grid;gap:6px;margin-top:8px}.dvr .sel,.dvr .fld{width:100%;box-sizing:border-box}
 .dsb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.dsb .fld.dn{width:56px}.dsb .sel{max-width:170px}
 .dlow{display:none}.drl.dhas .dlow{display:block}
-@media(max-width:900px){.dbody{grid-template-columns:1fr;overflow:auto}.dform{overflow:visible}.dprev{overflow:visible}}
+@media(max-width:900px){.dsplit{display:none}.dbody{grid-template-columns:1fr;overflow:auto}.dform{overflow:visible}.dprev{overflow:visible}}
 /* paper */
 .dpaper{background:#fff;color:#1d1d1b;font:11pt/1.5 'DM Sans',Arial,sans-serif;box-sizing:border-box;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(60,40,10,.2);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .dpaper.a4{width:210mm;min-height:296mm;padding:16mm 18mm 12mm}
@@ -1910,7 +1910,7 @@ document.addEventListener('click',async e=>{
 });
 function bkDetail(b){
   const fld=(k,v)=>v?`<div style="margin:8px 0"><div class="sub" style="font-size:12.5px">${k}</div><div>${E(v)}</div></div>`:'';
-  return `${fld('Age',b.patient_age!=null?String(b.patient_age):'')}${fld('Sex',b.patient_sex)}${fld('City',b.patient_city)}${fld('Allergies',b.allergies)}${fld('Chief complaint',b.chief_complaint)}${fld('Symptoms',b.symptoms)}${fld('How long',b.duration)}${fld('Purpose',b.purpose)}${fld('Chronic conditions',b.chronic_conditions)}${fld('Medicines',b.medications)}${bkOther(b)}${bkFiles(b)}${fld('Email',b.patient_email)}${fld('Mobile',b.patient_phone)}<div class="sub" style="margin-top:8px">Entered by the patient on your booking page. Only you can see this.</div>`;
+  return `${fld('Birthdate',b.patient_dob)}${fld('Age',b.patient_age!=null?String(b.patient_age):'')}${fld('Sex',b.patient_sex)}${fld('City',b.patient_city)}${fld('Allergies',b.allergies)}${fld('Chief complaint',b.chief_complaint)}${fld('Symptoms',b.symptoms)}${fld('How long',b.duration)}${fld('Purpose',b.purpose)}${fld('Chronic conditions',b.chronic_conditions)}${fld('Medicines',b.medications)}${bkOther(b)}${bkFiles(b)}${fld('Email',b.patient_email)}${fld('Mobile',b.patient_phone)}<div class="sub" style="margin-top:8px">Entered by the patient on your booking page. Only you can see this.</div>`;
 }
 function bkActs(b){
   const st=b.status,past=new Date(b.end_at)<new Date();
@@ -2222,11 +2222,11 @@ function wsView(){
   const latest=e.kind==='l'?e.top:e.rows[0];
   const fld=(k,v)=>`<div class="wf"><small>${k}</small><div>${v?E(v):'Not given'}</div></div>`;
   const brief=`<div class="wcol"><div class="wbh">Patient brief</div><div class="wbb"><small class="wk">Name</small><div class="wnm">${av(e.name||'P',34)}<b>${E(e.name)}</b></div><div style="margin:10px 0 4px">${stPill(e.stage)} <span class="pill pn">${e.kind==='a'?'Bridgette app':'Booking link'}</span></div></div>
-  ${wsCard('det','Details','#5C7340',fld('Email',e.email)+fld('Phone',e.phone)+fld('Next or last visit',latest?phT(latest.start_at):'')+fld('Where',latest?bkWhere(latest):'')+(e.kind==='a'?fld('Age',String(e.p.a||''))+fld('Date of birth',e.p.dob)+fld('Conditions',e.p.cond)+fld('Allergies',e.p.allergies?String(e.p.allergies):''):(latest?fld('Age',latest.patient_age!=null?String(latest.patient_age):'')+fld('Sex',latest.patient_sex)+fld('City',latest.patient_city)+fld('Allergies',latest.allergies):'')))}
+  ${wsCard('det','Details','#5C7340',fld('Email',e.email)+fld('Phone',e.phone)+fld('Next or last visit',latest?phT(latest.start_at):'')+fld('Where',latest?bkWhere(latest):'')+(e.kind==='a'?fld('Age',String(e.p.a||''))+fld('Date of birth',e.p.dob)+fld('Conditions',e.p.cond)+fld('Allergies',e.p.allergies?String(e.p.allergies):''):(latest?fld('Birthdate',latest.patient_dob)+fld('Age',latest.patient_age!=null?String(latest.patient_age):'')+fld('Sex',latest.patient_sex)+fld('City',latest.patient_city)+fld('Allergies',latest.allergies):'')))}
   ${wsCard('src','Lead source','#C4611A',`<b>${e.kind==='a'?'Bridgette app':'Your booking link'}</b><div class="sub">${e.kind==='a'?'Connected with you from the patient app':'Requested a time on your booking page'}</div>${e.rows.length?`<div class="sub" style="margin-top:6px">First request ${E(fdayS(e.rows[e.rows.length-1].created_at))}</div>`:''}`)}</div>`;
   let body='';
   if(S.wt==='intake')body=latest?bkDetail(latest):'<div class="lockb">No booking intake for this patient. Their health record is in the Health record tab.</div>';
-  if(S.wt==='note')body=`<div class="dstart"><div><b>Chart this visit</b><div class="sub">Note, prescription, referral and certificates, with a live preview. It saves as you go.</div></div><button type="button" class="btn" data-chart="1">Start visit chart</button></div><div class="sub" style="margin:0 0 6px">Or write a quick private note:</div><textarea id="wnote" class="in2" placeholder="Write a note about this patient..." style="width:100%;min-height:130px;border-radius:14px;resize:vertical">${E(S.wnd||'')}</textarea><div class="sub" style="margin:8px 0 10px">Notes are visible to you only.${WN.err&&/relation|does not exist|schema cache|404/i.test(WN.err)?' Notes will not save until the Bridgette team finishes setup.':''}</div><div style="text-align:right"><button class="btn" data-wnote="1">Save note</button></div>`;
+  if(S.wt==='note')body=`<div class="dstart"><div><b>Chart this visit</b><div class="sub">Note, prescription, referral and certificates, with a live preview. It saves as you go.</div></div><button type="button" class="btn" data-chart="1">Start visit chart</button></div><div class="sub" style="margin:0 0 6px">Or write a quick private note:</div><textarea id="wnote" class="in2" placeholder="Write a note about this patient..." style="width:100%;min-height:130px;border-radius:14px;resize:vertical">${E(S.wnd||'')}</textarea><div class="sub" style="margin:8px 0 10px">Notes are visible to you only.${WN.err&&/relation|does not exist|schema cache|404/i.test(WN.err)?' Notes will not save until the Bridgette team finishes setup.':''}</div><div style="text-align:right"><button class="btn" data-wnote="1">Save note</button></div>${chNotes(e)}`;
   if(S.wt==='visits')body=e.rows.length?e.rows.map(bkRow).join(''):'<div class="lockb">No visits booked through your link.</div>';
   if(S.wt==='record')body=patient();
   if(S.wt==='docs')body=docsTab(e);
@@ -2715,11 +2715,13 @@ function dGet(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],DOCD);}
 function dSet(path,val){const k=path.split('.');let o=DOCD;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=val;}
 function varHtml(L,i){const m=L.m>=0?MEDS[L.m]:null;
   return m?`<select class="sel" data-lv="${i}">${m.v.map(x=>`<option value="${E(x)}" ${L.v===x?'selected':''}>${E(x)}</option>`).join('')}<option value="__o" ${L.v&&!m.v.includes(L.v)?'selected':''}>Other strength</option></select>${L.v&&!m.v.includes(L.v)?`<input class="fld" data-lf="${i}:v" value="${E(L.v)}" placeholder="Strength and form">`:''}`:`<input class="fld" data-lf="${i}:v" value="${E(L.v)}" placeholder="Strength and form, e.g. 500 mg tablet">`;}
+const MCOL=[['#C4611A','#FBEEE3'],['#5C7340','#EAF1DF'],['#3B78A8','#E3EEF8'],['#8E5AA0','#F3E7F6'],['#B8890B','#FCF3D2'],['#2F8A7B','#E1F2EE']];
 function rxLineHtml(L,i){
   const m=L.m>=0?MEDS[L.m]:null;const u=L.u||medUnit(L.v);
   const vsel=varHtml(L,i);
   const top=u.k==='top';
-  return `<div class="drl ${L.g?'dhas':''}" data-li="${i}"><div class="drh"><b>Medicine ${i+1}</b>${DOCD.rx.length>1?`<button type="button" class="btn o sm" data-lrm="${i}">Remove</button>`:''}</div>
+  const MC=MCOL[i%MCOL.length];
+  return `<div class="drl ${L.g?'dhas':''}" data-li="${i}" style="--mc:${MC[0]};--mt:${MC[1]}"><div class="drh"><b><i class="dmn">${i+1}</i>Medicine ${i+1}</b>${DOCD.rx.length>1?`<button type="button" class="btn o sm" data-lrm="${i}">Remove</button>`:''}</div>
   <div class="dsw"><input class="fld" data-ls="${i}" value="${E(L.g)}" placeholder="Type a generic or brand name, e.g. amox or Biogesic" autocomplete="off"><div class="dsl" hidden></div></div>
   <div class="dlow"><div class="dvr">${vsel}</div>
   ${L.br&&m?`<label class="dck2"><input type="checkbox" data-lf="${i}:sb" ${L.sb?'checked':''}><span>Also write the brand name (${E(L.br)})</span></label>`:''}
@@ -2770,15 +2772,25 @@ function docBindForm(){
   f.querySelectorAll('[data-lv]').forEach(bindLv);
   f.querySelectorAll('[data-lf]').forEach(bindLf);
   f.querySelectorAll('[data-lrm]').forEach(b=>b.onclick=()=>{DOCD.rx.splice(+b.dataset.lrm,1);docDraw(true);});
-  f.querySelectorAll('[data-ladd]').forEach(b=>b.onclick=()=>{DOCD.rx.push(docLine());docDraw(true);const l=f.querySelectorAll('[data-ls]');l[l.length-1].focus();});
+  f.querySelectorAll('[data-ladd]').forEach(b=>b.onclick=()=>{DOCD.rx.push(docLine());docDraw(true);const l=document.querySelectorAll('#dform [data-ls]');const nl=l[l.length-1];const cd=nl.closest('.drl');if(cd){cd.classList.add('dnew');cd.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>cd.classList.remove('dnew'),1600);}nl.focus({preventScroll:true});});
 }
+function docSplit(m){const bd=m.querySelector('.dbody'),pv=m.querySelector('.dprev');if(!bd||!pv)return;
+  const sp=document.createElement('div');sp.className='dsplit';sp.setAttribute('role','separator');sp.title='Drag to resize. Double click to reset.';bd.insertBefore(sp,pv);
+  const set=w=>{const W=bd.clientWidth;w=Math.max(Math.min(W*.25,360),Math.min(w,W*.8));bd.style.setProperty('--fw',w+'px');docFit();};
+  let saved=0;try{saved=+localStorage.getItem('bg_split')||0;}catch(_){}
+  if(saved)set(saved);
+  sp.onpointerdown=ev=>{ev.preventDefault();sp.setPointerCapture(ev.pointerId);bd.classList.add('dsplitting');
+    const mv=e=>set(e.clientX-bd.getBoundingClientRect().left);
+    const up=()=>{sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);bd.classList.remove('dsplitting');try{localStorage.setItem('bg_split',String(parseInt(getComputedStyle(bd).getPropertyValue('--fw'))||0));}catch(_){}};
+    sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up);};
+  sp.ondblclick=()=>{bd.style.removeProperty('--fw');try{localStorage.removeItem('bg_split');}catch(_){}docFit();};}
 function docClose(){const m=document.getElementById('dmod');const was=!!m;if(m)m.remove();document.removeEventListener('keydown',docKey);DOCD=null;window.removeEventListener('resize',docFit);if(was&&S.v==='ws')render();}
 function docKey(ev){if(CH)return;if(ev.key==='Escape'&&document.getElementById('dmod')&&!ev.target.closest('.dsl'))docClose();}
 function docOpen(kind,e,D0){
   if(!e)return;docClose();DOCD=D0||docNew(kind,e);
   const m=document.createElement('div');m.className='dmod';m.id='dmod';
   m.innerHTML=`<div class="dbar"><button type="button" class="btn o sm" id="dback">Back</button><h2>${DK[DOCD.kind].t}</h2><span class="sub" id="dstat"></span><span style="flex:1"></span><button type="button" class="btn o" id="dsave">Save</button><button type="button" class="btn" id="dprintb">Print</button></div><div class="dbody"><div class="dform" id="dform"></div><div class="dprev" id="dprev"><div id="dpaper"></div></div></div>`;
-  document.body.appendChild(m);document.addEventListener('keydown',docKey);window.addEventListener('resize',docFit);
+  document.body.appendChild(m);docSplit(m);document.addEventListener('keydown',docKey);window.addEventListener('resize',docFit);
   m.querySelector('#dback').onclick=docClose;
   m.querySelector('#dsave').onclick=async()=>{const ok=await docSave();if(ok)wnToast('Saved as '+DOCD.no+'.');};
   m.querySelector('#dprintb').onclick=docPrintBtn;
@@ -2840,7 +2852,7 @@ function focusFx(){
 }
 
 /* ===== Visit chart: note, medications, referral, certificates with a live preview ===== */
-const CHS=[['note','Visit note'],['rx','Medications'],['ref','Referral'],['cert','Certificates'],['sum','Finish']];
+const CHS=[['note','Visit note'],['rx','Medications'],['ref','Referral'],['cert','Certificates'],['send','Send to patient']];
 function chCur(){return CH.step==='ref'?CH.docs.ref:CH.step==='cert'?CH.docs[CH.cert]:CH.docs.rx;}
 function chMake(k){const D=docNew(k,CH.e);D.pt=CH.pt;D.lh=CH.lh;CH.docs[k]=D;}
 function chOpen(e){
@@ -2851,32 +2863,33 @@ function chOpen(e){
   const base=docNew('rx',e);CH.pt=base.pt;CH.lh=base.lh;CH.docs.rx=base;['ref','mc','fit'].forEach(chMake);
   const m=document.createElement('div');m.className='dmod';m.id='dmod';
   m.innerHTML=`<div class="dbar"><button type="button" class="btn o sm" id="dback">Close chart</button><h2>Visit chart</h2><span class="sub">${E(e.name)}</span><div class="chs" id="chs"></div><span style="flex:1"></span><button type="button" class="btn" id="dprintb">Print</button></div><div class="dbody"><div class="dform" id="dform"></div><div class="dprev" id="dprev"><div id="dpaper"></div></div></div>`;
-  document.body.appendChild(m);window.addEventListener('resize',docFit);
+  document.body.appendChild(m);docSplit(m);window.addEventListener('resize',docFit);
   m.querySelector('#dback').onclick=chClose;
   m.querySelector('#dprintb').onclick=()=>{DOCD=chCur();if(DOCD)docPrintBtn();};
   chGo('note');}
 async function chClose(){if(CH){let n=0;try{n=await chSaveAll();}catch(_){}if(n)wnToast('Chart saved.');}CH=null;docClose();}
-function chDone(k){return k==='note'?!!CH.noteText:k==='rx'?!!CH.docs.rx.id:k==='ref'?!!CH.docs.ref.id:k==='cert'?!!(CH.docs.mc.id||CH.docs.fit.id):false;}
+function chDone(k){if(k==='send')return !!(CH.snd&&CH.snd.sent);return k==='note'?!!CH.noteText:k==='rx'?!!CH.docs.rx.id:k==='ref'?!!CH.docs.ref.id:k==='cert'?!!(CH.docs.mc.id||CH.docs.fit.id):false;}
 function chRxText(){return (CH.docs.rx.rx||[]).filter(L=>String(L.g||'').trim()).map(L=>L.g+(L.v?' '+L.v:'')+(L.sig?' - '+L.sig:'')).join('\n');}
-async function chSaveNote(){const t=CH.note.trim();if(!t||CH.note===CH.noteText)return false;
-  if(CH.noteId){await sb.from('provider_patient_notes').delete().eq('id',CH.noteId);CH.noteId=null;}
-  const r=await sb.from('provider_patient_notes').insert({provider_id:ME.id,patient_key:nkey(CH.e),body:t.slice(0,4000)}).select('id').maybeSingle();
-  if(r.error){wnToast('Could not save the note: '+r.error.message);return false;}
-  CH.noteId=r.data&&r.data.id||null;CH.noteText=CH.note;await loadWn();return true;}
+async function chSaveNote(){const t=CH.note.trim();if(!t||CH.note===CH.noteText)return true;
+  const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;
+  const row={provider_id:ME.id,patient_key:nkey(CH.e),body:t.slice(0,4000)};if(id)row.id=id;
+  const r=await sb.from('provider_patient_notes').insert(row);
+  if(r.error){CH.noteErr='The note was not saved: '+r.error.message+(/relation|does not exist|schema cache|404/i.test(r.error.message)?' (the notes table is not set up yet, run the latest SQL)':'');wnToast(CH.noteErr);return false;}
+  if(CH.noteId)await sb.from('provider_patient_notes').delete().eq('id',CH.noteId);
+  CH.noteId=id;CH.noteText=CH.note;CH.noteErr='';await loadWn();wnToast('Note added to '+(CH.e.name||'the patient')+"'s notes.");return true;}
 async function chSaveAll(){let n=0;
-  if(await chSaveNote())n++;
+  const had0=!!CH.noteText;if(CH.note.trim()&&CH.note!==CH.noteText&&await chSaveNote()&&!had0)n++;
   const rx=CH.docs.rx;if((rx.rx||[]).some(L=>String(L.g||'').trim())){const had=!!rx.id;if(await docSave(rx)&&!had)n++;}
   if(CH.need.ref&&String(CH.docs.ref.to||'').trim()){const d=CH.docs.ref,had=!!d.id;if(await docSave(d)&&!had)n++;}
   for(const k of ['mc','fit']){if(CH.need[k]){const d=CH.docs[k],had=!!d.id;if(await docSave(d)&&!had)n++;}}
   return n;}
 async function chGo(step){
-  if(CH.step==='cert'||step==='sum'){/* keep going */}
-  if(step==='sum')await chSaveAll();
+  if(step==='send'){await chSaveAll();chSndInit();}
   if(step==='ref'&&!CH.refInit){CH.refInit=true;const D=CH.docs.ref;if(!D.hx)D.hx=CH.note;if(!D.meds)D.meds=chRxText();}
   CH.step=step;DOCD=chCur();chDraw(false);}
 async function chNext(){
   const i=CHS.findIndex(x=>x[0]===CH.step);
-  if(CH.step==='note'){await chSaveNote();}
+  if(CH.step==='note'){if(!await chSaveNote()){chDraw(true);return;}}
   if(CH.step==='rx'){const rx=CH.docs.rx;if((rx.rx||[]).some(L=>String(L.g||'').trim())){if(!await docSave(rx))return;}}
   if(CH.step==='ref'&&CH.need.ref){if(!String(CH.docs.ref.to||'').trim()){wnToast('Add who you are referring to, or turn the referral off.');return;}if(!await docSave(CH.docs.ref))return;}
   if(CH.step==='cert'){for(const k of ['mc','fit']){if(CH.need[k]&&!await docSave(CH.docs[k]))return;}}
@@ -2887,7 +2900,7 @@ function chPaper(){
   if(CH.step==='rx')return paperRx(CH.docs.rx);
   if(CH.step==='ref')return CH.need.ref?paperRef(CH.docs.ref):empty('No referral for this visit. Turn it on to see the preview.');
   if(CH.step==='cert')return CH.need[CH.cert]?docPaper(CH.docs[CH.cert]):empty('Choose a certificate on the left to see the preview.');
-  return empty('Chart complete.');}
+  return paperSend();}
 function paperNote(){const P={pt:CH.pt};
   return `<div class="dpaper a4">${dHead({lh:CH.lh,kind:'note'})}<div class="dtt">Visit Note</div><div class="ddt">${E(dFmt(dToday()))}</div><div class="dbd"><p><b>${E(CH.pt.name)}</b>${ptAS(P)?', '+E(ptAS(P)):''}${CH.pt.addr?', '+E(CH.pt.addr):''}</p>${CH.alg?`<p><b>Allergies:</b> ${E(CH.alg)}</p>`:''}<p>${CH.note.trim()?E(CH.note).replace(/\n/g,'<br>'):'<span style="color:#aaa">Your note appears here.</span>'}</p></div><div class="dpf"><span>Private to the doctor</span><span>Issued with Bridgette</span></div></div>`;}
 function chDraw(keep){
@@ -2895,18 +2908,17 @@ function chDraw(keep){
   DOCD=chCur();const s=CH.step,i=CHS.findIndex(x=>x[0]===s);
   const alg=CH.alg?`<div class="dalg"><b>Allergies</b> ${E(CH.alg)}</div>`:'';
   let body='';
-  if(s==='note')body=`${alg}<div class="dsec"><label class="dfd"><span>Visit note, only you can see this</span><textarea class="fld" id="chnote" rows="16" placeholder="History, findings, assessment and plan...">${E(CH.note)}</textarea></label></div>`;
+  if(s==='note')body=`${alg}${CH.noteErr?`<div class="dalg" style="background:#FBEAEA;border-color:#E6B8B8">${E(CH.noteErr)}</div>`:''}<div class="dsec"><label class="dfd"><span>Visit note, only you can see this</span><textarea class="fld" id="chnote" rows="16" placeholder="History, findings, assessment and plan...">${E(CH.note)}</textarea></label></div>`;
   else if(s==='rx')body=alg+docForm(DOCD);
   else if(s==='ref')body=`<div class="dsec"><label class="dck2" style="margin:0"><input type="checkbox" id="chneed" ${CH.need.ref?'checked':''}><span>This patient needs a referral</span></label></div>`+(CH.need.ref?docForm(DOCD):'');
   else if(s==='cert'){const both=CH.need.mc&&CH.need.fit;
     body=`<div class="dsec"><div class="dsh"><b>Does this patient need a certificate?</b></div><label class="dck2"><input type="checkbox" data-chn="mc" ${CH.need.mc?'checked':''}><span>Medical certificate</span></label><label class="dck2"><input type="checkbox" data-chn="fit" ${CH.need.fit?'checked':''}><span>Fit to work clearance</span></label></div>${both?`<div class="seg" style="margin-bottom:12px"><button type="button" data-chc="mc" class="${CH.cert==='mc'?'on':''}">Medical certificate</button><button type="button" data-chc="fit" class="${CH.cert==='fit'?'on':''}">Fit to work</button></div>`:''}${CH.need[CH.cert]?docForm(DOCD):''}`;}
-  else{const row=(k,l)=>{const d=CH.docs[k];const on=d&&d.id;return `<div class="drow"><div><b>${l}</b><div class="sub">${on?E(d.no):'Not issued'}</div></div>${on?`<button type="button" class="btn o sm" data-chp="${k}">Print</button>`:''}</div>`;};
-    body=`<div class="dsec"><div class="dsh"><b>Chart saved</b><span class="sub">Everything below is saved to ${E(CH.e.name)}'s record.</span></div><div class="drow"><div><b>Visit note</b><div class="sub">${CH.noteText?'Saved':'Not written'}</div></div></div>${row('rx','Prescription')}${row('ref','Referral')}${row('mc','Medical certificate')}${row('fit','Fit to work clearance')}</div>`;}
-  const nav=s==='sum'?`<div class="dnav"><button type="button" class="btn o" data-chb="1">Back</button><span style="flex:1"></span><button type="button" class="btn" data-chdone="1">Done</button></div>`:`<div class="dnav">${i>0?'<button type="button" class="btn o" data-chb="1">Back</button>':''}<span style="flex:1"></span><button type="button" class="btn o" data-chskip="1">Skip</button><button type="button" class="btn" data-chnext="1">${s==='cert'?'Save and finish':'Save and next'}</button></div>`;
+  else body=chSendBody();
+  const nav=s==='send'?`<div class="dnav"><button type="button" class="btn o" data-chb="1">Back</button><span style="flex:1"></span><button type="button" class="btn" data-chdone="1">Done</button></div>`:`<div class="dnav">${i>0?'<button type="button" class="btn o" data-chb="1">Back</button>':''}<span style="flex:1"></span><button type="button" class="btn o" data-chskip="1">Skip</button><button type="button" class="btn" data-chnext="1">Save and next</button></div>`;
   f.innerHTML=body+nav;
   const bar=document.getElementById('chs');
   if(bar)bar.innerHTML=CHS.map((x,k)=>`<button type="button" class="chst ${s===x[0]?'on':''} ${chDone(x[0])?'ok':''}" data-chg="${x[0]}"><i>${k+1}</i>${x[1]}</button>`).join('');
-  const pb=document.getElementById('dprintb');if(pb)pb.hidden=!((s==='rx')||(s==='ref'&&CH.need.ref)||(s==='cert'&&CH.need[CH.cert]));
+  const pb=document.getElementById('dprintb');if(pb)pb.style.display=((s==='rx')||(s==='ref'&&CH.need.ref)||(s==='cert'&&CH.need[CH.cert]))?'':'none';
   if(s==='rx'||(s==='ref'&&CH.need.ref)||(s==='cert'&&CH.need[CH.cert]))docBindForm();
   const q=(a,fn)=>document.querySelectorAll(a).forEach(fn);
   const nt=document.getElementById('chnote');if(nt)nt.oninput=()=>{CH.note=nt.value;docPrev();};
@@ -2918,8 +2930,53 @@ function chDraw(keep){
   q('[data-chskip]',b=>b.onclick=()=>chGo(CHS[i+1][0]));
   q('[data-chnext]',b=>b.onclick=chNext);
   q('[data-chdone]',b=>b.onclick=chClose);
+  const stt=document.getElementById('chst');if(stt)stt.oninput=()=>{CH.snd.title=stt.value;docPrev();};
+  const sn=document.getElementById('chsn');if(sn)sn.oninput=()=>{CH.snd.note=sn.value;docPrev();};
+  q('[data-chi]',c=>c.onchange=()=>{CH.snd.off[c.dataset.chi]=!c.checked;docPrev();});
+  q('[data-chcp]',b=>b.onclick=()=>{CH.snd.note=CH.note;chDraw(true);});
+  q('[data-chsend]',b=>b.onclick=chSend);
   q('[data-chp]',b=>b.onclick=()=>{DOCD=CH.docs[b.dataset.chp];docPrintBtn();});
   docPrev();docBar();if(keep)f.scrollTop=st;}
+
+function chNotes(e){if(!e)return '';const L=WN.rows.filter(n=>n.patient_key===nkey(e));
+  if(!L.length)return '';
+  return `<div class="dsec" style="margin-top:14px"><div class="dsh"><b>Saved notes</b></div>${L.map(n=>`<div class="drow" style="align-items:flex-start"><div><div class="sub">${E(fdayS?fdayS(n.created_at):String(n.created_at).slice(0,10))}</div><div style="white-space:pre-wrap">${E(n.body)}</div></div></div>`).join('')}</div>`;}
+
+function chSndInit(){if(CH.snd)return;const rx=CH.docs.rx;CH.snd={title:(rx.dx&&String(rx.dx).trim())||'Consultation',note:'',off:{},sent:false,busy:false,err:''};}
+function chSndLines(){return (CH.docs.rx.rx||[]).map((L,i)=>({L,i})).filter(x=>String(x.L.g||'').trim());}
+function chSndMed(L){const u=L.u||medUnit(L.v),f=FQ.find(x=>x[0]===L.freq)||FQ[2];
+  const d=String(L.dose||'1').trim()||'1';
+  let fr=(u.k==='top'?'':d+' '+((u.n==='mL'||u.n==='dose')?u.n:(/^(1|1\/2|1\/4|0?\.5|0?\.25)$/.test(d)?u.n:pln(u.n)))+' ')+f[1];
+  if(L.when&&u.k!=='top')fr+=' '+L.when;if(L.prn)fr+=' as needed';
+  const o={name:String(L.g).trim()};if(String(L.v||'').trim())o.dose=String(L.v).trim();o.frequency=fr.trim();
+  if(!L.prn&&+L.days>0)o.until=new Date(Date.now()+(+L.days)*864e5).toISOString().slice(0,10);
+  const ins=String(L.sig||'').trim();if(ins)o.instructions=ins;return o;}
+function chSendBody(){
+  const e=CH.e,f=(e.name||'').split(' ')[0]||'the patient',app=e.kind==='a'&&e.p&&e.p.uid,S0=CH.snd;
+  const row=(k,l)=>{const d=CH.docs[k];const on=d&&d.id;return `<div class="drow"><div><b>${l}</b><div class="sub">${on?E(d.no):'Not issued'}</div></div>${on?`<button type="button" class="btn o sm" data-chp="${k}">Print</button>`:''}</div>`;};
+  const saved=`<div class="dsec"><div class="dsh"><b>Saved to ${E(e.name)}'s record</b></div><div class="drow"><div><b>Visit note</b><div class="sub">${CH.noteText?'Saved, private to you':'Not written'}</div></div></div>${row('rx','Prescription')}${row('ref','Referral')}${row('mc','Medical certificate')}${row('fit','Fit to work clearance')}</div>`;
+  if(!app)return saved+`<div class="dsec"><div class="dsh"><b>Send to patient</b></div><div class="sub">${E(f)} is not connected through the Bridgette app yet, so there is nothing to send. You can print any document above. Once ${E(f)} is on the app, you can send them a note and their medicines from here.</div></div>`;
+  const L=chSndLines();
+  const meds=L.length?L.map(x=>{const m=chSndMed(x.L);return `<label class="dck2"><input type="checkbox" data-chi="${x.i}" ${S0.off[x.i]?'':'checked'} ${S0.sent?'disabled':''}><span><b>${E(m.name)}</b>${m.dose?' '+E(m.dose):''}<br><small>${E(m.frequency)}${m.until?', until '+E(m.until):''}</small></span></label>`;}).join(''):'<div class="sub">No medicines on the prescription.</div>';
+  return saved+`<div class="dsec"><div class="dsh"><b>Send to ${E(f)}</b><span class="sub">You review this before it goes. ${E(f)} reads it first and decides whether it goes into their care team.</span></div>
+  ${S0.err?`<div class="dalg" style="background:#FBEAEA;border-color:#E6B8B8">${E(S0.err)}</div>`:''}
+  ${S0.sent?`<div class="dalg" style="background:#EAF1DF;border-color:#C9D9B3">Sent to ${E(f)}.</div>`:''}
+  <label class="dfd"><span>What was the visit for</span><input class="fld" id="chst" maxlength="140" value="${E(S0.title)}" ${S0.sent?'disabled':''}></label>
+  <label class="dfd"><span>Note for ${E(f)}, in plain words</span><textarea class="fld" id="chsn" rows="8" maxlength="6000" placeholder="What we found and what to do next, in words ${E(f)} will understand." ${S0.sent?'disabled':''}>${E(S0.note)}</textarea></label>
+  ${S0.sent?'':'<button type="button" class="btn o sm" data-chcp="1" style="margin-bottom:12px">Start from my visit note</button>'}
+  <div class="dsh" style="margin-top:6px"><b>Medicines and supplements</b><span class="sub">These go into ${E(f)}'s medicines list with the schedule you set.</span></div>${meds}
+  <button type="button" class="btn" data-chsend="1" style="margin-top:12px" ${S0.sent||S0.busy?'disabled':''}>${S0.sent?'Sent':S0.busy?'Sending...':'Send to '+E(f)}</button></div>`;}
+async function chSend(){const e=CH.e,S0=CH.snd,f=(e.name||'').split(' ')[0]||'the patient';
+  if(!S0.note.trim()){S0.err='Write a short note for '+f+' first.';chDraw(true);return;}
+  S0.busy=true;S0.err='';chDraw(true);
+  const meds=chSndLines().filter(x=>!S0.off[x.i]).map(x=>chSndMed(x.L));
+  const row={link_id:NIL,patient_id:e.p.uid,provider_id:ME.id,provider_name:wnName(),provider_profession:wnProfession(),provider_prc:ME.prc||null,provider_specialty:ME.specialty||null,title:S0.title.trim()||'Consultation',note:S0.note.trim(),diagnosis:null,meds,status:'pending'};
+  const r=await sb.from('share_notes').insert(row);S0.busy=false;
+  if(r.error){S0.err=/row-level|policy|permission/i.test(r.error.message)?'Notes are not switched on for this account yet. The Bridgette team needs to finish setup.':r.error.message;chDraw(true);return;}
+  S0.sent=true;try{await loadSent();}catch(_){}wnToast('Sent. '+f+' decides whether it goes into their care team.');chDraw(true);}
+function paperSend(){const S0=CH.snd||{title:'',note:'',off:{}},f=(CH.e.name||'').split(' ')[0];
+  const L=chSndLines().filter(x=>!S0.off[x.i]).map(x=>chSndMed(x.L));
+  return `<div class="dpaper a4">${dHead({lh:CH.lh,kind:'note'})}<div class="dtt">For ${E(f)}</div><div class="ddt">${E(dFmt(dToday()))}</div><div class="dbd"><p><b>${E(S0.title||'Consultation')}</b></p><p>${S0.note&&S0.note.trim()?E(S0.note).replace(/\n/g,'<br>'):'<span style="color:#aaa">Your note appears here.</span>'}</p>${L.length?'<p><b>Medicines and supplements</b></p>'+L.map(m=>`<p>${E(m.name)}${m.dose?' '+E(m.dose):''}<br><small>${E(m.frequency)}${m.until?', until '+E(m.until):''}</small></p>`).join(''):''}</div><div class="dpf"><span>What ${E(f)} will see</span><span>Sent with Bridgette</span></div></div>`;}
 
 const V2={overview,patients:patientsHub,patient:wsView,ws:wsView,requests:requestsView,calendar:calendarView,
   messages:messagesView,
