@@ -160,12 +160,18 @@ $$;
 
 -- Clinics cannot overlap each other. Telemedicine can overlap a clinic visit, but not another telemedicine visit.
 -- Public: a patient asks for a time. Returns ok, ok_accepted, taken, closed, too_soon, too_far, limit, invalid, not_found.
+alter table public.booking_requests add column if not exists patient_age int;
+alter table public.booking_requests add column if not exists patient_sex text;
+alter table public.booking_requests add column if not exists patient_city text;
+alter table public.booking_requests add column if not exists allergies text;
+drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean);
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean);
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text);
 create or replace function public.request_booking(
   p_code text, p_name text, p_email text, p_phone text, p_start timestamptz, p_type text,
   p_chief text, p_symptoms text, p_duration text, p_chronic text, p_purpose text, p_meds text, p_consent boolean,
-  p_loc text default null, p_files jsonb default '[]'::jsonb, p_doctors jsonb default '[]'::jsonb, p_saw_others boolean default null)
+  p_loc text default null, p_files jsonb default '[]'::jsonb, p_doctors jsonb default '[]'::jsonb, p_saw_others boolean default null,
+  p_age int default null, p_sex text default null, p_city text default null, p_allergies text default null)
 returns text language plpgsql security definer set search_path = public as $$
 declare
   v_id uuid; v_set jsonb; v_len int; v_notice int; v_win int; v_end timestamptz;
@@ -246,18 +252,20 @@ begin
   v_auto := coalesce((v_set->>'auto')::boolean, false);
   v_status := case when v_auto then 'accepted' else 'pending' end;
   insert into public.booking_requests (provider_id, start_at, end_at, visit_type, patient_name, patient_email, patient_phone,
-    chief_complaint, symptoms, duration, chronic_conditions, purpose, medications, status, location_id, location_name, is_tele, files, past_doctors, saw_others)
+    chief_complaint, symptoms, duration, chronic_conditions, purpose, medications, status, location_id, location_name, is_tele, files, past_doctors, saw_others,
+    patient_age, patient_sex, patient_city, allergies)
   values (v_id, p_start, v_end, case when p_loc is null then left(p_type,60) when v_is_tele then 'Video call' else 'In clinic' end, left(trim(p_name),120), lower(trim(p_email)), left(p_phone,30),
-    left(trim(p_chief),500), left(p_symptoms,1500), left(p_duration,80), left(p_chronic,300), left(p_purpose,80), left(p_meds,1500), v_status, left(p_loc,40), v_lname, v_is_tele, v_files, v_docs, p_saw_others);
+    left(trim(p_chief),500), left(p_symptoms,1500), left(p_duration,80), left(p_chronic,300), left(p_purpose,80), left(p_meds,1500), v_status, left(p_loc,40), v_lname, v_is_tele, v_files, v_docs, p_saw_others,
+    case when p_age between 0 and 120 then p_age end, case when p_sex in ('Female','Male') then p_sex end, left(trim(p_city),80), left(trim(p_allergies),300));
   return case when v_auto then 'ok_accepted' else 'ok' end;
 end $$;
 
 revoke all on function public.public_provider(text) from public;
 revoke all on function public.public_busy(text, timestamptz, timestamptz) from public;
-revoke all on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean) from public;
+revoke all on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text) from public;
 grant execute on function public.public_provider(text) to anon, authenticated;
 grant execute on function public.public_busy(text, timestamptz, timestamptz) to anon, authenticated;
-grant execute on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean) to anon, authenticated;
+grant execute on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text) to anon, authenticated;
 
 -- ===== Patient pipeline (stages) =====
 alter table public.booking_requests add column if not exists stage text;
@@ -290,4 +298,23 @@ revoke all on public.provider_patient_notes from anon, authenticated;
 grant select, insert, delete on public.provider_patient_notes to authenticated;
 drop policy if exists provider_patient_notes_own on public.provider_patient_notes;
 create policy provider_patient_notes_own on public.provider_patient_notes
+  for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
+
+-- ===== Printed documents (prescriptions, certificates, referrals): doctor's own copies =====
+create table if not exists public.provider_documents (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null references auth.users(id) on delete cascade,
+  patient_key text not null,
+  patient_name text,
+  kind text not null check (kind in ('rx','mc','fit','ref')),
+  doc_no text not null,
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists provider_documents_idx on public.provider_documents (provider_id, patient_key, created_at desc);
+alter table public.provider_documents enable row level security;
+revoke all on public.provider_documents from anon, authenticated;
+grant select, insert, update, delete on public.provider_documents to authenticated;
+drop policy if exists provider_documents_own on public.provider_documents;
+create policy provider_documents_own on public.provider_documents
   for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());

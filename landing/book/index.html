@@ -47,7 +47,7 @@ label small{font-weight:400;color:#6F7A63}
 input,select,textarea{width:100%;padding:13px 15px;border:1px solid #E2DACB;border-radius:14px;background:#FCFAF6;color:#34402B;font:inherit}
 textarea{min-height:84px;resize:vertical}
 input:focus,select:focus,textarea:focus,.day:focus-visible,.t:focus-visible,.chip:focus-within{outline:2.5px solid #5C7340;outline-offset:1px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:.8fr 1fr 1.4fr;gap:14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1.5px solid #E2DACB;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:600;background:#FCFAF6}
 .chip input{position:absolute;opacity:0;width:0;height:0}.chip.on{background:#F1F5EA;border-color:#5C7340;color:#3F5229}
@@ -64,7 +64,7 @@ input:focus,select:focus,textarea:focus,.day:focus-visible,.t:focus-visible,.chi
 .ok{text-align:center}.ok h2{font-size:30px}
 .ok svg{width:56px;height:56px;margin-bottom:10px}
 .inv{background:#F1F5EA;border-radius:20px;padding:22px 24px;text-align:left;margin-top:22px}.inv h3{font-size:22px;margin-bottom:6px}.inv p{margin:0;color:#4B5640}
-@media(max-width:560px){.card{border-radius:0}.dl .row .dg{grid-column:1/-1}.hd{padding:20px 18px 16px;flex-direction:column-reverse}.hd .lg{width:120px}.sec,.cols>.l,.cols>.r{padding:20px 18px}.two{grid-template-columns:1fr}.dr h1{font-size:24px}.dl .row{grid-template-columns:1fr auto}}
+@media(max-width:560px){.card{border-radius:0}.dl .row .dg{grid-column:1/-1}.hd{padding:20px 18px 16px;flex-direction:column-reverse}.hd .lg{width:120px}.sec,.cols>.l,.cols>.r{padding:20px 18px}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}.three>div:last-child{grid-column:1/-1}.dr h1{font-size:24px}.dl .row{grid-template-columns:1fr auto}}
 </style></head><body>
 <div class="wrap" id="app"><div class="card pad"><div class="sub">Loading...</div></div></div>
 <script>
@@ -127,12 +127,14 @@ function show(){
   var lchips=LOCS.length>1?'<label>Where would you like to be seen?</label><div class="chips" id="lcs" style="margin-bottom:14px">'+LOCS.map(function(l,i){return '<label class="chip'+(l===LOC?' on':'')+'"><input type="radio" name="lc" value="'+i+'"'+(l===LOC?' checked':'')+'>'+E(l.name)+(l.tele?' (online)':'')+'</label>'}).join('')+'</div>':'';
   var form='<form class="hide" id="f" novalidate><h2>Tell your doctor about your visit</h2><div class="pick" id="pick"></div>'+
   '<div class="two"><div><label for="nm">Full name</label><input id="nm" autocomplete="name" maxlength="120" required></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email" maxlength="160" required></div></div>'+
+  '<div class="three"><div><label for="ag">Age</label><input id="ag" type="number" inputmode="numeric" min="0" max="120" required></div><div><label for="sx">Sex</label><select id="sx" required><option value="">Select</option><option>Female</option><option>Male</option></select></div><div><label for="ct">City</label><input id="ct" autocomplete="address-level2" maxlength="80" required></div></div>'+
   '<label for="ph">Mobile number <small>(optional)</small></label><input id="ph" type="tel" autocomplete="tel" maxlength="30">'+
   '<label for="cc">Chief complaint <small>(the main reason you want to see the doctor)</small></label><textarea id="cc" maxlength="500" required></textarea>'+
   '<label for="sy">Symptoms <small>(what you notice)</small></label><textarea id="sy" maxlength="1500"></textarea>'+
   '<div class="two"><div><label for="du">How long have you felt this?</label><input id="du" maxlength="80" placeholder="e.g. 3 days, 2 weeks"></div><div><label for="pu">Purpose of the consultation</label><select id="pu"><option>First consultation</option><option>Follow-up</option><option>Second opinion</option><option>Review my lab results</option><option>Prescription refill</option><option>Other</option></select></div></div>'+
   '<label for="ch">Chronic conditions <small>(for example diabetes or hypertension, or write None)</small></label><input id="ch" maxlength="300">'+
   '<label for="md">Medicines you are taking <small>(names and doses if you know them, or write None)</small></label><textarea id="md" maxlength="1500"></textarea>'+
+  '<label for="al">Allergies <small>(medicines, food or anything else, or write None)</small></label><input id="al" maxlength="300">'+
   '<label>Did you see other doctors in the past 12 months?</label><div class="chips" id="so"><label class="chip"><input type="radio" name="so" value="1">Yes</label><label class="chip"><input type="radio" name="so" value="0">No</label></div>'+
   '<div class="hide" id="odw"><div class="sub2" style="margin-top:12px">Pick the type of doctor and what they diagnosed. This goes into your care team notes.</div><div class="dl" id="odl"></div><button type="button" class="addb" id="oda">Add another doctor</button></div>'+
   '<label>Medical records <small>Do you have records to share, like labs, a transvaginal ultrasound, or a prescription from another doctor? Add photos or PDFs (up to 6 files, 10 MB each).</small></label><label class="upl" for="fi">Add files<input id="fi" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"></label><div class="files" id="fl"></div>'+
@@ -170,6 +172,10 @@ function submit(ev){ev.preventDefault();$('er').classList.add('hide');
   var v=function(i){return $(i).value.trim()},em=v('em');
   if(v('nm').length<2)return say('Enter your full name.');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return say('Enter a valid email so your doctor can reach you.');
+  var ag=parseInt(v('ag'),10);
+  if(!(ag>=0&&ag<=120))return say('Enter your age.');
+  if(!$('sx').value)return say('Select your sex.');
+  if(v('ct').length<2)return say('Enter your city.');
   if(v('cc').length<2)return say('Tell your doctor the main reason for your visit.');
   if(SAWO===null)return say('Tell us if you saw other doctors in the past 12 months.');
   if(!$('co').checked)return say('Please agree so your doctor can see your answers.');
@@ -177,7 +183,7 @@ function submit(ev){ev.preventDefault();$('er').classList.add('hide');
   var docs=SAWO?OD.filter(function(d){return d.specialty||d.name||d.diagnosis}):[],folder=uid();
   var ups=Promise.all(FILES.map(function(f,i){return upload(f,folder,i+1)}));
   ups.then(function(files){b.textContent='Sending...';
-    return rpc('request_booking',{p_code:CODE,p_name:v('nm'),p_email:em,p_phone:v('ph')||null,p_start:new Date(selSlot.s).toISOString(),p_type:LOC.tele?'Video call':'In clinic',p_loc:LOC.id||null,p_chief:v('cc'),p_symptoms:v('sy')||null,p_duration:v('du')||null,p_chronic:v('ch')||null,p_purpose:$('pu').value,p_meds:v('md')||null,p_consent:true,p_files:files,p_doctors:docs,p_saw_others:SAWO})})
+    return rpc('request_booking',{p_code:CODE,p_name:v('nm'),p_email:em,p_phone:v('ph')||null,p_start:new Date(selSlot.s).toISOString(),p_type:LOC.tele?'Video call':'In clinic',p_loc:LOC.id||null,p_chief:v('cc'),p_symptoms:v('sy')||null,p_duration:v('du')||null,p_chronic:v('ch')||null,p_purpose:$('pu').value,p_meds:v('md')||null,p_age:ag,p_sex:$('sx').value,p_city:v('ct'),p_allergies:v('al')||null,p_consent:true,p_files:files,p_doctors:docs,p_saw_others:SAWO})})
   .then(function(r){b.disabled=false;b.textContent='Request this time';
     if(r==='ok'||r==='ok_accepted')return done(r==='ok_accepted',em,v('nm'),{chief:v('cc'),docs:docs,files:FILES.map(function(f){return f.name}),meds:v('md').split(/[\n,;]+/).map(function(s){return s.trim()}).filter(Boolean).slice(0,4)});
     if(r==='taken'){load(true);return}
