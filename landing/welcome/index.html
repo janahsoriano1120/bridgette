@@ -85,6 +85,7 @@ li svg{flex:none;margin-top:3px}
 <script>
 // Where the "Set up my account" button goes. Change this one line when patient sign-up has its own link.
 var ACCOUNT_URL="https://bridgette.com.ph/?ref={ref}#waitlist";
+if(location.hash.indexOf('access_token')>-1)history.replaceState(null,'',location.pathname+location.search);
 var q=new URLSearchParams(location.search),ref=(q.get('ref')||'').trim(),d={};
 try{d=JSON.parse(sessionStorage.getItem('bk_done')||'{}')||{}}catch(e){}
 var $=function(i){return document.getElementById(i)};

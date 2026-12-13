@@ -171,12 +171,14 @@ drop function if exists public.request_booking(text,text,text,text,timestamptz,t
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text);
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date);
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean);
+drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date,text,text);
+alter table public.booking_requests add column if not exists clinic_consent boolean not null default false;
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text);
 create or replace function public.request_booking(
   p_code text, p_name text, p_email text, p_phone text, p_start timestamptz, p_type text,
   p_chief text, p_symptoms text, p_duration text, p_chronic text, p_purpose text, p_meds text, p_consent boolean,
   p_loc text default null, p_files jsonb default '[]'::jsonb, p_doctors jsonb default '[]'::jsonb, p_saw_others boolean default null,
-  p_age int default null, p_sex text default null, p_city text default null, p_allergies text default null, p_dob date default null, p_surgeries text default null, p_family text default null)
+  p_age int default null, p_sex text default null, p_city text default null, p_allergies text default null, p_dob date default null, p_surgeries text default null, p_family text default null, p_clinic boolean default false)
 returns text language plpgsql security definer set search_path = public as $$
 declare
   v_id uuid; v_set jsonb; v_len int; v_notice int; v_win int; v_end timestamptz;
@@ -258,19 +260,19 @@ begin
   v_status := case when v_auto then 'accepted' else 'pending' end;
   insert into public.booking_requests (provider_id, start_at, end_at, visit_type, patient_name, patient_email, patient_phone,
     chief_complaint, symptoms, duration, chronic_conditions, purpose, medications, status, location_id, location_name, is_tele, files, past_doctors, saw_others,
-    patient_age, patient_sex, patient_city, allergies, patient_dob, past_surgeries, family_history)
+    patient_age, patient_sex, patient_city, allergies, patient_dob, past_surgeries, family_history, clinic_consent)
   values (v_id, p_start, v_end, case when p_loc is null then left(p_type,60) when v_is_tele then 'Video call' else 'In clinic' end, left(trim(p_name),120), lower(trim(p_email)), left(p_phone,30),
     left(trim(p_chief),500), left(p_symptoms,1500), left(p_duration,80), left(p_chronic,300), left(p_purpose,80), left(p_meds,1500), v_status, left(p_loc,40), v_lname, v_is_tele, v_files, v_docs, p_saw_others,
-    case when p_dob between date '1900-01-01' and current_date then extract(year from age(current_date, p_dob))::int when p_age between 0 and 120 then p_age end, case when p_sex in ('Female','Male') then p_sex end, left(trim(p_city),80), left(trim(p_allergies),300), case when p_dob between date '1900-01-01' and current_date then p_dob end, left(trim(p_surgeries),600), left(trim(p_family),600));
+    case when p_dob between date '1900-01-01' and current_date then extract(year from age(current_date, p_dob))::int when p_age between 0 and 120 then p_age end, case when p_sex in ('Female','Male') then p_sex end, left(trim(p_city),80), left(trim(p_allergies),300), case when p_dob between date '1900-01-01' and current_date then p_dob end, left(trim(p_surgeries),600), left(trim(p_family),600), coalesce(p_clinic, false));
   return case when v_auto then 'ok_accepted' else 'ok' end;
 end $$;
 
 revoke all on function public.public_provider(text) from public;
 revoke all on function public.public_busy(text, timestamptz, timestamptz) from public;
-revoke all on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date,text,text) from public;
+revoke all on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date,text,text,boolean) from public;
 grant execute on function public.public_provider(text) to anon, authenticated;
 grant execute on function public.public_busy(text, timestamptz, timestamptz) to anon, authenticated;
-grant execute on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date,text,text) to anon, authenticated;
+grant execute on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date,text,text,boolean) to anon, authenticated;
 
 -- ===== Patient pipeline (stages) =====
 alter table public.booking_requests add column if not exists stage text;
@@ -418,3 +420,159 @@ create table if not exists public.visit_note_emails (
 create index if not exists visit_note_emails_idx on public.visit_note_emails (provider_id, sent_at desc);
 alter table public.visit_note_emails enable row level security;
 revoke all on public.visit_note_emails from anon, authenticated;
+
+-- ===== Referral shortcuts: each doctor's own keyword templates for who they refer to and why =====
+create table if not exists public.provider_ref_templates (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null,
+  keyword text not null,
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+create unique index if not exists provider_ref_templates_kw on public.provider_ref_templates (provider_id, lower(keyword));
+alter table public.provider_ref_templates enable row level security;
+revoke all on public.provider_ref_templates from anon, authenticated;
+grant select, insert, update, delete on public.provider_ref_templates to authenticated;
+drop policy if exists provider_ref_templates_own on public.provider_ref_templates;
+create policy provider_ref_templates_own on public.provider_ref_templates
+  for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
+
+-- ===== Practice panel: a doctor chooses which booking-link patients their practice colleagues can see =====
+-- The doctor controls this, not the patient. It covers only the profile the doctor holds from the booking page
+-- (intake answers and visit history), plus optionally the doctor's own visit notes and the documents they issued.
+-- It never covers a patient's own Bridgette share link or a record an app patient controls.
+create table if not exists public.provider_patient_shares (
+  provider_id uuid not null,
+  patient_key text not null,
+  share_notes boolean not null default false,
+  share_docs boolean not null default false,
+  created_at timestamptz not null default now(),
+  primary key (provider_id, patient_key)
+);
+alter table public.provider_patient_shares enable row level security;
+revoke all on public.provider_patient_shares from anon, authenticated;
+grant select, insert, update, delete on public.provider_patient_shares to authenticated;
+drop policy if exists provider_patient_shares_own on public.provider_patient_shares;
+create policy provider_patient_shares_own on public.provider_patient_shares
+  for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
+
+-- What colleagues in my practice have shared with the practice. Attached files, payment details and
+-- anything the doctor did not tick are not included.
+create or replace function public.practice_shared(p_practice uuid)
+returns table(owner_id uuid, owner_name text, patient_key text, patient_name text, bookings jsonb, notes jsonb, docs jsonb)
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or not is_active_member(p_practice, auth.uid()) then return; end if;
+  return query
+  select s.provider_id, dr.full_name, s.patient_key,
+    (select b.patient_name from booking_requests b where b.provider_id = s.provider_id and lower(b.patient_email) = s.patient_key order by b.created_at desc limit 1),
+    coalesce((select jsonb_agg(jsonb_build_object(
+        'id', b.id, 'start_at', b.start_at, 'end_at', b.end_at, 'status', b.status, 'stage', b.stage, 'where', b.location_name, 'is_tele', b.is_tele,
+        'patient_name', b.patient_name, 'email', b.patient_email, 'phone', b.patient_phone, 'dob', b.patient_dob, 'age', b.patient_age, 'sex', b.patient_sex, 'city', b.patient_city,
+        'complaint', b.chief_complaint, 'symptoms', b.symptoms, 'duration', b.duration, 'chronic', b.chronic_conditions, 'meds', b.medications,
+        'allergies', b.allergies, 'family', b.family_history, 'surgeries', b.past_surgeries) order by b.start_at desc)
+      from booking_requests b where b.provider_id = s.provider_id and lower(b.patient_email) = s.patient_key and b.status <> 'declined'), '[]'::jsonb),
+    case when s.share_notes then coalesce((select jsonb_agg(jsonb_build_object('body', n.body, 'created_at', n.created_at) order by n.created_at desc)
+      from provider_patient_notes n where n.provider_id = s.provider_id and n.patient_key = s.patient_key), '[]'::jsonb) else '[]'::jsonb end,
+    case when s.share_docs then coalesce((select jsonb_agg(jsonb_build_object('kind', d.kind, 'doc_no', d.doc_no, 'created_at', d.created_at) order by d.created_at desc)
+      from provider_documents d where d.provider_id = s.provider_id and d.patient_key = s.patient_key), '[]'::jsonb) else '[]'::jsonb end
+  from provider_patient_shares s
+  join practice_members m on m.provider_id = s.provider_id and m.practice_id = p_practice and m.status = 'active'
+  join profiles dr on dr.id = s.provider_id
+  where s.provider_id <> auth.uid();
+end $$;
+revoke all on function public.practice_shared(uuid) from public, anon;
+grant execute on function public.practice_shared(uuid) to authenticated;
+
+-- Practice panel: shortcuts a doctor chooses to share with the practice. Each is a copy; colleagues add it to their own list and edit it there.
+create table if not exists public.practice_shortcuts (
+  id uuid primary key default gen_random_uuid(),
+  practice_id uuid not null,
+  owner_id uuid not null default auth.uid(),
+  owner_name text,
+  kind text not null check (kind in ('note','med','ref')),
+  keyword text not null,
+  body text,
+  data jsonb,
+  created_at timestamptz not null default now(),
+  unique (owner_id, kind, keyword)
+);
+alter table public.practice_shortcuts enable row level security;
+drop policy if exists practice_shortcuts_read on public.practice_shortcuts;
+create policy practice_shortcuts_read on public.practice_shortcuts for select to authenticated
+  using (is_active_member(practice_id, auth.uid()));
+drop policy if exists practice_shortcuts_write on public.practice_shortcuts;
+create policy practice_shortcuts_write on public.practice_shortcuts for insert to authenticated
+  with check (owner_id = auth.uid() and is_active_member(practice_id, auth.uid()));
+drop policy if exists practice_shortcuts_update on public.practice_shortcuts;
+create policy practice_shortcuts_update on public.practice_shortcuts for update to authenticated
+  using (owner_id = auth.uid()) with check (owner_id = auth.uid() and is_active_member(practice_id, auth.uid()));
+drop policy if exists practice_shortcuts_delete on public.practice_shortcuts;
+create policy practice_shortcuts_delete on public.practice_shortcuts for delete to authenticated
+  using (owner_id = auth.uid());
+
+-- Practice panel: one shared clinic folder. Any active doctor in the practice can add files and open them. The uploader or the practice owner can remove a file.
+create table if not exists public.practice_vault (
+  id uuid primary key default gen_random_uuid(),
+  practice_id uuid not null,
+  uploaded_by uuid not null default auth.uid(),
+  uploader_name text,
+  name text not null,
+  path text not null,
+  size integer,
+  created_at timestamptz not null default now()
+);
+alter table public.practice_vault enable row level security;
+drop policy if exists practice_vault_read on public.practice_vault;
+create policy practice_vault_read on public.practice_vault for select to authenticated
+  using (is_active_member(practice_id, auth.uid()));
+drop policy if exists practice_vault_add on public.practice_vault;
+create policy practice_vault_add on public.practice_vault for insert to authenticated
+  with check (uploaded_by = auth.uid() and is_active_member(practice_id, auth.uid()));
+drop policy if exists practice_vault_remove on public.practice_vault;
+create policy practice_vault_remove on public.practice_vault for delete to authenticated
+  using (uploaded_by = auth.uid() or exists (
+    select 1 from public.practice_members m
+    where m.practice_id = practice_vault.practice_id and m.provider_id = auth.uid() and m.status = 'active' and m.role = 'owner'));
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('practice-vault', 'practice-vault', false, 10485760, array['image/jpeg','image/png','image/webp','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+on conflict (id) do update set public = false, file_size_limit = 10485760,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+drop policy if exists "practice vault add" on storage.objects;
+create policy "practice vault add" on storage.objects for insert to authenticated
+  with check (bucket_id = 'practice-vault' and is_active_member(((storage.foldername(name))[1])::uuid, auth.uid()));
+drop policy if exists "practice vault read" on storage.objects;
+create policy "practice vault read" on storage.objects for select to authenticated
+  using (bucket_id = 'practice-vault' and is_active_member(((storage.foldername(name))[1])::uuid, auth.uid()));
+drop policy if exists "practice vault remove" on storage.objects;
+create policy "practice vault remove" on storage.objects for delete to authenticated
+  using (bucket_id = 'practice-vault' and is_active_member(((storage.foldername(name))[1])::uuid, auth.uid()));
+
+-- Practice Vault: patient records kept within the clinic. Only bookings where the patient ticked
+-- "my records are kept within the clinic's Bridgette accounts" appear. Doctors in the same active practice can see them.
+create or replace function public.practice_records(p_practice uuid)
+returns table(owner_id uuid, owner_name text, patient_key text, patient_name text, booking_id uuid, booked_at timestamptz, files jsonb, docs jsonb)
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or not is_active_member(p_practice, auth.uid()) then return; end if;
+  return query
+  select b.provider_id, dr.full_name, lower(b.patient_email), b.patient_name, b.id, b.start_at, coalesce(b.files, '[]'::jsonb),
+    coalesce((select jsonb_agg(jsonb_build_object('kind', d.kind, 'doc_no', d.doc_no, 'created_at', d.created_at) order by d.created_at desc)
+      from provider_documents d where d.provider_id = b.provider_id and d.patient_key = lower(b.patient_email)), '[]'::jsonb)
+  from booking_requests b
+  join practice_members m on m.provider_id = b.provider_id and m.practice_id = p_practice and m.status = 'active'
+  join profiles dr on dr.id = b.provider_id
+  where b.clinic_consent is true and b.status <> 'declined'
+  order by b.start_at desc;
+end $$;
+revoke all on function public.practice_records(uuid) from public, anon;
+grant execute on function public.practice_records(uuid) to authenticated;
+
+drop policy if exists "booking files practice read" on storage.objects;
+create policy "booking files practice read" on storage.objects for select to authenticated
+  using (bucket_id = 'booking-files' and exists (
+    select 1 from public.booking_requests b
+    join public.practice_members pm on pm.provider_id = b.provider_id and pm.status = 'active'
+    where b.clinic_consent is true and b.files @> jsonb_build_array(jsonb_build_object('path', name))
+      and is_active_member(pm.practice_id, auth.uid())));
