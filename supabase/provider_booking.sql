@@ -576,3 +576,74 @@ create policy "booking files practice read" on storage.objects for select to aut
     join public.practice_members pm on pm.provider_id = b.provider_id and pm.status = 'active'
     where b.clinic_consent is true and b.files @> jsonb_build_array(jsonb_build_object('path', name))
       and is_active_member(pm.practice_id, auth.uid())));
+
+-- ===== Patient web portal: appointments and a limited health profile =====
+-- Only a confirmed email can see the bookings made with that email.
+create table if not exists public.patient_intake (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  full_name text, dob date, sex text, city text, phone text,
+  chronic text, meds text, allergies text, family text, surgeries text,
+  updated_at timestamptz not null default now()
+);
+alter table public.patient_intake enable row level security;
+drop policy if exists patient_intake_own on public.patient_intake;
+create policy patient_intake_own on public.patient_intake for all to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+create or replace function public.my_appointments()
+returns table(id uuid, start_at timestamptz, end_at timestamptz, status text, visit_type text, location_name text, is_tele boolean,
+              chief text, created_at timestamptz, doctor_name text, doctor_specialty text, doctor_code text)
+language plpgsql security definer set search_path = public as $$
+declare v_email text;
+begin
+  select lower(u.email) into v_email from auth.users u where u.id = auth.uid() and u.email_confirmed_at is not null;
+  if v_email is null then return; end if;
+  return query
+  select b.id, b.start_at, b.end_at, b.status, b.visit_type, b.location_name, b.is_tele, b.chief_complaint, b.created_at,
+         dr.full_name, dr.specialty, dr.user_code
+  from booking_requests b join profiles dr on dr.id = b.provider_id
+  where lower(b.patient_email) = v_email
+  order by b.start_at desc limit 100;
+end $$;
+revoke all on function public.my_appointments() from public, anon;
+grant execute on function public.my_appointments() to authenticated;
+
+-- What the patient told us. Their saved profile wins, otherwise the answers from their latest booking.
+create or replace function public.my_intake()
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_email text; r patient_intake; b booking_requests;
+begin
+  select lower(u.email) into v_email from auth.users u where u.id = auth.uid() and u.email_confirmed_at is not null;
+  if v_email is null then return null; end if;
+  select * into r from patient_intake where user_id = auth.uid();
+  if found then
+    return jsonb_build_object('source','saved','email',v_email,'full_name',r.full_name,'dob',r.dob,'sex',r.sex,'city',r.city,'phone',r.phone,
+      'chronic',r.chronic,'meds',r.meds,'allergies',r.allergies,'family',r.family,'surgeries',r.surgeries);
+  end if;
+  select * into b from booking_requests where lower(patient_email) = v_email order by created_at desc limit 1;
+  if found then
+    return jsonb_build_object('source','booking','email',v_email,'full_name',b.patient_name,'dob',b.patient_dob,'sex',b.patient_sex,'city',b.patient_city,'phone',b.patient_phone,
+      'chronic',b.chronic_conditions,'meds',b.medications,'allergies',b.allergies,'family',b.family_history,'surgeries',b.past_surgeries);
+  end if;
+  return jsonb_build_object('source','none','email',v_email);
+end $$;
+revoke all on function public.my_intake() from public, anon;
+grant execute on function public.my_intake() to authenticated;
+
+create or replace function public.save_my_intake(p jsonb)
+returns text language plpgsql security definer set search_path = public as $$
+declare v_ok boolean; v_dob date;
+begin
+  select true into v_ok from auth.users u where u.id = auth.uid() and u.email_confirmed_at is not null;
+  if v_ok is not true then return 'forbidden'; end if;
+  begin v_dob := nullif(p->>'dob','')::date; exception when others then v_dob := null; end;
+  if v_dob is not null and (v_dob < date '1900-01-01' or v_dob > current_date) then v_dob := null; end if;
+  insert into patient_intake (user_id, full_name, dob, sex, city, phone, chronic, meds, allergies, family, surgeries, updated_at)
+  values (auth.uid(), left(trim(p->>'full_name'),120), v_dob, case when p->>'sex' in ('Female','Male') then p->>'sex' end, left(trim(p->>'city'),80), left(trim(p->>'phone'),30),
+          left(trim(p->>'chronic'),1500), left(trim(p->>'meds'),1500), left(trim(p->>'allergies'),1500), left(trim(p->>'family'),1500), left(trim(p->>'surgeries'),1500), now())
+  on conflict (user_id) do update set full_name = excluded.full_name, dob = excluded.dob, sex = excluded.sex, city = excluded.city, phone = excluded.phone,
+    chronic = excluded.chronic, meds = excluded.meds, allergies = excluded.allergies, family = excluded.family, surgeries = excluded.surgeries, updated_at = now();
+  return 'ok';
+end $$;
+revoke all on function public.save_my_intake(jsonb) from public, anon;
+grant execute on function public.save_my_intake(jsonb) to authenticated;
