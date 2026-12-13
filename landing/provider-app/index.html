@@ -2693,12 +2693,16 @@ const WHEN=[['','No meal timing'],['before meals','Before meals'],['after meals'
 const pln=n=>/y$/.test(n)?n.slice(0,-1)+'ies':n+'s';
 function parseDose(s){s=String(s||'').trim();if(!s)return 0;let t=0;s.split(/\s+/).forEach(p=>{if(/^\d+\/\d+$/.test(p)){const a=p.split('/');t+=(+a[0])/(+a[1]||1);}else t+=parseFloat(p)||0;});return t;}
 function docLine(){return {g:'',m:-1,v:'',br:'',sb:false,dose:'',freq:'',when:'',days:'',prn:false,why:'',sig:'',sa:false,qty:'',qa:false,u:medUnit('tablet')};}
-function lineSig(L){const u=L.u||uOf(L),f=FQ.find(x=>x[0]===L.freq)||FQ[2];let s=u.verb;
+function lineSig(L){const u=uOf(L),f=FQ.find(x=>x[0]===L.freq),d=String(L.dose||'').trim(),dys=+L.days>0;
+  if(!(u.k!=='top'&&d)&&!f&&!L.prn&&!dys)return '';
+  let s=u.verb;
   if(u.k==='top')s+=u.where;
-  else{const d=String(L.dose||'1').trim()||'1';const one=/^(1|1\/2|1\/4|0?\.5|0?\.25)$/.test(d);const unit=(u.n==='mL'||u.n==='dose')?u.n:(one?u.n:pln(u.n));s+=' '+d+' '+unit+u.where;}
-  s+=' '+f[1];if(L.when&&u.k!=='top')s+=' '+L.when;if(L.prn)s+=' as needed';
-  else if(+L.days>0)s+=' for '+(+L.days)+' day'+((+L.days)===1?'':'s');
+  else if(d){const one=/^(1|1\/2|1\/4|0?\.5|0?\.25)$/.test(d);const unit=(u.n==='mL'||u.n==='dose')?u.n:(one?u.n:pln(u.n));s+=' '+d+' '+unit+u.where;}
+  else s+=u.where;
+  if(f)s+=' '+f[1];if(L.when&&u.k!=='top')s+=' '+L.when;if(L.prn)s+=' as needed';
+  else if(dys)s+=' for '+(+L.days)+' day'+((+L.days)===1?'':'s');
   if(String(L.why||'').trim())s+=' for '+String(L.why).trim();return s;}
+const lineDir=L=>String(L.sig||'').trim()||lineSig(L);
 function lineQty(L){const u=L.u||uOf(L),f=FQ.find(x=>x[0]===L.freq)||FQ[2];
   if(u.k==='solid'||u.k==='neb'){const d=parseDose(L.dose);if(d>0&&+L.days>0)return '#'+Math.ceil(d*f[2]*(+L.days));return '';}
   if(u.k==='liq'||u.k==='eye'||u.k==='ear'||u.k==='nasal')return '1 bottle';
@@ -2730,7 +2734,7 @@ function dFoot(D){return `<div class="dpf"><span>${D.no?E(D.no):'Draft'}</span><
 const ptAS=D=>[D.pt.age?D.pt.age+' years old':'',D.pt.sex].filter(Boolean).join(', ');
 function paperRx(D){
   const lines=(D.rx||[]).filter(L=>String(L.g||'').trim());
-  const body=lines.length?lines.map((L,i)=>`<div class="dli"><div class="dla"><span>${i+1}. ${E(L.g)}${L.sb&&L.br?' ('+E(L.br)+')':''}${L.v?' '+E(L.v):''}</span><span>${E(L.qty)}</span></div>${L.sig?`<div class="dls">Sig: ${E(L.sig)}</div>`:''}</div>`).join(''):'<div class="dli"><div class="s" style="color:#aaa">Medicines you add appear here.</div></div>';
+  const body=lines.length?lines.map((L,i)=>`<div class="dli"><div class="dla"><span>${i+1}. ${E(L.g)}${L.sb&&L.br?' ('+E(L.br)+')':''}${L.v?' '+E(L.v):''}</span><span>${E(L.qty)}</span></div>${lineDir(L)?`<div class="dls">Sig: ${E(lineDir(L))}</div>`:''}</div>`).join(''):'<div class="dli"><div class="s" style="color:#aaa">Medicines you add appear here.</div></div>';
   return `<div class="dpaper a5">${dHead(D)}<div class="dpt"><div class="r1">${dLine('Patient',D.pt.name,'dfw')}${dLine('Age',D.pt.age,'dfsm')}${dLine('Sex',D.pt.sex,'dfsm')}</div><div class="r1">${dLine('Address',D.pt.addr,'dfw')}${dLine('Date',dFmt(D.date),'dfmd')}</div></div><div class="drx">Rx</div><div class="dlist">${body}</div>${D.notes?`<div class="dnote"><i>Instructions</i><div>${E(D.notes).replace(/\n/g,'<br>')}</div></div>`:''}${D.follow?`<div class="dnote"><i>Follow-up</i><div>${E(dFmt(D.follow))}</div></div>`:''}${dSign(D)}${dFoot(D)}</div>`;}
 function paperMc(D){
   const n=D.restOn?dDays(D.rf,D.rt):0;
@@ -2770,11 +2774,11 @@ function rxLineHtml(L,i){
   ${L.g.trim()?`<div class="dsb dbr"><label class="dfd" style="flex:1;min-width:200px"><span>Brand name (optional, printed after the generic)</span><input class="fld" data-lf="${i}:br" value="${E(L.br)}" placeholder="Blank unless you want a brand written" autocomplete="off"></label>${m&&m.b.length?`<div class="dchips"><small>Suggestions</small>${m.b.slice(0,8).map(b=>`<button type="button" class="dchip" data-lbr="${i}" data-lbn="${E(b)}">${E(b)}</button>`).join('')}</div>`:''}</div>`:''}
   <div class="dsb">${top?'':`<span>${u.verb}</span><input class="fld dn" data-lf="${i}:dose" value="${E(L.dose)}" aria-label="Dose"><span data-lu="${i}">${E(u.n)}</span>`}<select class="sel" data-lf="${i}:freq" aria-label="How often"><option value="" ${L.freq?'':'selected'}>How often</option>${FQ.map(f=>`<option value="${f[0]}" ${L.freq===f[0]?'selected':''}>${f[1]}</option>`).join('')}</select>${top?'':`<select class="sel" data-lf="${i}:when" aria-label="Meal timing">${WHEN.map(w=>`<option value="${E(w[0])}" ${L.when===w[0]?'selected':''}>${w[1]}</option>`).join('')}</select>`}<span>for</span><input class="fld dn" data-lf="${i}:days" value="${E(L.days)}" aria-label="Days"><span>days</span></div>
   <div class="dsb"><label class="dck2"><input type="checkbox" data-lf="${i}:prn" ${L.prn?'checked':''}><span>As needed</span></label><input class="fld" data-lf="${i}:why" value="${E(L.why)}" placeholder="For (optional), e.g. fever or pain" style="flex:1;min-width:140px"></div>
-  <div class="dsb"><label class="dfd" style="flex:1"><span>Directions (Sig)</span><input class="fld" data-lf="${i}:sig" value="${E(L.sig)}" placeholder="You write the directions"></label><label class="dfd" style="width:110px"><span>Quantity</span><input class="fld" data-lf="${i}:qty" value="${E(L.qty)}" placeholder="e.g. #21"></label></div>
+  <div class="dsb"><label class="dfd" style="flex:1"><span>Directions (Sig)</span><input class="fld" data-lf="${i}:sig" value="${E(L.sig)}" placeholder="Optional. If blank, your dose, how often and days print as the directions"></label><label class="dfd" style="width:110px"><span>Quantity</span><input class="fld" data-lf="${i}:qty" value="${E(L.qty)}" placeholder="e.g. #21"></label></div>
   <div class="dmiss" data-lm="${i}">${missHtml(L)}</div>
   ${L.g.trim()?(L._sv?`<div class="dsb"><input class="fld" data-lsk="${i}" maxlength="24" placeholder="Shortcut keyword, e.g. AMOX7" style="flex:1;min-width:160px"><button type="button" class="btn sm" data-lsok="${i}">Save shortcut</button><button type="button" class="btn o sm" data-lscx="${i}">Cancel</button></div>`:`<button type="button" class="btn o sm" data-lsv="${i}" style="align-self:flex-start">Save as medicine shortcut</button>`):''}</div>
   </div>`;}
-function missHtml(L){if(!String(L.g||'').trim())return '';const u=uOf(L),n=[];if(!String(L.v||'').trim())n.push('strength');if(u.k!=='top'&&!String(L.dose||'').trim())n.push('dose');if(!L.freq)n.push('how often');if(!L.prn&&!String(L.days||'').trim())n.push('days');if(!String(L.sig||'').trim())n.push('directions (Sig)');return n.length?'<span>Check before you print: '+n.join(', ')+'.</span>':'';}
+function missHtml(L){if(!String(L.g||'').trim())return '';const u=uOf(L),n=[];if(!String(L.v||'').trim())n.push('strength');if(u.k!=='top'&&!String(L.dose||'').trim())n.push('dose');if(!L.freq)n.push('how often');if(!L.prn&&!String(L.days||'').trim())n.push('days');if(!lineDir(L))n.push('directions (Sig)');return n.length?'<span>Check before you print: '+n.join(', ')+'.</span>':'';}
 function missUpd(i){const el=document.querySelector('#dform [data-lm="'+i+'"]');if(el&&DOCD.rx[i])el.innerHTML=missHtml(DOCD.rx[i]);}
 function docForm(D){
   const L='lh.',lhOpen=!D.lh.addr&&!D.lh.phone;
@@ -3006,7 +3010,7 @@ function chOpen(e){
   chGo('note');}
 async function chClose(){if(CH){let n=0;try{n=await chSaveAll();}catch(_){}if(n)wnToast('Chart saved.');}CH=null;docClose();}
 function chDone(k){if(k==='send')return !!(CH.snd&&CH.snd.sent);return k==='note'?!!CH.noteText:k==='rx'?!!CH.docs.rx.id:k==='ref'?!!CH.docs.ref.id:k==='cert'?!!(CH.docs.mc.id||CH.docs.fit.id):false;}
-function chRxText(){return (CH.docs.rx.rx||[]).filter(L=>String(L.g||'').trim()).map(L=>L.g+(L.v?' '+L.v:'')+(L.sig?' - '+L.sig:'')).join('\n');}
+function chRxText(){return (CH.docs.rx.rx||[]).filter(L=>String(L.g||'').trim()).map(L=>L.g+(L.v?' '+L.v:'')+(lineDir(L)?' - '+lineDir(L):'')).join('\n');}
 async function chSaveNote(){const t=CH.note.trim();if(!t||CH.note===CH.noteText)return true;
   const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;
   const row={provider_id:ME.id,patient_key:nkey(CH.e),body:t.slice(0,4000)};if(id)row.id=id;
@@ -3089,7 +3093,7 @@ function chSndMed(L){const u=L.u||uOf(L),f=FQ.find(x=>x[0]===L.freq);
   if(L.prn)fr+=(fr?' ':'')+'as needed';
   const o={name:String(L.g).trim()};if(String(L.v||'').trim())o.dose=String(L.v).trim();if(fr.trim())o.frequency=fr.trim();
   if(!L.prn&&+L.days>0)o.until=new Date(Date.now()+(+L.days)*864e5).toISOString().slice(0,10);
-  const ins=String(L.sig||'').trim();if(ins)o.instructions=ins;return o;}
+  const ins=lineDir(L);if(ins)o.instructions=ins;return o;}
 function chMailto(to){const S0=CH.snd,e=CH.e,f=(e.name||'').split(' ')[0]||'';const L=chSndLines().filter(x=>!S0.off[x.i]).map(x=>chSndMed(x.L));
   const body='Hi '+f+',\n\n'+S0.note.trim()+(L.length?'\n\nYour medicines:\n'+L.map(m=>'- '+m.name+(m.dose?' '+m.dose:'')+(m.frequency?', '+m.frequency:'')+(m.until?', until '+m.until:'')).join('\n'):'')+'\n\n'+wnName()+'\n\nSign up on Bridgette with this email to keep these notes in your own health record: https://bridgette.com.ph';
   return 'mailto:'+to+'?subject='+encodeURIComponent((S0.title||'Your consultation')+' | notes from your visit')+'&body='+encodeURIComponent(body);}
@@ -3100,14 +3104,14 @@ function chSendBody(){
   if(!app&&!mail)return saved+`<div class="dsec"><div class="dsh"><b>Send to patient</b></div><div class="sub">${E(f)} has no email on the booking request, so there is nowhere to send this. You can print any document above.</div></div>`;
   const L=chSndLines();
   const meds=L.length?L.map(x=>{const m=chSndMed(x.L);return `<label class="dck2"><input type="checkbox" data-chi="${x.i}" ${S0.off[x.i]?'':'checked'} ${S0.sent?'disabled':''}><span><b>${E(m.name)}</b>${m.dose?' '+E(m.dose):''}<br><small>${E(m.frequency||'')}${m.until?((m.frequency?', ':'')+'until '+E(m.until)):''}</small></span></label>`;}).join(''):'<div class="sub">No medicines on the prescription.</div>';
-  return saved+`<div class="dsec"><div class="dsh"><b>Send to ${E(f)}</b><span class="sub">${mail?'This goes to '+E(mail)+'. When '+E(f)+' signs up to Bridgette with this email, it appears in their app. If they already have an account with this email, they get it now. '+E(f)+' reads it first and decides whether it goes into their care team.':'You review this before it goes. '+E(f)+' reads it first and decides whether it goes into their care team.'} You can edit every word before you send.</span></div>
+  return saved+`<div class="dsec"><div class="dsh"><b>Send to ${E(f)}</b><span class="sub">${mail?'We email '+E(mail)+' to say a note is waiting. The email does not contain the note. When '+E(f)+' signs up to Bridgette with this email, the note appears in their app. If they already have an account with this email, they get it now. '+E(f)+' reads it first and decides whether it goes into their care team.':'You review this before it goes. '+E(f)+' reads it first and decides whether it goes into their care team.'} You can edit every word before you send.</span></div>
   ${S0.err?`<div class="dalg" style="background:#FBEAEA;border-color:#E6B8B8">${E(S0.err)}</div>`:''}
-  ${S0.sent?`<div class="dalg" style="background:#EAF1DF;border-color:#C9D9B3">${S0.how==='held'?'Kept for '+E(mail)+'. It appears in '+E(f)+'\'s Bridgette app when they sign up with this email.':'Sent to '+E(f)+'.'}</div>`:''}
+  ${S0.sent?`<div class="dalg" style="background:#EAF1DF;border-color:#C9D9B3">${S0.how==='held'?'Kept for '+E(mail)+'. It appears in '+E(f)+'\'s Bridgette app when they sign up with this email.':'Sent to '+E(f)+'.'}${S0.mail==='ok'?' We emailed '+E(f)+' to say a note is waiting. The email does not contain the note.':''}</div>${S0.mail==='failed'?`<div class="dalg" style="background:#FBEAEA;border-color:#E6B8B8">The email to ${E(mail)} could not be sent${S0.mailErr?' ('+E(S0.mailErr)+')':''}. The note is still kept and appears when ${E(f)} signs up. Ask ${E(f)} to sign up with this email.</div>`:''}`:''}
   <label class="dfd"><span>What was the visit for</span><input class="fld" id="chst" maxlength="140" value="${E(S0.title)}" ${S0.sent?'disabled':''}></label>
   <label class="dfd"><span>Note for ${E(f)}, in plain words</span><textarea class="fld" id="chsn" rows="8" maxlength="6000" placeholder="What we found and what to do next, in words ${E(f)} will understand." ${S0.sent?'disabled':''}>${E(S0.note)}</textarea></label>
   ${S0.sent?'':'<button type="button" class="btn o sm" data-chcp="1" style="margin-bottom:12px">Start from my visit note</button>'}
   <div class="dsh" style="margin-top:6px"><b>Medicines and supplements</b><span class="sub">${mail?'These go into '+E(f)+'\'s medicines list with the schedule you set, once they have the app.':'These go into '+E(f)+'\'s medicines list with the schedule you set.'}</span></div>${meds}
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px"><button type="button" class="btn" data-chsend="1" ${S0.sent||S0.busy?'disabled':''}>${S0.sent?(S0.how==='held'?'Kept for '+E(f):'Sent'):S0.busy?'Sending...':'Send to '+E(f)}</button>${mail&&S0.sent?`<a class="btn o" href="${E(chMailto(mail))}">Email a copy</a>`:''}</div></div>`;}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px"><button type="button" class="btn" data-chsend="1" ${S0.sent||S0.busy?'disabled':''}>${S0.sent?(S0.how==='held'?'Kept for '+E(f):'Sent'):S0.busy?'Sending...':'Send to '+E(f)}</button></div></div>`;}
 async function chSend(){const e=CH.e,S0=CH.snd,f=(e.name||'').split(' ')[0]||'the patient';
   if(!S0.note.trim()){S0.err='Write a short note for '+f+' first.';chDraw(true);return;}
   S0.busy=true;S0.err='';chDraw(true);
@@ -3115,7 +3119,9 @@ async function chSend(){const e=CH.e,S0=CH.snd,f=(e.name||'').split(' ')[0]||'th
   const em=e.kind!=='a'||!(e.p&&e.p.uid)?String(e.email||'').trim().toLowerCase():'';
   if(em){const rr=await sb.rpc('send_note_to_email',{p_email:em,p_title:S0.title.trim()||'Consultation',p_note:S0.note.trim(),p_meds:meds,p_name:wnName(),p_prof:wnProfession(),p_prc:ME.prc||null,p_spec:ME.specialty||null});S0.busy=false;
     if(rr.error){S0.err=/function|schema cache|does not exist/i.test(rr.error.message)?'Sending to an email is not set up yet. Run the latest provider_booking.sql in Supabase.':rr.error.message;chDraw(true);return;}
-    S0.sent=true;S0.how=rr.data==='delivered'?'sent':'held';wnToast(S0.how==='held'?'Kept for '+em+'. It appears when '+f+' signs up.':'Sent. '+f+' decides whether it goes into their care team.');chDraw(true);return;}
+    S0.sent=true;S0.how=rr.data==='delivered'?'sent':'held';S0.mail='';
+    try{const mr=await sb.functions.invoke('send-visit-note',{body:{email:em,patient_name:e.name||''}});S0.mail=mr.error||(mr.data&&mr.data.error)?'failed':'ok';S0.mailErr=mr.error?String(mr.error.message||''):(mr.data&&mr.data.error)||'';}catch(x){S0.mail='failed';S0.mailErr=String(x&&x.message||x);}
+    wnToast(S0.mail==='ok'?'Sent. We emailed '+f+' to let them know.':'Kept for '+em+'. The email could not be sent.');chDraw(true);return;}
   const row={link_id:NIL,patient_id:e.p.uid,provider_id:ME.id,provider_name:wnName(),provider_profession:wnProfession(),provider_prc:ME.prc||null,provider_specialty:ME.specialty||null,title:S0.title.trim()||'Consultation',note:S0.note.trim(),diagnosis:null,meds,status:'pending'};
   const r=await sb.from('share_notes').insert(row);S0.busy=false;
   if(r.error){S0.err=/row-level|policy|permission/i.test(r.error.message)?'Notes are not switched on for this account yet. The Bridgette team needs to finish setup.':r.error.message;chDraw(true);return;}

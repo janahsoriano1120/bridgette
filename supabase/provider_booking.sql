@@ -405,3 +405,16 @@ grant select, insert, update, delete on public.provider_med_templates to authent
 drop policy if exists provider_med_templates_own on public.provider_med_templates;
 create policy provider_med_templates_own on public.provider_med_templates
   for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
+
+-- ===== Log of visit-note notice emails (the send-visit-note function writes here; no one else can read or write it) =====
+create table if not exists public.visit_note_emails (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null,
+  patient_email text not null,
+  status text not null,
+  error text,
+  sent_at timestamptz not null default now()
+);
+create index if not exists visit_note_emails_idx on public.visit_note_emails (provider_id, sent_at desc);
+alter table public.visit_note_emails enable row level security;
+revoke all on public.visit_note_emails from anon, authenticated;
