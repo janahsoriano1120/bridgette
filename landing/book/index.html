@@ -3,70 +3,68 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 "DM Sans",system-ui,sans-serif;color:#34402B;background:#FBF6EA}
+html,body{height:100%}
+body{margin:0;font:15.5px/1.55 "DM Sans",system-ui,sans-serif;color:#2B3425;background:#fff}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
-.wrap{margin:0;padding:0;min-height:100vh;display:flex}
-.card{min-width:0;background:#fff;border-radius:0;box-shadow:none;padding:0;overflow:clip;width:100%;min-height:100vh;display:flex;flex-direction:column}
-.pad{padding:28px 5vw}
-.hd{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;padding:28px 5vw 22px}
-.hd .lg{width:150px;flex:none;display:block}
-.sec{padding:26px 5vw 30px;border-top:1px solid #EFE8D8}
-.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;flex:1}
-.cols>.l{padding:26px 3vw 30px 5vw;align-self:start;position:sticky;top:0}
-.cols>.r{padding:26px 5vw 30px 3vw;background:#FDFBF6;border-left:1px solid #EFE8D8}
-.ph{color:#6F7A63;border:1.5px dashed #DDD3BF;border-radius:16px;padding:26px 20px;text-align:center}
-.stk{position:sticky;top:18px}
-.sub2{font-size:13.5px;color:#6F7A63;margin:-6px 0 12px}
-.dl{display:grid;gap:8px;margin-top:8px}
-.dl .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
-.dl .row .dg{grid-column:1/-1}
-.dl input,.dl select{padding:11px 13px}
-.xb{border:0;background:#F1F5EA;color:#3F5229;border-radius:999px;width:34px;height:34px;font:700 18px/1 inherit;cursor:pointer}
-.addb{border:1.5px solid #5C7340;color:#3F5229;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:10px}
-.files{margin-top:8px;display:grid;gap:6px}.files .fi{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#F1F5EA;border-radius:12px;padding:8px 12px;font-size:13.5px}.files .fi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.upl{display:inline-block;border:1.5px dashed #5C7340;color:#3F5229;border-radius:14px;padding:12px 16px;font-weight:600;cursor:pointer;background:#FCFAF6;margin:0}
-.upl input{display:none}
-@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.cols>.l{position:static;border-bottom:1px solid #EFE8D8}.cols>.r{border-left:0}}
-.dr{display:flex;gap:16px;align-items:center}
-.av{width:58px;height:58px;border-radius:50%;background:#5C7340;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px "DM Sans";flex:none}
-.dr h1{font-size:28px;line-height:1.15}
-.sub{color:#6F7A63;margin:2px 0 0}
-.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.fact{background:#F1F5EA;border-radius:12px;padding:8px 13px;font-size:14px}.fact b{font-weight:700}
-h2{font-size:22px;margin-bottom:12px}
-.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}
-.day{flex:none;min-width:68px;border:1.5px solid #E2DACB;background:#FCFAF6;border-radius:14px;padding:9px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit}
-.day small{display:block;color:#6F7A63;font-size:12px}.day b{font-size:17px}
-.day.on{background:#5C7340;border-color:#5C7340;color:#fff}.day.on small{color:#E3EBD6}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px}
-.t{border:1.5px solid #5C7340;color:#3F5229;background:#fff;border-radius:999px;padding:9px 6px;font:inherit;font-weight:600;cursor:pointer}
-.t:hover{background:#F1F5EA}.t.on{background:#5C7340;color:#fff}
-.none{color:#6F7A63;padding:8px 0}
-label{display:block;margin:16px 0 6px;font-weight:600;font-size:14px}
-label small{font-weight:400;color:#6F7A63}
-input,select,textarea{width:100%;padding:13px 15px;border:1px solid #E2DACB;border-radius:14px;background:#FCFAF6;color:#34402B;font:inherit}
-textarea{min-height:84px;resize:vertical}
+.shell{display:grid;grid-template-columns:400px minmax(0,1fr);min-height:100vh}
+.side{background:#27331C;color:#E9EFDF;padding:34px 34px 26px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.side .brand{font:400 24px "DM Serif Display",Georgia,serif;color:#fff;display:flex;align-items:center;gap:10px}.side .brand i{width:10px;height:10px;border-radius:50%;background:#fff;display:inline-block}
+.side .kick{margin:30px 0 14px;font-size:13px;letter-spacing:.12em;color:#AEBD98;font-weight:600}
+.drc{display:flex;gap:14px;align-items:center}.av{width:64px;height:64px;border-radius:50%;background:#5C7340;color:#fff;display:flex;align-items:center;justify-content:center;font:700 21px "DM Sans";flex:none;object-fit:cover}
+.drc h1{font-size:26px;line-height:1.15;color:#fff}.drc .sp{color:#C3CFB0;font-size:15px;margin-top:2px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pl{font-size:13px;background:rgba(255,255,255,.1);border-radius:8px;padding:5px 10px;color:#E9EFDF}
+.slotc{margin-top:18px;background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px}.slotc small{display:block;color:#AEBD98;font-size:12.5px}.slotc b{display:block;font-size:16px;color:#fff;margin-top:2px}.slotc span{font-size:13.5px;color:#C3CFB0}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px}
+.steps li{display:flex;gap:14px;align-items:center;padding:10px 6px;border-radius:10px;color:#AEBD98;font-weight:500}.steps li button{all:unset;display:flex;gap:14px;align-items:center;cursor:default;width:100%}
+.steps li.done button{cursor:pointer}.steps li.done{color:#E9EFDF}
+.steps .n{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:13.5px;font-weight:700;flex:none}
+.steps li.on{color:#fff;font-weight:700}.steps li.on .n{background:#fff;color:#27331C}.steps li.done .n{background:#7E9A5A;color:#fff}
+.side .priv{margin-top:auto;padding-top:22px;font-size:13px;color:#AEBD98;display:flex;gap:8px;align-items:center}
+.main{display:flex;flex-direction:column;min-width:0;min-height:100vh;background:#fff}
+.prog{height:4px;background:#E7ECDF}.prog i{display:block;height:100%;background:#5C7340;transition:width .25s}
+.body{flex:1;padding:44px 5vw 30px;max-width:900px;width:100%;min-width:0;margin:0 auto;overflow-x:clip}.days{max-width:100%}
+.eyebrow{font-size:14px;letter-spacing:.1em;color:#6F7A63;font-weight:600}
+.body h2{font-size:38px;line-height:1.1;margin:10px 0 12px;color:#1D2616}
+.intro{color:#5A6650;margin:0 0 22px;max-width:620px}
+.note{background:#EEF2E7;border-radius:12px;padding:16px 18px;margin:0 0 22px;color:#34402B}
+label{display:block;margin:18px 0 6px;font-weight:600;font-size:15px}
+label small,.hint{font-weight:400;color:#6F7A63;font-size:13.5px}
+.hint{display:block;margin:-2px 0 8px}
+.req{color:#3F5229}
+input,select,textarea{width:100%;padding:14px 16px;border:1px solid #D9D2C2;border-radius:10px;background:#fff;color:#2B3425;font:inherit}
+textarea{min-height:92px;resize:vertical}
+input:disabled,textarea:disabled{background:#F5F2EA;color:#9A9684}
 input:focus,select:focus,textarea:focus,.day:focus-visible,.t:focus-visible,.chip:focus-within{outline:2.5px solid #5C7340;outline-offset:1px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:14px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid #E2DACB;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:600;background:#FCFAF6}
-.chip input{position:absolute;opacity:0;width:0;height:0}.chip.on{background:#F1F5EA;border-color:#5C7340;color:#3F5229}
-.pick{background:#F1F5EA;border-radius:14px;padding:12px 15px;margin-bottom:6px}
-.pick b{display:block}.pick span{color:#6F7A63;font-size:13.5px}
-.consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;font-weight:400;font-size:13.5px;line-height:1.55}
-.consent a{color:#3F5229}.consent input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#5C7340}
-.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer;background:#5C7340;color:#fff;font:inherit;font-weight:700;border-radius:999px;padding:15px 20px;margin-top:18px;text-decoration:none}
-.btn:hover{background:#3F5229}.btn:disabled{opacity:.55;cursor:default}
-.btn.o{background:#fff;color:#2F4A1E;border:2px solid #2F4A1E}.btn.o:hover{background:#F1F5EA}
-.err{color:#B5451B;font-size:14px;margin-top:12px}
-.fine{font-size:12.5px;color:#6F7A63;line-height:1.55;margin:14px 0 0}.fine a{color:#3F5229}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{display:inline-block;border:1.5px solid #D9D2C2;border-radius:10px;padding:9px 15px;cursor:pointer;font-weight:600;background:#fff;margin:0;font-size:14.5px}
+.chip input{position:absolute;opacity:0;width:0;height:0}.chip.on{background:#EEF2E7;border-color:#5C7340;color:#3F5229}
+.nonec{margin-top:8px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}
+.day{flex:none;min-width:72px;border:1.5px solid #D9D2C2;background:#fff;border-radius:12px;padding:9px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.day small{display:block;color:#6F7A63;font-size:12px}.day b{font-size:18px}.day.on{background:#5C7340;border-color:#5C7340;color:#fff}.day.on small{color:#E3EBD6}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:8px}
+.t{border:1.5px solid #5C7340;color:#3F5229;background:#fff;border-radius:10px;padding:10px 6px;font:inherit;font-weight:600;cursor:pointer}.t:hover{background:#EEF2E7}.t.on{background:#5C7340;color:#fff}
+.none{color:#6F7A63;padding:8px 0}
+.dl{display:grid;gap:8px;margin-top:8px}.dl .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}.dl .row .dg{grid-column:1/-1}.dl input,.dl select{padding:12px 13px}
+.sg{display:grid;grid-template-columns:minmax(0,2fr) 110px auto;gap:8px;margin-top:8px}
+.xb{border:0;background:#EEF2E7;color:#3F5229;border-radius:8px;width:38px;height:38px;font:700 18px/1 inherit;cursor:pointer}
+.addb{border:1.5px solid #5C7340;color:#3F5229;background:#fff;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:10px}
+.files{margin-top:8px;display:grid;gap:6px}.files .fi{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#EEF2E7;border-radius:10px;padding:8px 12px;font-size:14px}.files .fi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upl{display:inline-block;border:1.5px dashed #5C7340;color:#3F5229;border-radius:10px;padding:13px 18px;font-weight:600;cursor:pointer;background:#fff;margin:0}.upl input{display:none}
+.rv{border:1px solid #E4DECF;border-radius:12px;margin-bottom:12px}.rv .rh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #EFEADC}.rv .rh b{font-size:15px}.rv .rh button{all:unset;color:#3F5229;font-weight:600;cursor:pointer;font-size:14px;text-decoration:underline}
+.rv .rb{padding:10px 16px 14px;display:grid;gap:8px}.rv .rb div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;font-size:14.5px}.rv .rb span{color:#6F7A63}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;font-weight:400;font-size:14px;line-height:1.55}.consent a{color:#3F5229}.consent input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#5C7340}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #E9E4D6;padding:14px 5vw 18px}.bar .in{max-width:900px;margin:0 auto}
+.err{color:#B5451B;font-size:14.5px;min-height:22px;margin:0 0 8px}
+.btns{display:flex;gap:12px}.btn{flex:1;border:0;cursor:pointer;background:#5C7340;color:#fff;font:inherit;font-weight:700;border-radius:10px;padding:16px 20px;text-align:center}.btn:hover{background:#3F5229}.btn:disabled{opacity:.5;cursor:default}
+.btn.o{flex:0 0 120px;background:#fff;color:#2F4A1E;border:1.5px solid #2F4A1E}.btn.o:hover{background:#EEF2E7}
+.fine{font-size:12.5px;color:#6F7A63;line-height:1.55;margin:12px 0 0}
 .hide{display:none}
-.ok{text-align:center}.ok h2{font-size:30px}
-.ok svg{width:56px;height:56px;margin-bottom:10px}
-.inv{background:#F1F5EA;border-radius:20px;padding:22px 24px;text-align:left;margin-top:22px}.inv h3{font-size:22px;margin-bottom:6px}.inv p{margin:0;color:#4B5640}
-@media(max-width:560px){.card{border-radius:0}.dl .row .dg{grid-column:1/-1}.hd{padding:20px 18px 16px;flex-direction:column-reverse}.hd .lg{width:120px}.sec,.cols>.l,.cols>.r{padding:20px 18px}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}.three>div:last-child{grid-column:1/-1}.dr h1{font-size:24px}.dl .row{grid-template-columns:1fr auto}}
+.m-top{display:none}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:20px 18px 16px}.side .steps,.side .kick,.side .priv{display:none}.side .slotc{margin-top:12px}.body{padding:26px 18px 20px}.body h2{font-size:30px}.bar{padding:12px 18px 16px}.three{grid-template-columns:1fr 1fr}.sg{grid-template-columns:1fr 90px auto}.rv .rb div{grid-template-columns:1fr}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.dl .row{grid-template-columns:1fr auto}.btn.o{flex:0 0 96px}}
 </style></head><body>
-<div class="wrap" id="app"><div class="card pad"><div class="sub">Loading...</div></div></div>
+<div id="app"><div class="main"><div class="body"><div class="none">Loading...</div></div></div></div>
 <script>
 var URL_="https://rkyxxxmbrwvgrljiqzdp.supabase.co",KEY="sb_publishable_0CYJ10mUwscehXGMBSf-UA_jOXpRipg";
 var $=function(i){return document.getElementById(i)};
@@ -99,7 +97,6 @@ function initLocs(){var L=ST.locs;
   if(L&&L.length){LOCS=L.filter(function(l){return l&&l.days&&l.days.some(function(d){return d.on&&d.r&&d.r.length})});if(!LOCS.length)LOCS=L}
   else{var t=ST.types||{};LOCS=[{id:null,name:t.clinic&&!t.video?('In clinic'+(DR.clinic?' at '+DR.clinic:'')):(t.video?'Video call':'Consultation'),tele:!!(t.video&&!t.clinic),days:ST.days}]}
   var keep=LOC&&LOCS.filter(function(l){return l.id===LOC.id})[0];LOC=keep||LOCS[0]}
-function pickLoc(i){LOC=LOCS[i];selSlot=null;build();show()}
 function isMD(){return !/nurse|nutrition|pharmac|therap|trainer|psycholog|coach|other health|midwi|dentist/i.test(DR.specialty||'')}
 function nameParts(){
   var n=(DR.name||'Doctor').trim(),t=DR.title||'',m=n.match(/^(dr|dra)\.?\s+/i);
@@ -109,7 +106,6 @@ function nameParts(){
   if(isMD()&&!/\b(md|do)\b/i.test(cr))cr=cr?'MD, '+cr:'MD';
   return{t:t,n:n,cr:cr,full:(t?t+' ':'')+n+(cr?', '+cr:''),short:(t?t+' ':'')+n}}
 var SPECS=['General practice / Family medicine','Internal medicine','Endocrinology','Cardiology','OB-GYN','Pediatrics','Dermatology','ENT','Ophthalmology','Orthopedics','Neurology','Psychiatry','Gastroenterology','Pulmonology','Nephrology','Urology','Surgery','Oncology','Dentistry','Other'];
-var FILES=[],OD=[{}],SAWO=null;
 function odRows(){return OD.map(function(d,i){return '<div class="row"><select data-od="specialty" data-i="'+i+'" aria-label="Type of doctor"><option value="">Type of doctor</option>'+SPECS.map(function(s){return '<option'+(d.specialty===s?' selected':'')+'>'+E(s)+'</option>'}).join('')+'</select><input data-od="name" data-i="'+i+'" placeholder="Doctor name (optional)" maxlength="120" value="'+E(d.name||'')+'" aria-label="Doctor name"><button type="button" class="xb" data-odrm="'+i+'" aria-label="Remove doctor">&times;</button><input class="dg" data-od="diagnosis" data-i="'+i+'" placeholder="Their diagnosis" maxlength="300" value="'+E(d.diagnosis||'')+'" aria-label="Diagnosis"></div>'}).join('')}
 function odDraw(){var h=$('odl');if(!h)return;h.innerHTML=odRows();
   h.querySelectorAll('[data-od]').forEach(function(e){e.oninput=e.onchange=function(){OD[+e.getAttribute('data-i')][e.getAttribute('data-od')]=e.value}});
@@ -117,80 +113,134 @@ function odDraw(){var h=$('odl');if(!h)return;h.innerHTML=odRows();
   var a=$('oda');if(a)a.style.display=OD.length>=6?'none':''}
 function fileDraw(){var h=$('fl');if(!h)return;h.innerHTML=FILES.map(function(f,i){return '<div class="fi"><span>'+E(f.name)+' ('+Math.max(1,Math.round(f.size/1024))+' KB)</span><button type="button" class="xb" data-frm="'+i+'" aria-label="Remove file">&times;</button></div>'}).join('');
   h.querySelectorAll('[data-frm]').forEach(function(e){e.onclick=function(){FILES.splice(+e.getAttribute('data-frm'),1);fileDraw()}})}
-function show(){
-  SAWO=null;OD=[{}];
+
+var STEPS=['Visit time','About you','Your concern','Health history','Records and care team','Review and consent'];
+var N=0,FILES=[],OD=[{}],A={first:'',middle:'',last:'',dob:'',sx:'',city:'',phone:'',email:'',cc:'',sy:'',du:'',pu:'First consultation',chronic:'',chronicNone:false,alg:'',algNone:false,meds:'',medsNone:false,fam:'',famNone:false,surg:[{p:'',y:''}],surgNone:false,sawo:null,co:false};
+var ERR='';
+function legal(){return [A.first,A.middle,A.last].map(function(s){return s.trim()}).filter(Boolean).join(' ')}
+function ageOf(dob){if(!/^\d{4}-\d{2}-\d{2}$/.test(dob))return NaN;var bd=new Date(dob+'T00:00:00'),nw=new Date(),a=nw.getFullYear()-bd.getFullYear();if(nw.getMonth()<bd.getMonth()||(nw.getMonth()==bd.getMonth()&&nw.getDate()<bd.getDate()))a--;return a}
+function noneField(id,label,hint,ph,noneLabel,flag,rows){
+  return '<label for="'+id+'">'+label+' <span class="req">*</span></label>'+(hint?'<span class="hint">'+hint+'</span>':'')+
+  (rows===1?'<input id="'+id+'" data-a="'+id+'" maxlength="300" placeholder="'+ph+'" value="'+E(A[id])+'"'+(A[flag]?' disabled':'')+'>':'<textarea id="'+id+'" data-a="'+id+'" maxlength="1500" placeholder="'+ph+'"'+(A[flag]?' disabled':'')+'>'+E(A[id])+'</textarea>')+
+  '<div class="nonec"><label class="chip'+(A[flag]?' on':'')+'"><input type="checkbox" data-ac="'+flag+'" data-for="'+id+'"'+(A[flag]?' checked':'')+'>'+noneLabel+'</label></div>'}
+function surgRows(){return A.surg.map(function(s,i){return '<div class="sg"><input data-sg="p" data-i="'+i+'" placeholder="Procedure, e.g. Appendectomy" maxlength="120" value="'+E(s.p)+'" aria-label="Procedure"'+(A.surgNone?' disabled':'')+'><input data-sg="y" data-i="'+i+'" placeholder="Year" inputmode="numeric" maxlength="4" value="'+E(s.y)+'" aria-label="Year"'+(A.surgNone?' disabled':'')+'><button type="button" class="xb" data-sgrm="'+i+'" aria-label="Remove">&times;</button></div>'}).join('')}
+function stepHtml(){
+  var P=nameParts();
+  if(N===0){
+    var lchips=LOCS.length>1?'<label>Where would you like to be seen?</label><div class="chips" id="lcs" style="margin-bottom:6px">'+LOCS.map(function(l,i){return '<label class="chip'+(l===LOC?' on':'')+'"><input type="radio" name="lc" value="'+i+'"'+(l===LOC?' checked':'')+'>'+E(l.name)+(l.tele?' (online)':'')+'</label>'}).join('')+'</div>':'';
+    var strip=KEYS.map(function(k){var d=SLOTS[k].date;return '<button type="button" class="day'+(k===selDay?' on':'')+'" data-k="'+k+'"><small>'+DAYN[(d.getUTCDay()+6)%7]+'</small><b>'+d.getUTCDate()+'</b><small>'+MON[d.getUTCMonth()]+'</small></button>'}).join('');
+    return {t:'When would you like to be seen?',i:'Pick a day and time. Times are in Philippine time. Your doctor confirms the visit.',b:(TAKEN?'<div class="err">That time was just taken. Please pick another.</div>':'')+lchips+'<label>Day</label><div class="days" id="days">'+strip+'</div><label>Time</label><div class="times" id="times"></div>'}}
+  if(N===1)return {t:'About the patient',i:'Filling this in for a child or relative? Use their legal name and birthdate. Your own mobile number and email are fine.',b:
+    '<div class="two"><div><label for="first">First name <span class="req">*</span></label><input id="first" data-a="first" autocomplete="given-name" maxlength="60" value="'+E(A.first)+'"></div><div><label for="last">Last name <span class="req">*</span></label><input id="last" data-a="last" autocomplete="family-name" maxlength="60" value="'+E(A.last)+'"></div></div>'+
+    '<label for="middle">Middle name <small>(as on your ID, leave blank if none)</small></label><input id="middle" data-a="middle" autocomplete="additional-name" maxlength="60" value="'+E(A.middle)+'">'+
+    '<div class="three"><div><label for="dob">Birthdate <span class="req">*</span></label><input id="dob" data-a="dob" type="date" min="1900-01-01" max="'+new Date().toISOString().slice(0,10)+'" autocomplete="bday" value="'+E(A.dob)+'"></div><div><label for="sx">Sex <span class="req">*</span></label><select id="sx" data-a="sx"><option value="">Select</option><option'+(A.sx==='Female'?' selected':'')+'>Female</option><option'+(A.sx==='Male'?' selected':'')+'>Male</option></select></div><div><label for="city">City <span class="req">*</span></label><input id="city" data-a="city" autocomplete="address-level2" maxlength="80" value="'+E(A.city)+'"></div></div>'+
+    '<div class="two"><div><label for="email">Email <span class="req">*</span></label><input id="email" data-a="email" type="email" autocomplete="email" maxlength="160" value="'+E(A.email)+'"></div><div><label for="phone">Mobile number <small>(optional)</small></label><input id="phone" data-a="phone" type="tel" autocomplete="tel" maxlength="30" value="'+E(A.phone)+'"></div></div>'};
+  if(N===2)return {t:'What brings you in?',i:'Tell your doctor in your own words. You can add more at the visit.',b:
+    '<label for="cc">Main reason for the visit <span class="req">*</span></label><span class="hint">The main reason you want to see the doctor.</span><textarea id="cc" data-a="cc" maxlength="500">'+E(A.cc)+'</textarea>'+
+    '<label for="sy">Symptoms <small>(what you notice)</small></label><textarea id="sy" data-a="sy" maxlength="1500">'+E(A.sy)+'</textarea>'+
+    '<div class="two"><div><label for="du">How long have you felt this?</label><input id="du" data-a="du" maxlength="80" placeholder="e.g. 3 days, 2 weeks" value="'+E(A.du)+'"></div><div><label for="pu">Purpose of the consultation</label><select id="pu" data-a="pu">'+['First consultation','Follow-up','Second opinion','Review my lab results','Prescription refill','Other'].map(function(o){return '<option'+(A.pu===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div></div>'};
+  if(N===3)return {t:'Your health history',i:'This helps your doctor prepare. If something does not apply, tick the box instead of leaving it blank.',b:
+    noneField('chronic','Chronic conditions','For example diabetes or hypertension.','e.g. Hypertension since 2019','I have no chronic conditions','chronicNone',1)+
+    noneField('meds','Medicines and supplements you take now','Names and doses if you know them.','e.g. Losartan 50 mg once a day','I do not take any','medsNone',2)+
+    noneField('alg','Allergies','Medicines, food or anything else.','e.g. Penicillin (rash)','I have no known allergies','algNone',1)+
+    noneField('fam','Family history','Conditions that run in your family, like diabetes, heart disease or cancer, and who had them.','e.g. Father: diabetes. Mother: hypertension','None that I know of','famNone',2)+
+    '<label>Past surgeries <small>(optional, you can skip this)</small></label><div id="sgl">'+surgRows()+'</div><button type="button" class="addb" id="sga"'+(A.surgNone?' style="display:none"':'')+'>Add another surgery</button><div class="nonec"><label class="chip'+(A.surgNone?' on':'')+'"><input type="checkbox" data-ac="surgNone"'+(A.surgNone?' checked':'')+'>I have not had any surgery</label></div>'};
+  if(N===4)return {t:'Records and care team',i:'Share what you already have. Everything here is optional.',b:
+    '<label>Did you see other doctors in the past 12 months? <span class="req">*</span></label><div class="chips" id="so"><label class="chip'+(A.sawo===true?' on':'')+'"><input type="radio" name="so" value="1"'+(A.sawo===true?' checked':'')+'>Yes</label><label class="chip'+(A.sawo===false?' on':'')+'"><input type="radio" name="so" value="0"'+(A.sawo===false?' checked':'')+'>No</label></div>'+
+    '<div class="'+(A.sawo?'':'hide')+'" id="odw"><div class="hint" style="margin-top:12px">Pick the type of doctor and what they diagnosed. This goes into your care team notes.</div><div class="dl" id="odl"></div><button type="button" class="addb" id="oda">Add another doctor</button></div>'+
+    '<label>Medical records <small>Labs, imaging, or a prescription from another doctor. Photos or PDFs, up to 6 files, 10 MB each.</small></label><label class="upl" for="fi">Add files<input id="fi" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"></label><div class="files" id="fl"></div>'};
+  var sur=A.surgNone?'None':A.surg.filter(function(s){return s.p.trim()}).map(function(s){return s.p.trim()+(s.y?' ('+s.y+')':'')}).join('; ')||'Skipped';
+  var row=function(k,v){return '<div><span>'+k+'</span><b style="font-weight:500">'+E(v||'Not given')+'</b></div>'};
+  var sec=function(title,go,rows){return '<div class="rv"><div class="rh"><b>'+title+'</b><button type="button" data-go="'+go+'">Edit</button></div><div class="rb">'+rows+'</div></div>'};
+  var x=SLOTS[selDay].date;
+  return {t:'Review and send',i:'Check your answers. Your doctor sees them when you send this request.',b:
+    sec('Visit',0,row('When',dlabel(x)+', '+fm(selSlot.min))+row('Where',LOC.name+(LOC.tele?' (online)':'')))+
+    sec('About you',1,row('Legal name',legal())+row('Birthdate',A.dob+' ('+ageOf(A.dob)+' years)')+row('Sex',A.sx)+row('City',A.city)+row('Email',A.email)+row('Mobile',A.phone))+
+    sec('Concern',2,row('Main reason',A.cc)+row('Symptoms',A.sy)+row('How long',A.du)+row('Purpose',A.pu))+
+    sec('Health history',3,row('Chronic conditions',A.chronicNone?'None':A.chronic)+row('Medicines',A.medsNone?'None':A.meds)+row('Allergies',A.algNone?'None':A.alg)+row('Family history',A.famNone?'None that I know of':A.fam)+row('Past surgeries',sur))+
+    sec('Records and care team',4,row('Other doctors',A.sawo?OD.filter(function(d){return d.specialty||d.name||d.diagnosis}).map(function(d){return [d.specialty,d.name,d.diagnosis].filter(Boolean).join(', ')}).join(' | ')||'Yes':'No')+row('Files',FILES.length?FILES.map(function(f){return f.name}).join(', '):'None'))+
+    '<label class="consent"><input type="checkbox" id="co"'+(A.co?' checked':'')+'><span>I agree that '+E(P.short)+' can see what I enter and upload here, and that Bridgette stores it to deliver this request. I can ask for it to be deleted. See the <a href="https://bridgette.com.ph/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>'};
+}
+function show(){draw()}
+function draw(){
   var P=nameParts(),ini=(P.n.split(' ').filter(Boolean).map(function(w){return w[0]}).slice(0,2).join('')||'DR').toUpperCase();
-  var fee=ST.fee>0?'<div class="fact">Consultation fee <b>'+peso(ST.fee)+'</b></div>':'<div class="fact">Fee <b>confirmed by your doctor</b></div>';
-  var head='<div class="hd"><div><div class="dr">'+(DR.avatar?'<img class="av" alt="" style="object-fit:cover" src="'+E(URL_+'/storage/v1/object/public/provider-avatars/'+DR.avatar)+'">':'<div class="av">'+E(ini)+'</div>')+'<div><h1>'+E(P.full)+'</h1><div class="sub">'+E([DR.specialty,DR.clinic].filter(Boolean).join(' | '))+'</div></div></div>'+(DR.bio?'<p class="fine" style="margin:10px 0 0;max-width:640px">'+E(DR.bio)+'</p>':'')+(DR.languages?'<p class="fine" style="margin:6px 0 0">Speaks '+E(DR.languages)+'</p>':'')+'<div class="facts">'+fee+'<div class="fact"><b>'+(+ST.len||30)+' min</b> visit</div><div class="fact">Philippine time</div></div>'+(ST.feeNote?'<p class="fine">'+E(ST.feeNote)+'</p>':'')+'<p class="fine">Payment is arranged directly with your doctor. Bridgette does not collect payment.</p></div><img class="lg" src="/bridgette-logo-full.png" alt="Bridgette"></div>';
-  if(!KEYS.length){$('app').innerHTML='<div class="card">'+head+'<div class="sec"><h2>No open times right now</h2>'+(LOCS.length>1?'<div class="chips" id="lcs" style="margin-bottom:12px">'+LOCS.map(function(l,i){return '<label class="chip'+(l===LOC?' on':'')+'"><input type="radio" name="lc" value="'+i+'"'+(l===LOC?' checked':'')+'>'+E(l.name)+'</label>'}).join('')+'</div>':'')+'<div class="none">This doctor has no open times in the next '+(+ST.win||30)+' days. Please check back later or contact the clinic.</div></div></div>';document.querySelectorAll('#lcs input').forEach(function(r){r.onchange=function(){pickLoc(+r.value)}});return}
-  var strip=KEYS.map(function(k){var d=SLOTS[k].date;return '<button type="button" class="day" data-k="'+k+'"><small>'+DAYN[(d.getUTCDay()+6)%7]+'</small><b>'+d.getUTCDate()+'</b><small>'+MON[d.getUTCMonth()]+'</small></button>'}).join('');
-  var lchips=LOCS.length>1?'<label>Where would you like to be seen?</label><div class="chips" id="lcs" style="margin-bottom:14px">'+LOCS.map(function(l,i){return '<label class="chip'+(l===LOC?' on':'')+'"><input type="radio" name="lc" value="'+i+'"'+(l===LOC?' checked':'')+'>'+E(l.name)+(l.tele?' (online)':'')+'</label>'}).join('')+'</div>':'';
-  var form='<form class="hide" id="f" novalidate><h2>Tell your doctor about your visit</h2><div class="pick" id="pick"></div>'+
-  '<div class="two"><div><label for="nm">Full name</label><input id="nm" autocomplete="name" maxlength="120" required></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email" maxlength="160" required></div></div>'+
-  '<div class="three"><div><label for="ag">Birthdate</label><input id="ag" type="date" min="1900-01-01" max="'+new Date().toISOString().slice(0,10)+'" autocomplete="bday" required></div><div><label for="sx">Sex</label><select id="sx" required><option value="">Select</option><option>Female</option><option>Male</option></select></div><div><label for="ct">City</label><input id="ct" autocomplete="address-level2" maxlength="80" required></div></div>'+
-  '<label for="ph">Mobile number <small>(optional)</small></label><input id="ph" type="tel" autocomplete="tel" maxlength="30">'+
-  '<label for="cc">Chief complaint <small>(the main reason you want to see the doctor)</small></label><textarea id="cc" maxlength="500" required></textarea>'+
-  '<label for="sy">Symptoms <small>(what you notice)</small></label><textarea id="sy" maxlength="1500"></textarea>'+
-  '<div class="two"><div><label for="du">How long have you felt this?</label><input id="du" maxlength="80" placeholder="e.g. 3 days, 2 weeks"></div><div><label for="pu">Purpose of the consultation</label><select id="pu"><option>First consultation</option><option>Follow-up</option><option>Second opinion</option><option>Review my lab results</option><option>Prescription refill</option><option>Other</option></select></div></div>'+
-  '<label for="ch">Chronic conditions <small>(for example diabetes or hypertension, or write None)</small></label><input id="ch" maxlength="300">'+
-  '<label for="md">Medicines you are taking <small>(names and doses if you know them, or write None)</small></label><textarea id="md" maxlength="1500"></textarea>'+
-  '<label for="al">Allergies <small>(medicines, food or anything else, or write None)</small></label><input id="al" maxlength="300">'+
-  '<label>Did you see other doctors in the past 12 months?</label><div class="chips" id="so"><label class="chip"><input type="radio" name="so" value="1">Yes</label><label class="chip"><input type="radio" name="so" value="0">No</label></div>'+
-  '<div class="hide" id="odw"><div class="sub2" style="margin-top:12px">Pick the type of doctor and what they diagnosed. This goes into your care team notes.</div><div class="dl" id="odl"></div><button type="button" class="addb" id="oda">Add another doctor</button></div>'+
-  '<label>Medical records <small>Do you have records to share, like labs, a transvaginal ultrasound, or a prescription from another doctor? Add photos or PDFs (up to 6 files, 10 MB each).</small></label><label class="upl" for="fi">Add files<input id="fi" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"></label><div class="files" id="fl"></div>'+
-  '<label class="consent"><input type="checkbox" id="co"><span>I agree that '+E(P.short)+' can see what I enter and upload here, and that Bridgette stores it to deliver this request. I can ask for it to be deleted. See the <a href="https://bridgette.com.ph/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>'+
-  '<div class="err hide" id="er"></div><button class="btn" id="go" type="submit">Request this time</button>'+
-  '<p class="fine">If this is an emergency, call 911 or go to the nearest emergency room. Booking requests are not for emergencies.</p></form>';
-  $('app').innerHTML='<div class="card">'+head+(TAKEN?'<div class="sec" style="padding-top:14px;padding-bottom:14px"><div class="err" style="margin:0">That time was just taken. Please pick another.</div></div>':'')+
-  '<div class="cols"><div class="l"><div class="stk"><h2>Pick a time</h2>'+lchips+'<div class="days" id="days">'+strip+'</div><div class="times" id="times"></div></div></div><div class="r" id="rt"><div class="ph" id="ph0">Pick a time on the left to fill in your details.</div>'+form+'</div></div></div>';
-  document.querySelectorAll('.day').forEach(function(b){b.onclick=function(){pickDay(b.getAttribute('data-k'))}});
-  document.querySelectorAll('#lcs input').forEach(function(r){r.onchange=function(){pickLoc(+r.value)}});
-  document.querySelectorAll('#so input').forEach(function(r){r.onchange=function(){SAWO=r.value==='1';document.querySelectorAll('#so .chip').forEach(function(c){c.classList.toggle('on',c.querySelector('input').checked)});$('odw').classList.toggle('hide',!SAWO);if(SAWO)odDraw()}});
-  $('oda').onclick=function(){if(OD.length<6){OD.push({});odDraw()}};
-  $('fi').onchange=function(){var msg='';Array.prototype.forEach.call($('fi').files,function(f){
+  if(!KEYS.length){$('app').innerHTML='<div class="main"><div class="body"><h2>No open times right now</h2>'+(LOCS.length>1?'<div class="chips" id="lcs" style="margin-bottom:12px">'+LOCS.map(function(l,i){return '<label class="chip'+(l===LOC?' on':'')+'"><input type="radio" name="lc" value="'+i+'"'+(l===LOC?' checked':'')+'>'+E(l.name)+'</label>'}).join('')+'</div>':'')+'<div class="none">This doctor has no open times in the next '+(+ST.win||30)+' days. Please check back later or contact the clinic.</div></div></div>';document.querySelectorAll('#lcs input').forEach(function(r){r.onchange=function(){pickLoc(+r.value)}});return}
+  var S=stepHtml();
+  var fee=ST.fee>0?'<span class="pl">Fee '+peso(ST.fee)+'</span>':'<span class="pl">Fee confirmed by your doctor</span>';
+  var side='<aside class="side"><div class="brand"><i></i>Bridgette</div><div class="kick">BOOK AN APPOINTMENT</div><div class="drc">'+(DR.avatar?'<img class="av" alt="" src="'+E(URL_+'/storage/v1/object/public/provider-avatars/'+DR.avatar)+'">':'<div class="av">'+E(ini)+'</div>')+'<div><h1>'+E(P.full)+'</h1><div class="sp">'+E([DR.specialty,DR.clinic].filter(Boolean).join(' | '))+'</div></div></div><div class="pills">'+fee+'<span class="pl">'+(+ST.len||30)+' min visit</span><span class="pl">Philippine time</span></div>'+(selSlot?'<div class="slotc"><small>Your time</small><b>'+E(dlabel(SLOTS[selDay].date))+', '+fm(selSlot.min)+'</b><span>'+E(LOC.name)+(LOC.tele?' (online)':'')+'</span></div>':'')+
+  '<ol class="steps">'+STEPS.map(function(s,i){return '<li class="'+(i===N?'on':i<N?'done':'')+'"><button type="button" data-st="'+i+'"><span class="n">'+(i<N?'&#10003;':i+1)+'</span>'+s+'</button></li>'}).join('')+'</ol><div class="priv">Your details stay private. Only your doctor sees them.</div></aside>';
+  var last=N===STEPS.length-1;
+  var main='<div class="main"><div class="prog"><i style="width:'+Math.round((N+1)/STEPS.length*100)+'%"></i></div><div class="body"><div class="eyebrow">Step '+(N+1)+' of '+STEPS.length+' | '+STEPS[N]+'</div><h2>'+S.t+'</h2><p class="intro">'+S.i+'</p>'+S.b+(last?'<p class="fine">If this is an emergency, call 911 or go to the nearest emergency room. Booking requests are not for emergencies.</p>':'')+'</div><div class="bar"><div class="in"><div class="err" id="er" role="alert">'+E(ERR)+'</div><div class="btns">'+(N>0?'<button type="button" class="btn o" id="bk">Back</button>':'')+'<button type="button" class="btn" id="nx">'+(last?'Request this time':'Next')+'</button></div></div></div></div>';
+  $('app').innerHTML='<div class="shell">'+side+main+'</div>';ERR='';
+  bindStep();window.scrollTo(0,0);
+}
+function say(t){ERR=t;var e=$('er');if(e)e.textContent=t}
+function go(n){N=Math.max(0,Math.min(STEPS.length-1,n));ERR='';draw()}
+function check(){
+  if(N===0){if(!selSlot)return 'Pick a day and time to continue.'}
+  if(N===1){if(A.first.trim().length<1)return 'Enter your first name.';if(A.last.trim().length<1)return 'Enter your last name.';
+    var ag=ageOf(A.dob);if(!(ag>=0&&ag<=120))return 'Enter your birthdate.';if(!A.sx)return 'Select your sex.';if(A.city.trim().length<2)return 'Enter your city.';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(A.email.trim()))return 'Enter a valid email so your doctor can reach you.'}
+  if(N===2){if(A.cc.trim().length<2)return 'Tell your doctor the main reason for your visit.'}
+  if(N===3){if(!A.chronicNone&&!A.chronic.trim())return 'Add your chronic conditions, or tick that you have none.';
+    if(!A.medsNone&&!A.meds.trim())return 'Add the medicines you take, or tick that you do not take any.';
+    if(!A.algNone&&!A.alg.trim())return 'Add your allergies, or tick that you have none.';
+    if(!A.famNone&&!A.fam.trim())return 'Add your family history, or tick that none that you know of.'}
+  if(N===4){if(A.sawo===null)return 'Tell us if you saw other doctors in the past 12 months.'}
+  if(N===5){if(!$('co')||!$('co').checked)return 'Please agree so your doctor can see your answers.'}
+  return ''}
+function bindStep(){
+  document.querySelectorAll('[data-a]').forEach(function(e){e.oninput=e.onchange=function(){A[e.getAttribute('data-a')]=e.value;var r=$('er');if(r&&r.textContent){r.textContent='';ERR=''}}});
+  document.querySelectorAll('[data-ac]').forEach(function(c){c.onchange=function(){var f=c.getAttribute('data-ac');A[f]=c.checked;var t=c.getAttribute('data-for');
+    if(t){A[t]=c.checked?'':A[t];var el=$(t);if(el){el.disabled=c.checked;if(c.checked)el.value=''}}
+    else if(f==='surgNone'){if(c.checked)A.surg=[{p:'',y:''}];$('sgl').innerHTML=surgRows();bindSg();var a=$('sga');if(a)a.style.display=c.checked?'none':''}
+    c.closest('.chip').classList.toggle('on',c.checked)}});
+  if(N===0){
+    document.querySelectorAll('.day').forEach(function(b){b.onclick=function(){pickDay(b.getAttribute('data-k'))}});
+    document.querySelectorAll('#lcs input').forEach(function(r){r.onchange=function(){pickLoc(+r.value)}});
+    if(!selDay||!SLOTS[selDay])selDay=KEYS[0];pickDay(selDay,true)}
+  if(N===3){bindSg();$('sga').onclick=function(){if(A.surg.length<10){A.surg.push({p:'',y:''});$('sgl').innerHTML=surgRows();bindSg()}}}
+  if(N===4){
+    document.querySelectorAll('#so input').forEach(function(r){r.onchange=function(){A.sawo=r.value==='1';document.querySelectorAll('#so .chip').forEach(function(c){c.classList.toggle('on',c.querySelector('input').checked)});$('odw').classList.toggle('hide',!A.sawo);if(A.sawo)odDraw()}});
+    if(A.sawo)odDraw();$('oda').onclick=function(){if(OD.length<6){OD.push({});odDraw()}};
+    $('fi').onchange=function(){var msg='';Array.prototype.forEach.call($('fi').files,function(f){
       if(FILES.length>=6){msg='You can add up to 6 files.';return}
       if(f.size>10485760){msg=f.name+' is over 10 MB.';return}
       if(!/^(image\/(jpeg|png|webp|heic)|application\/pdf)$/.test(f.type)){msg=f.name+' is not a photo or PDF.';return}
       FILES.push({name:f.name,size:f.size,type:f.type,file:f})});
-    $('fi').value='';fileDraw();if(msg)say(msg)};
-  $('f').onsubmit=submit;fileDraw();pickDay(KEYS[0],true);
+      $('fi').value='';fileDraw();if(msg)say(msg)};fileDraw()}
+  if(N===5){$('co').onchange=function(){A.co=$('co').checked};document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(+b.getAttribute('data-go'))}})}
+  document.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-st');if(i<N)go(i)}});
+  var bk=$('bk');if(bk)bk.onclick=function(){go(N-1)};
+  $('nx').onclick=function(){var m=check();if(m){say(m);return}if(N===STEPS.length-1)submit();else go(N+1)};
 }
+function bindSg(){document.querySelectorAll('[data-sg]').forEach(function(e){e.oninput=function(){A.surg[+e.getAttribute('data-i')][e.getAttribute('data-sg')]=e.value}});
+  document.querySelectorAll('[data-sgrm]').forEach(function(e){e.onclick=function(){A.surg.splice(+e.getAttribute('data-sgrm'),1);if(!A.surg.length)A.surg=[{p:'',y:''}];$('sgl').innerHTML=surgRows();bindSg()}})}
+function pickLoc(i){LOC=LOCS[i];selSlot=null;build();selDay=null;draw()}
 function pickDay(k,quiet){selDay=k;if(!quiet)selSlot=null;
   document.querySelectorAll('.day').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});
   $('times').innerHTML=SLOTS[k].list.map(function(x,i){return '<button type="button" class="t'+(selSlot&&selSlot.s===x.s?' on':'')+'" data-i="'+i+'">'+fm(x.min)+'</button>'}).join('');
-  document.querySelectorAll('.t').forEach(function(b){b.onclick=function(){var x=SLOTS[k].list[+b.getAttribute('data-i')];selSlot=x;
-    document.querySelectorAll('.t').forEach(function(t){t.classList.toggle('on',t===b)});
-    $('pick').innerHTML='<b>'+E(dlabel(SLOTS[k].date))+', '+fm(x.min)+'</b><span>'+E(LOC.name)+(LOC.tele?' (online)':'')+' | Philippine time'+E(localHint(x.s))+'</span>';
-    $('f').classList.remove('hide');$('ph0').classList.add('hide');if(window.innerWidth<=900)$('f').scrollIntoView({behavior:'smooth',block:'start'})}});
+  document.querySelectorAll('.t').forEach(function(b){b.onclick=function(){selSlot=SLOTS[k].list[+b.getAttribute('data-i')];ERR='';draw()}});
+  if(!quiet)draw0side()}
+function draw0side(){/* refresh side summary only */var s=document.querySelector('.slotc');if(!selSlot&&s)s.remove()}
+function submit(){
+  var b=$('nx'),back=$('bk');b.disabled=true;if(back)back.disabled=true;b.textContent=FILES.length?'Uploading...':'Sending...';
+  var docs=A.sawo?OD.filter(function(d){return d.specialty||d.name||d.diagnosis}):[],folder=uid();
+  var ag=ageOf(A.dob),sur=A.surgNone?'None':A.surg.filter(function(s){return s.p.trim()}).map(function(s){return s.p.trim()+(s.y?' ('+s.y+')':'')}).join('; ');
+  var ups=Promise.all(FILES.map(function(f,i){return upload(f,folder,i+1)}));
+  ups.then(function(files){b.textContent='Sending...';
+    return rpc('request_booking',{p_code:CODE,p_name:legal(),p_email:A.email.trim(),p_phone:A.phone.trim()||null,p_start:new Date(selSlot.s).toISOString(),p_type:LOC.tele?'Video call':'In clinic',p_loc:LOC.id||null,p_chief:A.cc.trim(),p_symptoms:A.sy.trim()||null,p_duration:A.du.trim()||null,p_chronic:A.chronicNone?'None':A.chronic.trim(),p_purpose:A.pu,p_meds:A.medsNone?'None':A.meds.trim(),p_age:ag,p_dob:A.dob,p_sex:A.sx,p_city:A.city.trim(),p_allergies:A.algNone?'None':A.alg.trim(),p_surgeries:sur||null,p_family:A.famNone?'None known':A.fam.trim(),p_consent:true,p_files:files,p_doctors:docs,p_saw_others:A.sawo})})
+  .then(function(r){b.disabled=false;if(back)back.disabled=false;b.textContent='Request this time';
+    if(r==='ok'||r==='ok_accepted')return done(r==='ok_accepted',A.email.trim(),legal(),{chief:A.cc.trim(),docs:docs,files:FILES.map(function(f){return f.name}),meds:A.medsNone?[]:A.meds.split(/[\n,;]+/).map(function(s){return s.trim()}).filter(Boolean).slice(0,4)});
+    if(r==='taken'){N=0;selSlot=null;load(true);return}
+    var msg={invalid:'Please check your answers and try again.',too_soon:'That time is too soon. Pick a later time.',too_far:'That time is too far ahead. Pick an earlier time.',closed:'That time is no longer open. Pick another.',limit:'You already have pending requests with this doctor. Wait for a reply first.',not_found:'This booking link is not active.'}[r];
+    say(msg||'Something went wrong. Try again.')})
+  .catch(function(e){b.disabled=false;if(back)back.disabled=false;b.textContent='Request this time';say(e&&e.message&&/\.(jpe?g|png|webp|heic|pdf)$/i.test(e.message)?'Could not upload '+e.message+'. Remove it or try again.':'Could not send. Check your connection and try again.')});
 }
-function say(t){var e=$('er');e.textContent=t;e.classList.remove('hide')}
+
 function uid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}var h='0123456789abcdef',o='';for(var i=0;i<36;i++)o+=(i==8||i==13||i==18||i==23)?'-':h[Math.floor(Math.random()*16)];return o}
 function upload(f,folder,n){var safe=(n+'-'+f.name).replace(/[^A-Za-z0-9._-]/g,'_').slice(-70),path='bk/'+folder+'/'+safe;
   return fetch(URL_+'/storage/v1/object/booking-files/'+path,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':f.type,'x-upsert':'false'},body:f.file}).then(function(r){if(!r.ok)throw new Error(f.name);return{path:path,name:f.name,type:f.type,size:f.size}})}
-function submit(ev){ev.preventDefault();$('er').classList.add('hide');
-  if(!selSlot)return say('Pick a time first.');
-  var v=function(i){return $(i).value.trim()},em=v('em');
-  if(v('nm').length<2)return say('Enter your full name.');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return say('Enter a valid email so your doctor can reach you.');
-  var dob=v('ag'),ag=NaN;if(/^\d{4}-\d{2}-\d{2}$/.test(dob)){var bd=new Date(dob+'T00:00:00'),nw=new Date();ag=nw.getFullYear()-bd.getFullYear();if(nw.getMonth()<bd.getMonth()||(nw.getMonth()==bd.getMonth()&&nw.getDate()<bd.getDate()))ag--;}
-  if(!(ag>=0&&ag<=120))return say('Enter your birthdate.');
-  if(!$('sx').value)return say('Select your sex.');
-  if(v('ct').length<2)return say('Enter your city.');
-  if(v('cc').length<2)return say('Tell your doctor the main reason for your visit.');
-  if(SAWO===null)return say('Tell us if you saw other doctors in the past 12 months.');
-  if(!$('co').checked)return say('Please agree so your doctor can see your answers.');
-  var b=$('go');b.disabled=true;b.textContent=FILES.length?'Uploading...':'Sending...';
-  var docs=SAWO?OD.filter(function(d){return d.specialty||d.name||d.diagnosis}):[],folder=uid();
-  var ups=Promise.all(FILES.map(function(f,i){return upload(f,folder,i+1)}));
-  ups.then(function(files){b.textContent='Sending...';
-    return rpc('request_booking',{p_code:CODE,p_name:v('nm'),p_email:em,p_phone:v('ph')||null,p_start:new Date(selSlot.s).toISOString(),p_type:LOC.tele?'Video call':'In clinic',p_loc:LOC.id||null,p_chief:v('cc'),p_symptoms:v('sy')||null,p_duration:v('du')||null,p_chronic:v('ch')||null,p_purpose:$('pu').value,p_meds:v('md')||null,p_age:ag,p_dob:dob,p_sex:$('sx').value,p_city:v('ct'),p_allergies:v('al')||null,p_consent:true,p_files:files,p_doctors:docs,p_saw_others:SAWO})})
-  .then(function(r){b.disabled=false;b.textContent='Request this time';
-    if(r==='ok'||r==='ok_accepted')return done(r==='ok_accepted',em,v('nm'),{chief:v('cc'),docs:docs,files:FILES.map(function(f){return f.name}),meds:v('md').split(/[\n,;]+/).map(function(s){return s.trim()}).filter(Boolean).slice(0,4)});
-    if(r==='taken'){load(true);return}
-    var msg={invalid:'Please check your answers and try again.',too_soon:'That time is too soon. Pick a later time.',too_far:'That time is too far ahead. Pick an earlier time.',closed:'That time is no longer open. Pick another.',limit:'You already have pending requests with this doctor. Wait for a reply first.',not_found:'This booking link is not active.'}[r];
-    say(msg||'Something went wrong. Try again.')})
-  .catch(function(e){b.disabled=false;b.textContent='Request this time';say(e&&e.message&&/\.(jpe?g|png|webp|heic|pdf)$/i.test(e.message)?'Could not upload '+e.message+'. Remove it or try again.':'Could not send. Check your connection and try again.')});
-}
 function done(auto,em,pname,x2){var P=nameParts(),x=SLOTS[selDay].date;
   var info={doctor:P.short,code:CODE,auto:!!auto,when:dlabel(x)+', '+fm(selSlot.min),where:LOC.name,email:em,name:pname,chief:(x2&&x2.chief)||'',docs:(x2&&x2.docs)||[],files:(x2&&x2.files)||[],meds:(x2&&x2.meds)||[]};
   try{sessionStorage.setItem('bk_done',JSON.stringify(info))}catch(e){}

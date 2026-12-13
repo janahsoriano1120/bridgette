@@ -162,18 +162,21 @@ $$;
 -- Public: a patient asks for a time. Returns ok, ok_accepted, taken, closed, too_soon, too_far, limit, invalid, not_found.
 alter table public.booking_requests add column if not exists patient_age int;
 alter table public.booking_requests add column if not exists patient_dob date;
+alter table public.booking_requests add column if not exists past_surgeries text;
+alter table public.booking_requests add column if not exists family_history text;
 alter table public.booking_requests add column if not exists patient_sex text;
 alter table public.booking_requests add column if not exists patient_city text;
 alter table public.booking_requests add column if not exists allergies text;
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean);
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text);
+drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date);
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean);
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text);
 create or replace function public.request_booking(
   p_code text, p_name text, p_email text, p_phone text, p_start timestamptz, p_type text,
   p_chief text, p_symptoms text, p_duration text, p_chronic text, p_purpose text, p_meds text, p_consent boolean,
   p_loc text default null, p_files jsonb default '[]'::jsonb, p_doctors jsonb default '[]'::jsonb, p_saw_others boolean default null,
-  p_age int default null, p_sex text default null, p_city text default null, p_allergies text default null, p_dob date default null)
+  p_age int default null, p_sex text default null, p_city text default null, p_allergies text default null, p_dob date default null, p_surgeries text default null, p_family text default null)
 returns text language plpgsql security definer set search_path = public as $$
 declare
   v_id uuid; v_set jsonb; v_len int; v_notice int; v_win int; v_end timestamptz;
@@ -255,19 +258,19 @@ begin
   v_status := case when v_auto then 'accepted' else 'pending' end;
   insert into public.booking_requests (provider_id, start_at, end_at, visit_type, patient_name, patient_email, patient_phone,
     chief_complaint, symptoms, duration, chronic_conditions, purpose, medications, status, location_id, location_name, is_tele, files, past_doctors, saw_others,
-    patient_age, patient_sex, patient_city, allergies, patient_dob)
+    patient_age, patient_sex, patient_city, allergies, patient_dob, past_surgeries, family_history)
   values (v_id, p_start, v_end, case when p_loc is null then left(p_type,60) when v_is_tele then 'Video call' else 'In clinic' end, left(trim(p_name),120), lower(trim(p_email)), left(p_phone,30),
     left(trim(p_chief),500), left(p_symptoms,1500), left(p_duration,80), left(p_chronic,300), left(p_purpose,80), left(p_meds,1500), v_status, left(p_loc,40), v_lname, v_is_tele, v_files, v_docs, p_saw_others,
-    case when p_dob between date '1900-01-01' and current_date then extract(year from age(current_date, p_dob))::int when p_age between 0 and 120 then p_age end, case when p_sex in ('Female','Male') then p_sex end, left(trim(p_city),80), left(trim(p_allergies),300), case when p_dob between date '1900-01-01' and current_date then p_dob end);
+    case when p_dob between date '1900-01-01' and current_date then extract(year from age(current_date, p_dob))::int when p_age between 0 and 120 then p_age end, case when p_sex in ('Female','Male') then p_sex end, left(trim(p_city),80), left(trim(p_allergies),300), case when p_dob between date '1900-01-01' and current_date then p_dob end, left(trim(p_surgeries),600), left(trim(p_family),600));
   return case when v_auto then 'ok_accepted' else 'ok' end;
 end $$;
 
 revoke all on function public.public_provider(text) from public;
 revoke all on function public.public_busy(text, timestamptz, timestamptz) from public;
-revoke all on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date) from public;
+revoke all on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date,text,text) from public;
 grant execute on function public.public_provider(text) to anon, authenticated;
 grant execute on function public.public_busy(text, timestamptz, timestamptz) to anon, authenticated;
-grant execute on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date) to anon, authenticated;
+grant execute on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean,int,text,text,text,date,text,text) to anon, authenticated;
 
 -- ===== Patient pipeline (stages) =====
 alter table public.booking_requests add column if not exists stage text;
@@ -319,4 +322,70 @@ revoke all on public.provider_documents from anon, authenticated;
 grant select, insert, update, delete on public.provider_documents to authenticated;
 drop policy if exists provider_documents_own on public.provider_documents;
 create policy provider_documents_own on public.provider_documents
+  for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
+
+-- ===== Visit notes to a patient's email (booking-link patients who are not on the app yet) =====
+create table if not exists public.held_patient_notes (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null,
+  patient_email text not null,
+  provider_name text, provider_profession text, provider_prc text, provider_specialty text,
+  title text, note text not null, meds jsonb default '[]'::jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists held_patient_notes_email_idx on public.held_patient_notes (lower(patient_email));
+alter table public.held_patient_notes enable row level security;
+revoke all on public.held_patient_notes from anon, authenticated;
+
+-- Doctor sends a note to an email. If that email already has an account, the note goes to that
+-- patient as a pending note (they decide). If not, it is kept until they sign up with that email.
+create or replace function public.send_note_to_email(
+  p_email text, p_title text, p_note text, p_meds jsonb, p_name text, p_prof text, p_prc text, p_spec text
+) returns text language plpgsql security definer set search_path = public, auth as $$
+declare v_uid uuid; v_email text := lower(trim(coalesce(p_email,'')));
+begin
+  if auth.uid() is null or not exists (select 1 from profiles p where p.id = auth.uid() and p.role = 'provider') then return 'not_allowed'; end if;
+  if v_email !~ '^\S+@\S+\.\S+$' or length(trim(coalesce(p_note,''))) < 1 then return 'invalid'; end if;
+  select id into v_uid from auth.users where lower(email) = v_email limit 1;
+  if v_uid is not null then
+    insert into share_notes(link_id, patient_id, provider_id, provider_name, provider_profession, provider_prc, provider_specialty, title, note, meds, status)
+    values ('00000000-0000-0000-0000-000000000000', v_uid, auth.uid(), coalesce(p_name,'Doctor'), coalesce(p_prof,'Doctor'), p_prc, p_spec, left(p_title,140), left(p_note,6000), coalesce(p_meds,'[]'::jsonb), 'pending');
+    return 'delivered';
+  end if;
+  insert into held_patient_notes(provider_id, patient_email, provider_name, provider_profession, provider_prc, provider_specialty, title, note, meds)
+  values (auth.uid(), v_email, coalesce(p_name,'Doctor'), coalesce(p_prof,'Doctor'), p_prc, p_spec, left(p_title,140), left(p_note,6000), coalesce(p_meds,'[]'::jsonb));
+  return 'held';
+end $$;
+revoke all on function public.send_note_to_email(text,text,text,jsonb,text,text,text,text) from public, anon;
+grant execute on function public.send_note_to_email(text,text,text,jsonb,text,text,text,text) to authenticated;
+
+-- When someone signs up with an email that has kept notes, the notes arrive in their account as pending notes.
+create or replace function public.claim_held_notes() returns trigger language plpgsql security definer set search_path = public, auth as $$
+begin
+  insert into share_notes(link_id, patient_id, provider_id, provider_name, provider_profession, provider_prc, provider_specialty, title, note, meds, status)
+  select '00000000-0000-0000-0000-000000000000', new.id, h.provider_id, h.provider_name, h.provider_profession, h.provider_prc, h.provider_specialty, h.title, h.note, h.meds, 'pending'
+  from held_patient_notes h where lower(h.patient_email) = lower(new.email);
+  delete from held_patient_notes where lower(patient_email) = lower(new.email);
+  return new;
+exception when others then
+  return new; -- never block a sign up because of a note
+end $$;
+drop trigger if exists claim_held_notes_on_signup on auth.users;
+create trigger claim_held_notes_on_signup after insert on auth.users
+for each row execute function public.claim_held_notes();
+
+-- ===== Note shortcuts: each doctor's own keyword templates for visit notes =====
+create table if not exists public.provider_note_templates (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null,
+  keyword text not null,
+  body text not null,
+  created_at timestamptz not null default now()
+);
+create unique index if not exists provider_note_templates_kw on public.provider_note_templates (provider_id, lower(keyword));
+alter table public.provider_note_templates enable row level security;
+revoke all on public.provider_note_templates from anon, authenticated;
+grant select, insert, update, delete on public.provider_note_templates to authenticated;
+drop policy if exists provider_note_templates_own on public.provider_note_templates;
+create policy provider_note_templates_own on public.provider_note_templates
   for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
