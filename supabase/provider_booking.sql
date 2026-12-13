@@ -39,12 +39,59 @@ drop policy if exists "provider answers own booking requests" on public.booking_
 create policy "provider answers own booking requests" on public.booking_requests
   for update to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
 
+-- Google (or other) calendars connected by a doctor. The secret link is never readable from the browser.
+create table if not exists public.provider_calendar_feeds (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null references auth.users(id) on delete cascade,
+  label text,
+  ical_url text not null,
+  last_synced_at timestamptz,
+  last_error text,
+  created_at timestamptz not null default now()
+);
+alter table public.provider_calendar_feeds enable row level security;
+revoke all on public.provider_calendar_feeds from anon, authenticated;
+grant select (id, provider_id, label, last_synced_at, last_error, created_at) on public.provider_calendar_feeds to authenticated;
+drop policy if exists "provider reads own calendar feeds" on public.provider_calendar_feeds;
+create policy "provider reads own calendar feeds" on public.provider_calendar_feeds
+  for select to authenticated using (provider_id = auth.uid());
+
+-- Busy times copied from the doctor's connected calendar. Only start and end, never event names.
+create table if not exists public.provider_busy (
+  id bigint generated always as identity primary key,
+  provider_id uuid not null references auth.users(id) on delete cascade,
+  feed_id uuid not null references public.provider_calendar_feeds(id) on delete cascade,
+  start_at timestamptz not null,
+  end_at timestamptz not null
+);
+create index if not exists provider_busy_idx on public.provider_busy (provider_id, start_at);
+alter table public.provider_busy enable row level security;
+revoke all on public.provider_busy from anon, authenticated;
+grant select on public.provider_busy to authenticated;
+drop policy if exists "provider reads own busy times" on public.provider_busy;
+create policy "provider reads own busy times" on public.provider_busy
+  for select to authenticated using (provider_id = auth.uid());
+
+-- Payment QR images (GCash, Maya, bank QR). Each doctor writes only inside their own folder.
+insert into storage.buckets (id, name, public) values ('payment-qr', 'payment-qr', true) on conflict (id) do nothing;
+drop policy if exists "payment qr public read" on storage.objects;
+create policy "payment qr public read" on storage.objects for select using (bucket_id = 'payment-qr');
+drop policy if exists "payment qr own insert" on storage.objects;
+create policy "payment qr own insert" on storage.objects for insert to authenticated
+  with check (bucket_id = 'payment-qr' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "payment qr own update" on storage.objects;
+create policy "payment qr own update" on storage.objects for update to authenticated
+  using (bucket_id = 'payment-qr' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "payment qr own delete" on storage.objects;
+create policy "payment qr own delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'payment-qr' and (storage.foldername(name))[1] = auth.uid()::text);
+
 -- Public: doctor card and hours for the booking page (no video link, no ids).
 create or replace function public.public_provider(p_code text)
 returns jsonb language sql security definer set search_path = public stable as $$
   select jsonb_build_object(
     'name', p.full_name, 'specialty', p.specialty, 'clinic', p.clinic,
-    'settings', coalesce(s.settings, '{}'::jsonb) - 'link')
+    'settings', coalesce(s.settings, '{}'::jsonb) - 'link' - 'pay')
   from public.profiles p
   left join public.provider_schedule s on s.provider_id = p.id
   where p.user_code = upper(trim(p_code)) and p.role = 'provider'
@@ -54,14 +101,20 @@ $$;
 -- Public: only the busy time ranges, nothing about who booked.
 drop function if exists public.public_busy(text, timestamptz, timestamptz);
 create function public.public_busy(p_code text, p_from timestamptz, p_to timestamptz)
-returns table (start_at timestamptz, end_at timestamptz, is_tele boolean)
+returns table (start_at timestamptz, end_at timestamptz, is_tele boolean, all_places boolean)
 language sql security definer set search_path = public stable as $$
-  select b.start_at, b.end_at, b.is_tele
+  select b.start_at, b.end_at, b.is_tele, false
   from public.booking_requests b
   join public.profiles p on p.id = b.provider_id
   where p.user_code = upper(trim(p_code))
     and b.status in ('pending','accepted')
     and b.start_at < p_to and b.end_at > p_from
+  union all
+  select x.start_at, x.end_at, false, true
+  from public.provider_busy x
+  join public.profiles p on p.id = x.provider_id
+  where p.user_code = upper(trim(p_code))
+    and x.start_at < p_to and x.end_at > p_from
 $$;
 
 -- Clinics cannot overlap each other. Telemedicine can overlap a clinic visit, but not another telemedicine visit.
@@ -116,8 +169,13 @@ begin
   exception when others then null;
   end;
 
+  if exists (select 1 from public.provider_busy x where x.provider_id = v_id and x.start_at < v_end and x.end_at > p_start) then
+    return 'taken';
+  end if;
   if exists (select 1 from public.booking_requests b where b.provider_id = v_id
-             and b.status in ('pending','accepted') and b.is_tele = v_is_tele and b.start_at < v_end and b.end_at > p_start) then
+             and b.status in ('pending','accepted') and b.is_tele = v_is_tele
+             and not (v_is_tele and coalesce((v_set->>'teleOverlap')::boolean, false))
+             and b.start_at < v_end and b.end_at > p_start) then
     return 'taken';
   end if;
   if (select count(*) from public.booking_requests b where b.provider_id = v_id

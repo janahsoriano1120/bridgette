@@ -71,7 +71,7 @@ function build(){
     cfg.r.forEach(function(r){for(var t=r[0];t+len<=r[1];t+=len+buf){
       var s=dms+t*60000-PH,e=s+len*60000;
       if(s<now+notice*3600000)continue;
-      if(BUSY.some(function(b){return !!b[2]===!!(LOC&&LOC.tele)&&b[0]<e&&b[1]>s}))continue;
+      if(BUSY.some(function(b){return (b[3]||(!!b[2]===!!(LOC&&LOC.tele)&&!(LOC&&LOC.tele&&ST.teleOverlap)))&&b[0]<e&&b[1]>s}))continue;
       list.push({s:s,min:t})}});
     if(list.length){SLOTS[key]={date:dd,list:list};KEYS.push(key)}}
 }
@@ -134,6 +134,10 @@ function submit(ev){ev.preventDefault();$('er').classList.add('hide');
 function done(auto,em){var nm=DR.name||'your doctor',x=SLOTS[selDay].date;
   $('app').innerHTML='<div class="card ok"><svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" fill="#F1F5EA" stroke="#5C7340" stroke-width="2"/><path d="M17 29l8 8 14-16" stroke="#5C7340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>'+(auto?'You are booked':'Request sent')+'</h2><p class="sub">'+E(dlabel(x))+', '+fm(selSlot.min)+' (Philippine time) with '+E(nm)+' ('+E(LOC.name)+').</p><p class="sub">'+(auto?'':E(nm)+' will review it. ')+'We will use <b>'+E(em)+'</b> to reach you.</p>'+
   '<div class="inv"><h3>Keep your health story in one place</h3><p>Create your free Bridgette account to see your appointment, track your labs and daily logs, and share them with '+E(nm)+' with your consent.</p><a class="btn" href="https://bridgette.com.ph/?ref='+encodeURIComponent(CODE)+'#waitlist">Create my free account</a></div></div>'}
+function freshen(){
+  var go=fetch(URL_+'/functions/v1/sync-calendar',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({action:'refresh',code:CODE})}).catch(function(){});
+  return Promise.race([go,new Promise(function(r){setTimeout(r,3500)})]);
+}
 function load(refresh){
   if(!CODE){$('app').innerHTML='<div class="card"><h2>Booking link not found</h2><div class="none">Ask your doctor for their booking link.</div></div>';return}
   var p=refresh?Promise.resolve(DR):rpc('public_provider',{p_code:CODE});
@@ -141,8 +145,8 @@ function load(refresh){
     DR=d;ST=d.settings||{};
     if(!ST.days){$('app').innerHTML='<div class="card"><h2>'+E(d.name||'This doctor')+'</h2><div class="none">This doctor has not opened bookings yet.</div></div>';return}
     var to2=new Date(Date.now()+((+ST.win||30)+2)*86400000).toISOString();
-    return rpc('public_busy',{p_code:CODE,p_from:new Date().toISOString(),p_to:to2}).then(function(b){
-      BUSY=(b||[]).map(function(x){return [Date.parse(x.start_at),Date.parse(x.end_at),!!x.is_tele]});initLocs();build();selSlot=null;TAKEN=!!refresh;show();TAKEN=false})})
+    return freshen().then(function(){return rpc('public_busy',{p_code:CODE,p_from:new Date().toISOString(),p_to:to2}).then(function(b){
+      BUSY=(b||[]).map(function(x){return [Date.parse(x.start_at),Date.parse(x.end_at),!!x.is_tele,!!x.all_places]});initLocs();build();selSlot=null;TAKEN=!!refresh;show();TAKEN=false})})})
   .catch(function(){$('app').innerHTML='<div class="card"><h2>Could not load</h2><div class="none">Check your connection and refresh the page.</div></div>'});
 }
 load(false);

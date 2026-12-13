@@ -503,7 +503,7 @@ body{font-size:16px}
 .calbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .seg{display:inline-flex;background:#F4EFE3;border-radius:999px;padding:3px}.seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;color:inherit}.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .calnav{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.callbl{font-size:16px;margin:0 6px}
-.calleg{margin-left:auto;font-size:13px;color:var(--mu);display:flex;gap:6px;align-items:center}.lg{width:12px;height:12px;border-radius:4px;display:inline-block;margin-left:8px}.lg.p{background:#F2A9C0}.lg.a{background:#9CC184}
+.calleg{margin-left:auto;font-size:13px;color:var(--mu);display:flex;gap:6px;align-items:center}.lg{width:12px;height:12px;border-radius:4px;display:inline-block;margin-left:8px}.lg.p{background:#F2A9C0}.lg.a{background:#9CC184}.lg.b{background:#D9D5C8}
 .cscroll{overflow-x:auto}.cgrid{width:100%}
 .chead{display:grid;grid-template-columns:52px repeat(var(--n,7),1fr)}
 .cgrid .chead{display:flex}.cgrid .chead .cgut{flex:none;width:52px}.chd{flex:1;border:0;background:transparent;padding:6px 0;font:inherit;cursor:pointer;color:inherit;text-align:center}.chd small{display:block;color:var(--mu);font-size:12px}.chd b{font-size:17px}.chd.place{cursor:default;padding:8px 4px}.chd.place b{font-size:14.5px}.chd.td b{background:var(--t);color:#fff;border-radius:999px;padding:1px 9px}
@@ -511,6 +511,7 @@ body{font-size:16px}
 .cdays{flex:1;display:grid;border-left:1px solid #EDE6D6;background-image:repeating-linear-gradient(to bottom,#EDE6D6 0,#EDE6D6 1px,transparent 1px,transparent 64px)}
 .ccol{position:relative;border-right:1px solid #EDE6D6}
 .cwh{position:absolute;left:0;right:0;background:rgba(250,246,234,.9);z-index:0}
+.cbusy{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#E4E1D8,#E4E1D8 6px,#EDEAE1 6px,#EDEAE1 12px);z-index:1;color:#8B8574;font-size:11px;padding:2px 6px;pointer-events:none}
 .cnow{position:absolute;left:0;right:0;height:2px;background:#D6457A;z-index:3}
 .cev{position:absolute;z-index:2;border:0;border-left:4px solid;border-radius:8px;padding:3px 6px;text-align:left;font:inherit;font-size:12.5px;line-height:1.25;cursor:pointer;overflow:hidden}.cev small{display:block;font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cev.p,.mev.p{background:#F9D6E1;border-color:#D6457A;color:#7A1E45}.cev.a,.mev.a{background:#D8EACB;border-color:#5C7340;color:#2F4A1E}
@@ -659,7 +660,7 @@ ${c.days.map((x,i)=>`<div class="dayr"><b>${x.d}</b><label class="sw"><input typ
 <div class="setr"><span>Booking window<small>How far ahead patients can book</small></span><select class="sel" data-ss="win">${opt([14,30,60,90],c.win,x=>x+' days')}</select></div></div>
 <div class="c"><h3 style="margin-bottom:4px">Requests</h3>
 <div class="setr"><span>Review each request<small>${c.auto?'Requests are accepted automatically':'You accept or decline each request'}</small></span><label class="sw"><input type="checkbox" data-sauto="1" ${!c.auto?'checked':''} aria-label="Review each request"><i></i></label></div></div>
-<div class="c"><h3 style="margin-bottom:4px">Consultation fee</h3><div class="setr"><span>Your fee in pesos<small>Shown on your booking page. Paid directly to you. Bridgette does not collect payment.</small></span><input class="fld" type="number" min="0" step="50" data-sfee="1" value="${c.fee||''}" placeholder="e.g. 800" aria-label="Consultation fee in pesos" style="width:120px"></div><input class="fld" data-sfeen="1" value="${bkE(c.feeNote||'')}" placeholder="Fee note (optional), e.g. Follow-ups are free within 7 days" maxlength="160" aria-label="Fee note" style="margin-top:8px"></div>
+<div class="c"><h3 style="margin-bottom:4px">Consultation fee</h3><div class="setr"><span>Your fee in pesos<small>Shown on your booking page. Paid directly to you. Bridgette does not collect payment.</small></span><input class="fld" type="number" min="0" step="50" data-sfee="1" value="${c.fee||''}" placeholder="e.g. 800" aria-label="Consultation fee in pesos" style="width:120px"></div><input class="fld" data-sfeen="1" value="${bkE(c.feeNote||'')}" placeholder="Fee note (optional), e.g. Follow-ups are free within 7 days" maxlength="160" aria-label="Fee note" style="margin-top:8px">${payCard(c)}</div>
 ${whereCard(c)}</div></div>
 <div class="r21"><div class="c"><div class="ch"><div><h3>Time off</h3><div class="sub">Patients cannot book these dates.</div></div></div>${c.off.length?c.off.map((o,i)=>`<div class="row"><div class="g"><b>${o.d}</b><br><span class="sub">${o.why||'No reason added'}</span></div><button class="btn o sm" data-off-rm="${i}">Remove</button></div>`).join(''):'<div class="sub">No time off added yet.</div>'}
 <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input type="date" class="fld" id="offd" style="width:auto" aria-label="Date"><input class="fld" id="offw" placeholder="Reason (optional)" style="flex:1;min-width:120px" aria-label="Reason"><button class="btn sm" data-off-add="1">Block date</button></div></div>
@@ -674,7 +675,8 @@ render=function(){_render();const c=S.sch;const ch=()=>{c.saved=false;render()};
  document.querySelectorAll('[data-sd-rm]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.sdRm.split(',').map(Number);c.days[i].r.splice(j,1);ch()});
  document.querySelectorAll('[data-copy]').forEach(e=>e.onclick=()=>{const m=c.days[0];c.days.forEach((d,i)=>{if(i){d.on=m.on;d.r=m.r.map(r=>r.slice())}});ch()});
  document.querySelectorAll('[data-ss]').forEach(e=>e.onchange=()=>{c[e.dataset.ss]=+e.value;ch()});
- document.querySelectorAll('[data-sauto]').forEach(e=>e.onchange=()=>{c.auto=!e.checked;ch()});
+  document.querySelectorAll('[data-sovl]').forEach(e=>e.onchange=()=>{c.teleOverlap=e.checked;ch()});
+document.querySelectorAll('[data-sauto]').forEach(e=>e.onchange=()=>{c.auto=!e.checked;ch()});
  document.querySelectorAll('[data-st]').forEach(e=>e.onchange=()=>{c.types[e.dataset.st]=e.checked?1:0;ch()});
  document.querySelectorAll('[data-slink]').forEach(e=>e.onchange=()=>{c.link=e.value;c.saved=false;render()});
  document.querySelectorAll('[data-off-rm]').forEach(e=>e.onclick=()=>{c.off.splice(+e.dataset.offRm,1);ch()});
@@ -1516,14 +1518,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-addnote]')
 
 // ---------- schedule (availability) ----------
 async function loadSched(){
-  const c=S.sch;c.off=[];c.link='';c.fee=0;c.feeNote='';c.exists=false;c.locs=null;c.sel=0;c.saved=true;
+  const c=S.sch;c.off=[];c.link='';c.fee=0;c.feeNote='';c.pay=[];c.teleOverlap=false;c.exists=false;c.locs=null;c.sel=0;c.saved=true;
   const r=await sb.from('provider_schedule').select('settings').eq('provider_id',ME.id).maybeSingle();
   const st=r.data&&r.data.settings;if(!st){seedLocs(c);return;}
-  ['days','len','buf','notice','win','auto','acc','types','link','off','fee','feeNote','locs'].forEach(k=>{if(st[k]!==undefined)c[k]=st[k];});c.exists=true;
+  ['days','len','buf','notice','win','auto','acc','types','link','off','fee','feeNote','locs','pay','teleOverlap'].forEach(k=>{if(st[k]!==undefined)c[k]=st[k];});c.exists=true;
   seedLocs(c);c.saved=true;
 }
 async function saveSched(){
-  const c=S.sch,o={};c.types={video:c.locs.some(l=>l.tele)?1:0,chat:0,clinic:c.locs.some(l=>!l.tele)?1:0};c.days=c.locs[c.sel||0].days;['days','len','buf','notice','win','auto','acc','types','link','off','fee','feeNote','locs'].forEach(k=>{o[k]=c[k];});o.days=c.locs[0].days;
+  const c=S.sch,o={};c.types={video:c.locs.some(l=>l.tele)?1:0,chat:0,clinic:c.locs.some(l=>!l.tele)?1:0};c.days=c.locs[c.sel||0].days;['days','len','buf','notice','win','auto','acc','types','link','off','fee','feeNote','locs','pay','teleOverlap'].forEach(k=>{o[k]=c[k];});o.pay=c.pay||[];o.teleOverlap=!!c.teleOverlap;o.days=c.locs[0].days;
   const r=await sb.from('provider_schedule').upsert({provider_id:ME.id,settings:o,updated_at:new Date().toISOString()});
   if(r.error){wnToast(/relation|does not exist|schema cache/i.test(r.error.message)?'Saving hours is not switched on yet. The Bridgette team needs to finish setup.':'Could not save: '+r.error.message);return;}
   c.saved=true;c.exists=true;window.render();wnToast('Your hours are saved. Your booking link is live.');
@@ -1551,17 +1553,91 @@ function whereCard(c){
   return `<div class="c"><h3 style="margin-bottom:4px">Where you see patients</h3><div class="sub" style="margin-bottom:8px">Each place has its own weekly hours. Two clinic visits cannot overlap. A telemedicine visit can overlap a clinic visit.</div>
 ${c.locs.map((l,i)=>`<div class="setr"><input class="fld" data-loc-name="${i}" value="${bkE(l.name)}" maxlength="60" aria-label="Place name" style="flex:1;min-width:0"><span class="pill ${l.tele?'pb':'pn'}">${l.tele?'Online':'In clinic'}</span><button type="button" class="btn o sm" data-loc-rm="${i}">Remove</button></div>`).join('')}
 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input class="fld" id="newLoc" placeholder="Add a clinic, e.g. Clinic B" maxlength="60" aria-label="New clinic name" style="flex:1;min-width:140px"><button type="button" class="btn sm" data-loc-add="1">Add clinic</button></div>
-${hasTele?`<div class="setr" style="margin-top:8px"><span>Video call link<small>Sent to patients you accept</small></span></div><input class="fld" data-slink="1" value="${bkE(c.link||'')}" placeholder="https://meet.google.com/..." aria-label="Video link">`:`<button type="button" class="btn o sm" data-loc-tele="1" style="margin-top:10px">Add telemedicine</button>`}</div>`;
+${hasTele?`<div class="setr" style="margin-top:8px"><span>Allow overlapping telemedicine visits<small>${c.teleOverlap?'Two video visits can be booked at the same time':'Only one video visit per time slot'}</small></span><label class="sw"><input type="checkbox" data-sovl="1" ${c.teleOverlap?'checked':''} aria-label="Allow overlapping telemedicine visits"><i></i></label></div><div class="setr" style="margin-top:8px"><span>Video call link<small>Sent to patients you accept</small></span></div><input class="fld" data-slink="1" value="${bkE(c.link||'')}" placeholder="https://meet.google.com/..." aria-label="Video link">`:`<button type="button" class="btn o sm" data-loc-tele="1" style="margin-top:10px">Add telemedicine</button>`}</div>`;
 }
 window.locTabs=locTabs;window.whereCard=whereCard;
+
+
+// ---------- Google Calendar (busy times) and payment QR ----------
+const GC={feeds:[],busy:[],loaded:false,open:false,msg:'',err:'',working:false,tsync:0};
+async function loadGc(){
+  const f=await sb.from('provider_calendar_feeds').select('id,label,last_synced_at,last_error').eq('provider_id',ME.id).order('created_at');
+  if(f.error){GC.feeds=[];GC.off=/relation|does not exist|schema cache|404/i.test(f.error.message);GC.loaded=true;return;}
+  GC.off=false;GC.feeds=f.data||[];
+  const b=await sb.from('provider_busy').select('start_at,end_at').eq('provider_id',ME.id).gte('end_at',new Date().toISOString()).order('start_at').limit(3000);
+  GC.busy=(b.data||[]).map(x=>({s:Date.parse(x.start_at),e:Date.parse(x.end_at)}));
+  GC.loaded=true;
+}
+async function gcCall(body){
+  try{const r=await sb.functions.invoke('sync-calendar',{body});
+    if(r.error){let m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.error)m=j.error;}catch(_){}
+      if(/not found|404|Failed to send|fetch/i.test(m)&&!/calendar|link/i.test(m))m='Calendar connection is not switched on yet. The Bridgette team needs to finish setup.';return {error:m};}
+    return r.data||{};}catch(e){return {error:'Calendar connection is not switched on yet. The Bridgette team needs to finish setup.'};}
+}
+async function gcSync(quiet){
+  if(!GC.feeds.length)return;GC.tsync=Date.now();
+  const r=await gcCall({action:'sync'});await loadGc();
+  if(!quiet){wnToast(r.error?r.error:'Calendar synced.');}
+  if(S.v==='schedule'||S.v==='calendar')window.render();
+}
+const agoT=t=>{if(!t)return 'not yet';const m=Math.max(0,Math.round((Date.now()-Date.parse(t))/60000));return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' days ago';};
+function googleCard(){
+  if(!GC.loaded)return `<div class="c" style="margin-bottom:14px"><h3>Google Calendar</h3><div class="sub">Loading...</div></div>`;
+  if(GC.off)return `<div class="c" style="margin-bottom:14px"><h3>Google Calendar</h3><div class="sub">Calendar connection is not switched on yet. The Bridgette team needs to finish setup.</div></div>`;
+  const list=GC.feeds.map(f=>`<div class="row"><div class="g"><b>${bkE(f.label||'Google Calendar')}</b><br><span class="sub">${f.last_error?'<span style="color:#B5451B">'+bkE(f.last_error)+'</span>':'Synced '+agoT(f.last_synced_at)}</span></div><button type="button" class="btn o sm" data-gc-off="${bkE(f.id)}">Disconnect</button></div>`).join('');
+  const form=(GC.open||!GC.feeds.length&&GC.open)?`<div style="margin-top:10px"><ol class="sub" style="margin:0 0 10px;padding-left:18px;line-height:1.6"><li>Open Google Calendar on a computer.</li><li>Click the three dots next to your calendar, then Settings and sharing.</li><li>Scroll to Integrate calendar and copy the Secret address in iCal format.</li><li>Paste it below.</li></ol><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="fld" id="gcUrl" placeholder="https://calendar.google.com/calendar/ical/..." aria-label="Secret address in iCal format" style="flex:1;min-width:220px"><button type="button" class="btn sm" data-gc-go="1" ${GC.working?'disabled':''}>${GC.working?'Connecting...':'Connect'}</button></div>${GC.err?`<div class="wnerr" style="margin-top:8px">${bkE(GC.err)}</div>`:''}<div class="sub" style="margin-top:8px">Keep that link private. Bridgette stores it securely and never shows it again. Only busy times are used. Patients never see your event names.</div></div>`:'';
+  return `<div class="c" style="margin-bottom:14px"><div class="ch"><div><h3>Google Calendar</h3><div class="sub">${GC.feeds.length?'Times that are busy on your Google Calendar are blocked on your Bridgette booking page, even inside your open hours.':'Connect your Google Calendar so patients cannot book times you are already busy.'}</div></div>${GC.feeds.length?'<button type="button" class="btn o sm" data-gc-sync="1">Sync now</button>':''}</div>${list}${GC.feeds.length&&!GC.open?'<button type="button" class="btn o sm" data-gc-add="1" style="margin-top:8px">Connect another calendar</button>':''}${!GC.feeds.length&&!GC.open?'<button type="button" class="btn" data-gc-add="1">Connect Google Calendar</button>':''}${form}</div>`;
+}
+const BANKS=['GCash','Maya','BDO','BPI','UnionBank','Metrobank','Landbank','Security Bank','RCBC','PNB','GoTyme','Other'];
+function qrUrl(p){try{return sb.storage.from('payment-qr').getPublicUrl(p).data.publicUrl;}catch(_){return '';}}
+function payCard(c){
+  const P=c.pay||[];
+  const rows=P.map((m,i)=>`<div style="border:1px solid #EDE6D6;border-radius:14px;padding:10px;margin-top:8px"><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="sel" data-pay-bank="${i}" aria-label="Bank or e-wallet" style="flex:1;min-width:120px">${BANKS.map(b=>`<option ${b===m.bank?'selected':''}>${b}</option>`).join('')}</select><button type="button" class="btn o sm" data-pay-rm="${i}">Remove</button></div><input class="fld" data-pay-name="${i}" value="${bkE(m.name||'')}" placeholder="Account name" maxlength="80" aria-label="Account name" style="margin-top:6px"><input class="fld" data-pay-num="${i}" value="${bkE(m.number||'')}" placeholder="Account or mobile number (optional)" maxlength="40" aria-label="Account number" style="margin-top:6px"><div style="display:flex;gap:10px;align-items:center;margin-top:8px">${m.qr?`<img src="${bkE(qrUrl(m.qr))}" alt="QR code" style="width:84px;height:84px;object-fit:contain;border:1px solid #EDE6D6;border-radius:10px;background:#fff">`:'<div class="sub" style="width:84px;height:84px;border:1px dashed #D5CAB1;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px">No QR yet</div>'}<label class="btn o sm" style="cursor:pointer">${m.qr?'Replace QR':'Upload QR'}<input type="file" accept="image/png,image/jpeg,image/webp" data-pay-qr="${i}" hidden></label></div></div>`).join('');
+  return `<div style="margin-top:14px;padding-top:12px;border-top:1px solid #F1ECE0"><b>How patients pay you</b><div class="sub">Add your GCash, Maya or bank QR code. Patients see it only after you accept their request. Payments go straight to you. Bridgette does not hold or collect payment.</div>${rows}${P.length<4?'<button type="button" class="btn o sm" data-pay-add="1" style="margin-top:8px">Add payment method</button>':''}</div>`;
+}
+window.googleCard=googleCard;window.payCard=payCard;
+function gcBind(){
+  document.querySelectorAll('[data-gc-add]').forEach(e=>e.onclick=()=>{GC.open=true;GC.err='';window.render();});
+  document.querySelectorAll('[data-gc-sync]').forEach(e=>e.onclick=()=>{gcSync(false);});
+  document.querySelectorAll('[data-gc-off]').forEach(e=>e.onclick=async()=>{const r=await gcCall({action:'disconnect',id:e.dataset.gcOff});await loadGc();wnToast(r.error?r.error:'Disconnected. Those busy times are no longer blocked.');window.render();});
+  document.querySelectorAll('[data-gc-go]').forEach(e=>e.onclick=async()=>{
+    const u=(document.getElementById('gcUrl')||{}).value||'';if(!u.trim()){GC.err='Paste the secret address first.';window.render();return;}
+    GC.working=true;GC.err='';window.render();
+    const r=await gcCall({action:'connect',url:u.trim(),label:'Google Calendar'});GC.working=false;
+    if(r.error){GC.err=r.error;window.render();return;}
+    GC.open=false;await loadGc();window.render();wnToast('Connected. Your busy times are now blocked.');});
+  const c=S.sch;
+  document.querySelectorAll('[data-pay-add]').forEach(e=>e.onclick=()=>{(c.pay=c.pay||[]).push({id:'p'+Date.now().toString(36),bank:'GCash',name:'',number:'',qr:''});c.saved=false;window.render();});
+  document.querySelectorAll('[data-pay-rm]').forEach(e=>e.onclick=()=>{c.pay.splice(+e.dataset.payRm,1);c.saved=false;window.render();});
+  document.querySelectorAll('[data-pay-bank]').forEach(e=>e.onchange=()=>{c.pay[+e.dataset.payBank].bank=e.value;c.saved=false;window.render();});
+  document.querySelectorAll('[data-pay-name]').forEach(e=>e.onchange=()=>{c.pay[+e.dataset.payName].name=e.value.trim();c.saved=false;window.render();});
+  document.querySelectorAll('[data-pay-num]').forEach(e=>e.onchange=()=>{c.pay[+e.dataset.payNum].number=e.value.trim();c.saved=false;window.render();});
+  document.querySelectorAll('[data-pay-qr]').forEach(e=>e.onchange=async()=>{
+    const f=e.files[0];if(!f)return;const i=+e.dataset.payQr;
+    if(!/^image\/(png|jpe?g|webp)$/.test(f.type)){wnToast('Choose a PNG, JPG or WebP image.');return;}
+    if(f.size>2097152){wnToast('That image is over 2 MB. Choose a smaller one.');return;}
+    const ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg',path=ME.id+'/'+c.pay[i].id+'-'+Date.now()+'.'+ext;
+    wnToast('Uploading...');
+    const r=await sb.storage.from('payment-qr').upload(path,f,{contentType:f.type,upsert:false});
+    if(r.error){wnToast(/bucket|not found/i.test(r.error.message)?'QR upload is not switched on yet. The Bridgette team needs to finish setup.':'Could not upload: '+r.error.message);return;}
+    c.pay[i].qr=path;c.saved=false;window.render();});
+}
+async function ensureCode(){
+  if(ME.code)return;
+  const nm=(ME.name||'').trim().split(/\s+/).filter(Boolean),f=(nm[0]||'X')[0],l=nm.length>1?nm[nm.length-1][0]:((nm[0]||'XX')[1]||'X');
+  for(let i=0;i<6;i++){const code=(f+l).toUpperCase()+Math.floor(10000+Math.random()*90000);
+    const r=await sb.from('profiles').update({user_code:code}).eq('id',ME.id).select('user_code');
+    if(!r.error&&r.data&&r.data.length){ME.code=code;return;}
+    if(r.error&&!/duplicate|23505/i.test(r.error.message||''))return;}
+}
 
 // ---------- booking: link, fee, requests ----------
 const BOOK_BASE='https://bridgette.com.ph/book/';
 function bookCard(c){
-  if(!ME.code)return '';
+  if(!ME.code)return `<div class="c" style="margin-bottom:14px"><h3>Your booking link</h3><div class="sub">Your provider code is still being created. Refresh the page in a moment. If this stays, tell the Bridgette team.</div></div>`+googleCard();
   const url=BOOK_BASE+ME.code;
   return `<div class="c" style="margin-bottom:14px"><div class="ch"><div><h3>Your booking link</h3><div class="sub">Share it with patients. They pick a time and fill an intake form. You accept or decline each request.</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="fld" readonly value="${E(url)}" id="bkUrl" aria-label="Booking link" style="flex:1;min-width:220px"><button class="btn sm" data-bk-copy="1">Copy link</button><a class="btn o sm" href="${E(url)}" target="_blank" rel="noopener">Preview</a></div>${c.exists?'':'<div class="sub" style="margin-top:8px">Save your hours first. Patients see open times only after you save.</div>'}</div>
-<div class="c" style="margin-bottom:14px"><div class="ch"><div><h3>Google Calendar</h3><div class="sub">When you accept a request, an Add to Google Calendar button puts the visit on your calendar and invites the patient. Automatic two-way sync is coming.</div></div></div></div>`;
+${googleCard()}`;
 }
 window.bookCard=bookCard;window.bkE=E;
 function schBind(){
@@ -1692,6 +1768,7 @@ function calHours(day){
   use.forEach(l=>{const d=(l.days||[])[dowOf(day)];if(d&&d.on)(d.r||[]).forEach(r=>out.push(r));});
   return out;
 }
+function calBusyFor(day){return (GC.busy||[]).filter(x=>x.s<day+DAYMS&&x.e>day);}
 function calGrid(){
   const [a,b]=calRange(),L=(S.sch&&S.sch.locs)||[];
   const multi=CAL.mode==='day'&&CAL.loc==='all'&&L.length>1;
@@ -1715,7 +1792,8 @@ function calGrid(){
   const cols=spec.map(c=>{
     const wh=c.hrs.map(r=>`<div class="cwh" style="top:${(Math.max(r[0],lo)-lo)/60*HH}px;height:${Math.max(0,(Math.min(r[1],hi)-Math.max(r[0],lo)))/60*HH}px"></div>`).join('');
     const E2=calLayout(c.evs.filter(x=>dstart(x.s)===c.day).map(x=>({...x})));
-    const evh=E2.map(x=>{const top=(Math.max(minOf(x.s),lo)-lo)/60*HH,h=Math.max(22,(x.e-x.s)/3600000*HH-2);return calEv(x,`top:${top}px;height:${h}px;left:calc(${x.c/x.n*100}% + 2px);width:calc(${100/x.n}% - 4px)`)}).join('');
+    const bz=calBusyFor(c.day).map(x=>{const s0=Math.max(x.s,c.day),e0=Math.min(x.e,c.day+DAYMS),t0=Math.max(minOf(s0),lo),t1=(e0>=c.day+DAYMS)?hi:Math.min(minOf(e0),hi);if(t1<=t0)return '';return `<div class="cbusy" style="top:${(t0-lo)/60*HH}px;height:${(t1-t0)/60*HH}px" title="Busy on your Google Calendar"><span>Busy</span></div>`;}).join('');
+    const evh=bz+E2.map(x=>{const top=(Math.max(minOf(x.s),lo)-lo)/60*HH,h=Math.max(22,(x.e-x.s)/3600000*HH-2);return calEv(x,`top:${top}px;height:${h}px;left:calc(${x.c/x.n*100}% + 2px);width:calc(${100/x.n}% - 4px)`)}).join('');
     const now=Date.now(),line=(c.day===today&&minOf(now)>=lo&&minOf(now)<hi)?`<div class="cnow" style="top:${(minOf(now)-lo)/60*HH}px"></div>`:'';
     return `<div class="ccol" style="height:${H}px">${wh}${evh}${line}</div>`;
   }).join('');
@@ -1739,7 +1817,7 @@ function calendarView(){
   const chips=L.length>1?`<div class="ltabs" style="margin:0"><button type="button" class="ltab ${CAL.loc==='all'?'on':''}" data-cal-loc="all">All places</button>${L.map(l=>`<button type="button" class="ltab ${CAL.loc===l.id?'on':''}" data-cal-loc="${E(l.id)}">${E(l.name)}</button>`).join('')}</div>`:'';
   const [a,b]=calRange(),pend=calEvents(a,b).filter(x=>x.b.status==='pending').length;
   return `<div class="c" style="margin-bottom:14px"><div class="calbar"><div><h1 style="font-size:24px">Calendar</h1><div class="sub">Philippine time. ${CAL.mode==='day'&&CAL.loc==='all'&&L.length>1?'Each place has its own column. ':''}${pend?pend+' request'+(pend>1?'s':'')+' waiting for your approval in this view.':'Requests and confirmed visits appear here.'}</div></div><div class="seg" role="tablist">${['day','week','month'].map(m=>`<button type="button" class="${CAL.mode===m?'on':''}" data-cal-mode="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div></div>
-  <div class="calnav"><button type="button" class="btn o sm" data-cal-step="-1" aria-label="Previous">&lsaquo;</button><button type="button" class="btn o sm" data-cal-today="1">Today</button><button type="button" class="btn o sm" data-cal-step="1" aria-label="Next">&rsaquo;</button><b class="callbl">${E(calLabel())}</b><span class="calleg"><i class="lg p"></i>Needs approval <i class="lg a"></i>Confirmed</span></div>${chips?`<div style="margin-top:10px">${chips}</div>`:''}</div>
+  <div class="calnav"><button type="button" class="btn o sm" data-cal-step="-1" aria-label="Previous">&lsaquo;</button><button type="button" class="btn o sm" data-cal-today="1">Today</button><button type="button" class="btn o sm" data-cal-step="1" aria-label="Next">&rsaquo;</button><b class="callbl">${E(calLabel())}</b><span class="calleg"><i class="lg p"></i>Needs approval <i class="lg a"></i>Confirmed<i class="lg b"></i>Busy in Google</span></div>${chips?`<div style="margin-top:10px">${chips}</div>`:''}</div>
   <div class="c" style="padding:12px">${CAL.mode==='month'?calMonth():calGrid()}</div>`;
 }
 function calModal(id){
@@ -1813,7 +1891,7 @@ function install(){
   NAVD.forEach(x=>{if(x[0]==='messages')x[3]='';if(['cbv','triggers','scribe'].includes(x[0]))x[3]='Soon';});
   const _nav=window.nav;window.nav=function(){_nav();const nm=ME.name||'Provider';const ini=nm.split(' ').filter(w=>!/^dr\.?$/i.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'DR';
     $('#meav').textContent=ini;$('#men').textContent=nm;$('#mer').textContent=ME.specialty||'Physician';};
-  const _r=window.render;window.render=function(){_r();const s=document.getElementById('sgo');if(s)s.onclick=signOut;if(S.v==='messages')mgBind();if(S.v==='practice'){if(!PR.loaded&&!PR.loading)loadPractice().then(()=>{if(S.v==='practice'){document.getElementById('main').innerHTML=practiceView();practiceBind();}});else practiceBind();}if(S.v==='schedule'){document.querySelectorAll('[data-sch-save]').forEach(e=>e.onclick=saveSched);schBind();}if(S.v==='requests')bkBind();if(S.v==='calendar')calBind();};
+  const _r=window.render;window.render=function(){_r();const s=document.getElementById('sgo');if(s)s.onclick=signOut;if(S.v==='messages')mgBind();if(S.v==='practice'){if(!PR.loaded&&!PR.loading)loadPractice().then(()=>{if(S.v==='practice'){document.getElementById('main').innerHTML=practiceView();practiceBind();}});else practiceBind();}if(S.v==='schedule'){document.querySelectorAll('[data-sch-save]').forEach(e=>e.onclick=saveSched);schBind();gcBind();}if(S.v==='requests')bkBind();if(S.v==='calendar')calBind();};
   document.title='Bridgette for providers';
 }
 async function ensureProv(sb,u){
@@ -1831,7 +1909,7 @@ async function start(){
   const pr=await ensureProv(sb,data.session.user);
   if(!pr||pr.role!=='provider'){await sb.auth.signOut();location.replace(LOGIN+'?notprovider=1');return;}
   document.getElementById('main').innerHTML='<div class="ldg">Loading your patients...</div>';
-  await loadData();install();try{await loadMsgs();}catch(_){}try{await loadSent();}catch(_){LIVE.sent=[];}try{await loadSched();}catch(_){}try{await loadBk();}catch(_){BK.loaded=true;}install2();ov.style.display='none';window.render();$$('lgB').disabled=false;
+  await loadData();install();try{await loadMsgs();}catch(_){}try{await loadSent();}catch(_){LIVE.sent=[];}try{await loadSched();}catch(_){}try{await ensureCode();}catch(_){}try{await loadBk();}catch(_){BK.loaded=true;}try{await loadGc();}catch(_){GC.loaded=true;}install2();setTimeout(()=>{if(GC.feeds.length)gcSync(true);},800);ov.style.display='none';window.render();$$('lgB').disabled=false;
 }
 if(sb)sb.auth.getSession().then(r=>{if(r.data&&r.data.session)start();else location.replace(LOGIN);});
 })();
