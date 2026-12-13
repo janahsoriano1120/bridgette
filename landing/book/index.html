@@ -5,9 +5,28 @@
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 "DM Sans",system-ui,sans-serif;color:#34402B;background:#FBF6EA}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
-.top{max-width:760px;margin:0 auto;padding:22px 20px 0}.top img{width:150px;display:block}
-.wrap{max-width:760px;margin:14px auto 60px;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.card{min-width:0;background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(80,50,20,.05),0 10px 28px rgba(80,50,20,.06);padding:26px 28px}
+.wrap{margin:0;padding:0;min-height:100vh;display:flex}
+.card{min-width:0;background:#fff;border-radius:0;box-shadow:none;padding:0;overflow:hidden;width:100%;min-height:100vh;display:flex;flex-direction:column}
+.pad{padding:28px 5vw}
+.hd{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;padding:28px 5vw 22px}
+.hd .lg{width:150px;flex:none;display:block}
+.sec{padding:26px 5vw 30px;border-top:1px solid #EFE8D8}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;flex:1}
+.cols>.l{padding:26px 3vw 30px 5vw;border-right:1px solid #EFE8D8}
+.cols>.r{padding:26px 5vw 30px 3vw;background:#FDFBF6}
+.ph{color:#6F7A63;border:1.5px dashed #DDD3BF;border-radius:16px;padding:26px 20px;text-align:center}
+.stk{position:sticky;top:18px}
+.sub2{font-size:13.5px;color:#6F7A63;margin:-6px 0 12px}
+.dl{display:grid;gap:8px;margin-top:8px}
+.dl .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.dl .row .dg{grid-column:1/-1}
+.dl input,.dl select{padding:11px 13px}
+.xb{border:0;background:#F1F5EA;color:#3F5229;border-radius:999px;width:34px;height:34px;font:700 18px/1 inherit;cursor:pointer}
+.addb{border:1.5px solid #5C7340;color:#3F5229;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:10px}
+.files{margin-top:8px;display:grid;gap:6px}.files .fi{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#F1F5EA;border-radius:12px;padding:8px 12px;font-size:13.5px}.files .fi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upl{display:inline-block;border:1.5px dashed #5C7340;color:#3F5229;border-radius:14px;padding:12px 16px;font-weight:600;cursor:pointer;background:#FCFAF6;margin:0}
+.upl input{display:none}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.cols>.l{border-right:0;border-bottom:1px solid #EFE8D8}}
 .dr{display:flex;gap:16px;align-items:center}
 .av{width:58px;height:58px;border-radius:50%;background:#5C7340;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px "DM Sans";flex:none}
 .dr h1{font-size:28px;line-height:1.15}
@@ -19,7 +38,7 @@ h2{font-size:22px;margin-bottom:12px}
 .day{flex:none;min-width:68px;border:1.5px solid #E2DACB;background:#FCFAF6;border-radius:14px;padding:9px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit}
 .day small{display:block;color:#6F7A63;font-size:12px}.day b{font-size:17px}
 .day.on{background:#5C7340;border-color:#5C7340;color:#fff}.day.on small{color:#E3EBD6}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:6px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px}
 .t{border:1.5px solid #5C7340;color:#3F5229;background:#fff;border-radius:999px;padding:9px 6px;font:inherit;font-weight:600;cursor:pointer}
 .t:hover{background:#F1F5EA}.t.on{background:#5C7340;color:#fff}
 .none{color:#6F7A63;padding:8px 0}
@@ -45,10 +64,9 @@ input:focus,select:focus,textarea:focus,.day:focus-visible,.t:focus-visible,.chi
 .ok{text-align:center}.ok h2{font-size:30px}
 .ok svg{width:56px;height:56px;margin-bottom:10px}
 .inv{background:#F1F5EA;border-radius:20px;padding:22px 24px;text-align:left;margin-top:22px}.inv h3{font-size:22px;margin-bottom:6px}.inv p{margin:0;color:#4B5640}
-@media(max-width:560px){.card{padding:20px 18px;border-radius:20px}.two{grid-template-columns:1fr}.dr h1{font-size:24px}}
+@media(max-width:560px){.card{border-radius:0}.dl .row .dg{grid-column:1/-1}.hd{padding:20px 18px 16px;flex-direction:column-reverse}.hd .lg{width:120px}.sec,.cols>.l,.cols>.r{padding:20px 18px}.two{grid-template-columns:1fr}.dr h1{font-size:24px}.dl .row{grid-template-columns:1fr auto}}
 </style></head><body>
-<div class="top"><img src="/bridgette-logo-full.png" alt="Bridgette"></div>
-<div class="wrap" id="app"><div class="card"><div class="sub">Loading...</div></div></div>
+<div class="wrap" id="app"><div class="card pad"><div class="sub">Loading...</div></div></div>
 <script>
 var URL_="https://rkyxxxmbrwvgrljiqzdp.supabase.co",KEY="sb_publishable_0CYJ10mUwscehXGMBSf-UA_jOXpRipg";
 var $=function(i){return document.getElementById(i)};
@@ -82,16 +100,32 @@ function initLocs(){var L=ST.locs;
   else{var t=ST.types||{};LOCS=[{id:null,name:t.clinic&&!t.video?('In clinic'+(DR.clinic?' at '+DR.clinic:'')):(t.video?'Video call':'Consultation'),tele:!!(t.video&&!t.clinic),days:ST.days}]}
   var keep=LOC&&LOCS.filter(function(l){return l.id===LOC.id})[0];LOC=keep||LOCS[0]}
 function pickLoc(i){LOC=LOCS[i];selSlot=null;build();show()}
+function isMD(){return !/nurse|nutrition|pharmac|therap|trainer|psycholog|coach|other health|midwi|dentist/i.test(DR.specialty||'')}
+function nameParts(){
+  var n=(DR.name||'Doctor').trim(),t=DR.title||'',m=n.match(/^(dr|dra)\.?\s+/i);
+  if(m){if(!t)t=m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase()+'.';n=n.slice(m[0].length)}
+  if(!t&&isMD())t='Dr.';
+  var cr=(DR.credentials||'').trim();
+  if(isMD()&&!/\b(md|do)\b/i.test(cr))cr=cr?'MD, '+cr:'MD';
+  return{t:t,n:n,cr:cr,full:(t?t+' ':'')+n+(cr?', '+cr:''),short:(t?t+' ':'')+n}}
+var SPECS=['General practice / Family medicine','Internal medicine','Endocrinology','Cardiology','OB-GYN','Pediatrics','Dermatology','ENT','Ophthalmology','Orthopedics','Neurology','Psychiatry','Gastroenterology','Pulmonology','Nephrology','Urology','Surgery','Oncology','Dentistry','Other'];
+var FILES=[],OD=[{}],SAWO=null;
+function odRows(){return OD.map(function(d,i){return '<div class="row"><select data-od="specialty" data-i="'+i+'" aria-label="Type of doctor"><option value="">Type of doctor</option>'+SPECS.map(function(s){return '<option'+(d.specialty===s?' selected':'')+'>'+E(s)+'</option>'}).join('')+'</select><input data-od="name" data-i="'+i+'" placeholder="Doctor name (optional)" maxlength="120" value="'+E(d.name||'')+'" aria-label="Doctor name"><button type="button" class="xb" data-odrm="'+i+'" aria-label="Remove doctor">&times;</button><input class="dg" data-od="diagnosis" data-i="'+i+'" placeholder="Their diagnosis" maxlength="300" value="'+E(d.diagnosis||'')+'" aria-label="Diagnosis"></div>'}).join('')}
+function odDraw(){var h=$('odl');if(!h)return;h.innerHTML=odRows();
+  h.querySelectorAll('[data-od]').forEach(function(e){e.oninput=e.onchange=function(){OD[+e.getAttribute('data-i')][e.getAttribute('data-od')]=e.value}});
+  h.querySelectorAll('[data-odrm]').forEach(function(e){e.onclick=function(){OD.splice(+e.getAttribute('data-odrm'),1);if(!OD.length)OD=[{}];odDraw()}});
+  var a=$('oda');if(a)a.style.display=OD.length>=6?'none':''}
+function fileDraw(){var h=$('fl');if(!h)return;h.innerHTML=FILES.map(function(f,i){return '<div class="fi"><span>'+E(f.name)+' ('+Math.max(1,Math.round(f.size/1024))+' KB)</span><button type="button" class="xb" data-frm="'+i+'" aria-label="Remove file">&times;</button></div>'}).join('');
+  h.querySelectorAll('[data-frm]').forEach(function(e){e.onclick=function(){FILES.splice(+e.getAttribute('data-frm'),1);fileDraw()}})}
 function show(){
-  var nm=DR.name||'Doctor',ini=nm.split(' ').filter(function(w){return !/^dr\.?$/i.test(w)}).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase()||'DR';
+  SAWO=null;OD=[{}];
+  var P=nameParts(),ini=(P.n.split(' ').filter(Boolean).map(function(w){return w[0]}).slice(0,2).join('')||'DR').toUpperCase();
   var fee=ST.fee>0?'<div class="fact">Consultation fee <b>'+peso(ST.fee)+'</b></div>':'<div class="fact">Fee <b>confirmed by your doctor</b></div>';
-  var head='<div class="card"><div class="dr"><div class="av">'+E(ini)+'</div><div><h1>'+E(nm)+'</h1><div class="sub">'+E([DR.specialty,DR.clinic].filter(Boolean).join(' | '))+'</div></div></div><div class="facts">'+fee+'<div class="fact"><b>'+(+ST.len||30)+' min</b> visit</div><div class="fact">Philippine time</div></div>'+(ST.feeNote?'<p class="fine">'+E(ST.feeNote)+'</p>':'')+'<p class="fine">Payment is arranged directly with your doctor. Bridgette does not collect payment.</p></div>';
-  if(!KEYS.length){$('app').innerHTML=head+'<div class="card"><h2>No open times right now</h2>'+(LOCS.length>1?'<div class="chips" id="lcs" style="margin-bottom:12px">'+LOCS.map(function(l,i){return '<label class="chip'+(l===LOC?' on':'')+'"><input type="radio" name="lc" value="'+i+'"'+(l===LOC?' checked':'')+'>'+E(l.name)+'</label>'}).join('')+'</div>':'')+'<div class="none">This doctor has no open times in the next '+(+ST.win||30)+' days. Please check back later or contact the clinic.</div></div>';document.querySelectorAll('#lcs input').forEach(function(r){r.onchange=function(){pickLoc(+r.value)}});return}
+  var head='<div class="hd"><div><div class="dr">'+(DR.avatar?'<img class="av" alt="" style="object-fit:cover" src="'+E(URL_+'/storage/v1/object/public/provider-avatars/'+DR.avatar)+'">':'<div class="av">'+E(ini)+'</div>')+'<div><h1>'+E(P.full)+'</h1><div class="sub">'+E([DR.specialty,DR.clinic].filter(Boolean).join(' | '))+'</div></div></div>'+(DR.bio?'<p class="fine" style="margin:10px 0 0;max-width:640px">'+E(DR.bio)+'</p>':'')+(DR.languages?'<p class="fine" style="margin:6px 0 0">Speaks '+E(DR.languages)+'</p>':'')+'<div class="facts">'+fee+'<div class="fact"><b>'+(+ST.len||30)+' min</b> visit</div><div class="fact">Philippine time</div></div>'+(ST.feeNote?'<p class="fine">'+E(ST.feeNote)+'</p>':'')+'<p class="fine">Payment is arranged directly with your doctor. Bridgette does not collect payment.</p></div><img class="lg" src="/bridgette-logo-full.png" alt="Bridgette"></div>';
+  if(!KEYS.length){$('app').innerHTML='<div class="card">'+head+'<div class="sec"><h2>No open times right now</h2>'+(LOCS.length>1?'<div class="chips" id="lcs" style="margin-bottom:12px">'+LOCS.map(function(l,i){return '<label class="chip'+(l===LOC?' on':'')+'"><input type="radio" name="lc" value="'+i+'"'+(l===LOC?' checked':'')+'>'+E(l.name)+'</label>'}).join('')+'</div>':'')+'<div class="none">This doctor has no open times in the next '+(+ST.win||30)+' days. Please check back later or contact the clinic.</div></div></div>';document.querySelectorAll('#lcs input').forEach(function(r){r.onchange=function(){pickLoc(+r.value)}});return}
   var strip=KEYS.map(function(k){var d=SLOTS[k].date;return '<button type="button" class="day" data-k="'+k+'"><small>'+DAYN[(d.getUTCDay()+6)%7]+'</small><b>'+d.getUTCDate()+'</b><small>'+MON[d.getUTCMonth()]+'</small></button>'}).join('');
   var lchips=LOCS.length>1?'<label>Where would you like to be seen?</label><div class="chips" id="lcs" style="margin-bottom:14px">'+LOCS.map(function(l,i){return '<label class="chip'+(l===LOC?' on':'')+'"><input type="radio" name="lc" value="'+i+'"'+(l===LOC?' checked':'')+'>'+E(l.name)+(l.tele?' (online)':'')+'</label>'}).join('')+'</div>':'';
-  $('app').innerHTML=head+
-  (TAKEN?'<div class="card"><div class="err" style="margin:0">That time was just taken. Please pick another.</div></div>':'')+'<div class="card"><h2>Pick a time</h2>'+lchips+'<div class="days" id="days">'+strip+'</div><div class="times" id="times"></div></div>'+
-  '<form class="card hide" id="f" novalidate><h2>Tell your doctor about your visit</h2><div class="pick" id="pick"></div>'+
+  var form='<form class="hide" id="f" novalidate><h2>Tell your doctor about your visit</h2><div class="pick" id="pick"></div>'+
   '<div class="two"><div><label for="nm">Full name</label><input id="nm" autocomplete="name" maxlength="120" required></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email" maxlength="160" required></div></div>'+
   '<label for="ph">Mobile number <small>(optional)</small></label><input id="ph" type="tel" autocomplete="tel" maxlength="30">'+
   '<label for="cc">Chief complaint <small>(the main reason you want to see the doctor)</small></label><textarea id="cc" maxlength="500" required></textarea>'+
@@ -99,12 +133,25 @@ function show(){
   '<div class="two"><div><label for="du">How long have you felt this?</label><input id="du" maxlength="80" placeholder="e.g. 3 days, 2 weeks"></div><div><label for="pu">Purpose of the consultation</label><select id="pu"><option>First consultation</option><option>Follow-up</option><option>Second opinion</option><option>Review my lab results</option><option>Prescription refill</option><option>Other</option></select></div></div>'+
   '<label for="ch">Chronic conditions <small>(for example diabetes or hypertension, or write None)</small></label><input id="ch" maxlength="300">'+
   '<label for="md">Medicines you are taking <small>(names and doses if you know them, or write None)</small></label><textarea id="md" maxlength="1500"></textarea>'+
-  '<label class="consent"><input type="checkbox" id="co"><span>I agree that '+E(nm)+' can see what I enter here, and that Bridgette stores it to deliver this request. I can ask for it to be deleted. See the <a href="https://bridgette.com.ph/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>'+
+  '<label>Did you see other doctors in the past 12 months?</label><div class="chips" id="so"><label class="chip"><input type="radio" name="so" value="1">Yes</label><label class="chip"><input type="radio" name="so" value="0">No</label></div>'+
+  '<div class="hide" id="odw"><div class="sub2" style="margin-top:12px">Pick the type of doctor and what they diagnosed. This goes into your care team notes.</div><div class="dl" id="odl"></div><button type="button" class="addb" id="oda">Add another doctor</button></div>'+
+  '<label>Medical records <small>Do you have records to share, like labs, a transvaginal ultrasound, or a prescription from another doctor? Add photos or PDFs (up to 6 files, 10 MB each).</small></label><label class="upl" for="fi">Add files<input id="fi" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"></label><div class="files" id="fl"></div>'+
+  '<label class="consent"><input type="checkbox" id="co"><span>I agree that '+E(P.short)+' can see what I enter and upload here, and that Bridgette stores it to deliver this request. I can ask for it to be deleted. See the <a href="https://bridgette.com.ph/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>'+
   '<div class="err hide" id="er"></div><button class="btn" id="go" type="submit">Request this time</button>'+
   '<p class="fine">If this is an emergency, call 911 or go to the nearest emergency room. Booking requests are not for emergencies.</p></form>';
+  $('app').innerHTML='<div class="card">'+head+(TAKEN?'<div class="sec" style="padding-top:14px;padding-bottom:14px"><div class="err" style="margin:0">That time was just taken. Please pick another.</div></div>':'')+
+  '<div class="cols"><div class="l"><div class="stk"><h2>Pick a time</h2>'+lchips+'<div class="days" id="days">'+strip+'</div><div class="times" id="times"></div></div></div><div class="r" id="rt"><div class="ph" id="ph0">Pick a time on the left to fill in your details.</div>'+form+'</div></div></div>';
   document.querySelectorAll('.day').forEach(function(b){b.onclick=function(){pickDay(b.getAttribute('data-k'))}});
   document.querySelectorAll('#lcs input').forEach(function(r){r.onchange=function(){pickLoc(+r.value)}});
-  $('f').onsubmit=submit;pickDay(KEYS[0],true);
+  document.querySelectorAll('#so input').forEach(function(r){r.onchange=function(){SAWO=r.value==='1';document.querySelectorAll('#so .chip').forEach(function(c){c.classList.toggle('on',c.querySelector('input').checked)});$('odw').classList.toggle('hide',!SAWO);if(SAWO)odDraw()}});
+  $('oda').onclick=function(){if(OD.length<6){OD.push({});odDraw()}};
+  $('fi').onchange=function(){var msg='';Array.prototype.forEach.call($('fi').files,function(f){
+      if(FILES.length>=6){msg='You can add up to 6 files.';return}
+      if(f.size>10485760){msg=f.name+' is over 10 MB.';return}
+      if(!/^(image\/(jpeg|png|webp|heic)|application\/pdf)$/.test(f.type)){msg=f.name+' is not a photo or PDF.';return}
+      FILES.push({name:f.name,size:f.size,type:f.type,file:f})});
+    $('fi').value='';fileDraw();if(msg)say(msg)};
+  $('f').onsubmit=submit;fileDraw();pickDay(KEYS[0],true);
 }
 function pickDay(k,quiet){selDay=k;if(!quiet)selSlot=null;
   document.querySelectorAll('.day').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});
@@ -112,42 +159,50 @@ function pickDay(k,quiet){selDay=k;if(!quiet)selSlot=null;
   document.querySelectorAll('.t').forEach(function(b){b.onclick=function(){var x=SLOTS[k].list[+b.getAttribute('data-i')];selSlot=x;
     document.querySelectorAll('.t').forEach(function(t){t.classList.toggle('on',t===b)});
     $('pick').innerHTML='<b>'+E(dlabel(SLOTS[k].date))+', '+fm(x.min)+'</b><span>'+E(LOC.name)+(LOC.tele?' (online)':'')+' | Philippine time'+E(localHint(x.s))+'</span>';
-    $('f').classList.remove('hide');$('f').scrollIntoView({behavior:'smooth',block:'start'})}});
+    $('f').classList.remove('hide');$('ph0').classList.add('hide');if(window.innerWidth<=900)$('f').scrollIntoView({behavior:'smooth',block:'start'})}});
 }
 function say(t){var e=$('er');e.textContent=t;e.classList.remove('hide')}
+function uid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}var h='0123456789abcdef',o='';for(var i=0;i<36;i++)o+=(i==8||i==13||i==18||i==23)?'-':h[Math.floor(Math.random()*16)];return o}
+function upload(f,folder,n){var safe=(n+'-'+f.name).replace(/[^A-Za-z0-9._-]/g,'_').slice(-70),path='bk/'+folder+'/'+safe;
+  return fetch(URL_+'/storage/v1/object/booking-files/'+path,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':f.type,'x-upsert':'false'},body:f.file}).then(function(r){if(!r.ok)throw new Error(f.name);return{path:path,name:f.name,type:f.type,size:f.size}})}
 function submit(ev){ev.preventDefault();$('er').classList.add('hide');
   if(!selSlot)return say('Pick a time first.');
   var v=function(i){return $(i).value.trim()},em=v('em');
   if(v('nm').length<2)return say('Enter your full name.');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return say('Enter a valid email so your doctor can reach you.');
   if(v('cc').length<2)return say('Tell your doctor the main reason for your visit.');
+  if(SAWO===null)return say('Tell us if you saw other doctors in the past 12 months.');
   if(!$('co').checked)return say('Please agree so your doctor can see your answers.');
-  var b=$('go');b.disabled=true;b.textContent='Sending...';
-  rpc('request_booking',{p_code:CODE,p_name:v('nm'),p_email:em,p_phone:v('ph')||null,p_start:new Date(selSlot.s).toISOString(),p_type:LOC.tele?'Video call':'In clinic',p_loc:LOC.id||null,p_chief:v('cc'),p_symptoms:v('sy')||null,p_duration:v('du')||null,p_chronic:v('ch')||null,p_purpose:$('pu').value,p_meds:v('md')||null,p_consent:true})
+  var b=$('go');b.disabled=true;b.textContent=FILES.length?'Uploading...':'Sending...';
+  var docs=SAWO?OD.filter(function(d){return d.specialty||d.name||d.diagnosis}):[],folder=uid();
+  var ups=Promise.all(FILES.map(function(f,i){return upload(f,folder,i+1)}));
+  ups.then(function(files){b.textContent='Sending...';
+    return rpc('request_booking',{p_code:CODE,p_name:v('nm'),p_email:em,p_phone:v('ph')||null,p_start:new Date(selSlot.s).toISOString(),p_type:LOC.tele?'Video call':'In clinic',p_loc:LOC.id||null,p_chief:v('cc'),p_symptoms:v('sy')||null,p_duration:v('du')||null,p_chronic:v('ch')||null,p_purpose:$('pu').value,p_meds:v('md')||null,p_consent:true,p_files:files,p_doctors:docs,p_saw_others:SAWO})})
   .then(function(r){b.disabled=false;b.textContent='Request this time';
-    if(r==='ok'||r==='ok_accepted')return done(r==='ok_accepted',em);
+    if(r==='ok'||r==='ok_accepted')return done(r==='ok_accepted',em,v('nm'),{chief:v('cc'),docs:docs,files:FILES.map(function(f){return f.name}),meds:v('md').split(/[\n,;]+/).map(function(s){return s.trim()}).filter(Boolean).slice(0,4)});
     if(r==='taken'){load(true);return}
     var msg={invalid:'Please check your answers and try again.',too_soon:'That time is too soon. Pick a later time.',too_far:'That time is too far ahead. Pick an earlier time.',closed:'That time is no longer open. Pick another.',limit:'You already have pending requests with this doctor. Wait for a reply first.',not_found:'This booking link is not active.'}[r];
     say(msg||'Something went wrong. Try again.')})
-  .catch(function(){b.disabled=false;b.textContent='Request this time';say('Could not send. Check your connection and try again.')});
+  .catch(function(e){b.disabled=false;b.textContent='Request this time';say(e&&e.message&&/\.(jpe?g|png|webp|heic|pdf)$/i.test(e.message)?'Could not upload '+e.message+'. Remove it or try again.':'Could not send. Check your connection and try again.')});
 }
-function done(auto,em){var nm=DR.name||'your doctor',x=SLOTS[selDay].date;
-  $('app').innerHTML='<div class="card ok"><svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" fill="#F1F5EA" stroke="#5C7340" stroke-width="2"/><path d="M17 29l8 8 14-16" stroke="#5C7340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>'+(auto?'You are booked':'Request sent')+'</h2><p class="sub">'+E(dlabel(x))+', '+fm(selSlot.min)+' (Philippine time) with '+E(nm)+' ('+E(LOC.name)+').</p><p class="sub">'+(auto?'':E(nm)+' will review it. ')+'We will use <b>'+E(em)+'</b> to reach you.</p>'+
-  '<div class="inv"><h3>Keep your health story in one place</h3><p>Create your free Bridgette account to see your appointment, track your labs and daily logs, and share them with '+E(nm)+' with your consent.</p><a class="btn" href="https://bridgette.com.ph/?ref='+encodeURIComponent(CODE)+'#waitlist">Create my free account</a></div></div>'}
+function done(auto,em,pname,x2){var P=nameParts(),x=SLOTS[selDay].date;
+  var info={doctor:P.short,code:CODE,auto:!!auto,when:dlabel(x)+', '+fm(selSlot.min),where:LOC.name,email:em,name:pname,chief:(x2&&x2.chief)||'',docs:(x2&&x2.docs)||[],files:(x2&&x2.files)||[],meds:(x2&&x2.meds)||[]};
+  try{sessionStorage.setItem('bk_done',JSON.stringify(info))}catch(e){}
+  location.href='/welcome?ref='+encodeURIComponent(CODE)}
 function freshen(){
   var go=fetch(URL_+'/functions/v1/sync-calendar',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({action:'refresh',code:CODE})}).catch(function(){});
   return Promise.race([go,new Promise(function(r){setTimeout(r,3500)})]);
 }
 function load(refresh){
-  if(!CODE){$('app').innerHTML='<div class="card"><h2>Booking link not found</h2><div class="none">Ask your doctor for their booking link.</div></div>';return}
+  if(!CODE){$('app').innerHTML='<div class="card pad"><h2>Booking link not found</h2><div class="none">Ask your doctor for their booking link.</div></div>';return}
   var p=refresh?Promise.resolve(DR):rpc('public_provider',{p_code:CODE});
-  p.then(function(d){if(!d){$('app').innerHTML='<div class="card"><h2>Booking link not found</h2><div class="none">Check the link with your doctor.</div></div>';return}
+  p.then(function(d){if(!d){$('app').innerHTML='<div class="card pad"><h2>Booking link not found</h2><div class="none">Check the link with your doctor.</div></div>';return}
     DR=d;ST=d.settings||{};
-    if(!ST.days){$('app').innerHTML='<div class="card"><h2>'+E(d.name||'This doctor')+'</h2><div class="none">This doctor has not opened bookings yet.</div></div>';return}
+    if(!ST.days){$('app').innerHTML='<div class="card pad"><h2>'+E(d.name||'This doctor')+'</h2><div class="none">This doctor has not opened bookings yet.</div></div>';return}
     var to2=new Date(Date.now()+((+ST.win||30)+2)*86400000).toISOString();
     return freshen().then(function(){return rpc('public_busy',{p_code:CODE,p_from:new Date().toISOString(),p_to:to2}).then(function(b){
       BUSY=(b||[]).map(function(x){return [Date.parse(x.start_at),Date.parse(x.end_at),!!x.is_tele,!!x.all_places]});initLocs();build();selSlot=null;TAKEN=!!refresh;show();TAKEN=false})})})
-  .catch(function(){$('app').innerHTML='<div class="card"><h2>Could not load</h2><div class="none">Check your connection and refresh the page.</div></div>'});
+  .catch(function(){$('app').innerHTML='<div class="card pad"><h2>Could not load</h2><div class="none">Check your connection and refresh the page.</div></div>'});
 }
 load(false);
 </script></body></html>

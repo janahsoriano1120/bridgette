@@ -24,6 +24,10 @@ alter table public.booking_requests
   add column if not exists location_id text,
   add column if not exists location_name text,
   add column if not exists is_tele boolean not null default false;
+alter table public.booking_requests
+  add column if not exists files jsonb not null default '[]'::jsonb,
+  add column if not exists past_doctors jsonb not null default '[]'::jsonb,
+  add column if not exists saw_others boolean;
 
 create index if not exists booking_requests_provider_idx on public.booking_requests (provider_id, start_at);
 
@@ -86,11 +90,48 @@ drop policy if exists "payment qr own delete" on storage.objects;
 create policy "payment qr own delete" on storage.objects for delete to authenticated
   using (bucket_id = 'payment-qr' and (storage.foldername(name))[1] = auth.uid()::text);
 
+-- Records a patient attaches to a booking request (labs, ultrasound, prescriptions). Private: only the doctor who got the request can open them.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('booking-files', 'booking-files', false, 10485760, array['image/jpeg','image/png','image/webp','image/heic','application/pdf'])
+on conflict (id) do update set public = false, file_size_limit = 10485760,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp','image/heic','application/pdf'];
+drop policy if exists "booking files patient upload" on storage.objects;
+create policy "booking files patient upload" on storage.objects for insert to anon, authenticated
+  with check (bucket_id = 'booking-files' and (storage.foldername(name))[1] = 'bk' and array_length(storage.foldername(name), 1) = 2);
+drop policy if exists "booking files doctor read" on storage.objects;
+create policy "booking files doctor read" on storage.objects for select to authenticated
+  using (bucket_id = 'booking-files' and exists (
+    select 1 from public.booking_requests b
+    where b.provider_id = auth.uid() and b.files @> jsonb_build_array(jsonb_build_object('path', name))));
+
+-- Provider profile: photo, title, credentials, languages, about.
+alter table public.profiles add column if not exists avatar_url text;
+alter table public.profiles add column if not exists title text;
+alter table public.profiles add column if not exists credentials text;
+alter table public.profiles add column if not exists languages text;
+alter table public.profiles add column if not exists bio text;
+alter table public.profiles add column if not exists sub_specialty text;
+alter table public.profiles add column if not exists additional_clinics text;
+
+insert into storage.buckets (id, name, public) values ('provider-avatars', 'provider-avatars', true) on conflict (id) do nothing;
+drop policy if exists "provider avatars public read" on storage.objects;
+create policy "provider avatars public read" on storage.objects for select using (bucket_id = 'provider-avatars');
+drop policy if exists "provider avatars own insert" on storage.objects;
+create policy "provider avatars own insert" on storage.objects for insert to authenticated
+  with check (bucket_id = 'provider-avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "provider avatars own update" on storage.objects;
+create policy "provider avatars own update" on storage.objects for update to authenticated
+  using (bucket_id = 'provider-avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "provider avatars own delete" on storage.objects;
+create policy "provider avatars own delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'provider-avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+
 -- Public: doctor card and hours for the booking page (no video link, no ids).
 create or replace function public.public_provider(p_code text)
 returns jsonb language sql security definer set search_path = public stable as $$
   select jsonb_build_object(
     'name', p.full_name, 'specialty', p.specialty, 'clinic', p.clinic,
+    'title', p.title, 'credentials', p.credentials, 'languages', p.languages, 'bio', p.bio, 'avatar', p.avatar_url,
     'settings', coalesce(s.settings, '{}'::jsonb) - 'link' - 'pay')
   from public.profiles p
   left join public.provider_schedule s on s.provider_id = p.id
@@ -120,20 +161,39 @@ $$;
 -- Clinics cannot overlap each other. Telemedicine can overlap a clinic visit, but not another telemedicine visit.
 -- Public: a patient asks for a time. Returns ok, ok_accepted, taken, closed, too_soon, too_far, limit, invalid, not_found.
 drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean);
+drop function if exists public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text);
 create or replace function public.request_booking(
   p_code text, p_name text, p_email text, p_phone text, p_start timestamptz, p_type text,
   p_chief text, p_symptoms text, p_duration text, p_chronic text, p_purpose text, p_meds text, p_consent boolean,
-  p_loc text default null)
+  p_loc text default null, p_files jsonb default '[]'::jsonb, p_doctors jsonb default '[]'::jsonb, p_saw_others boolean default null)
 returns text language plpgsql security definer set search_path = public as $$
 declare
   v_id uuid; v_set jsonb; v_len int; v_notice int; v_win int; v_end timestamptz;
   v_loc timestamp; v_dow int; v_min int; v_day jsonb; v_auto boolean; v_status text;
   v_l jsonb; v_days jsonb; v_is_tele boolean := false; v_lname text;
+  v_files jsonb := '[]'::jsonb; v_docs jsonb := '[]'::jsonb; x jsonb;
 begin
   if p_consent is not true then return 'invalid'; end if;
   if length(trim(coalesce(p_name,''))) < 2 or length(p_name) > 120 then return 'invalid'; end if;
   if length(trim(coalesce(p_chief,''))) < 2 then return 'invalid'; end if;
   if coalesce(p_email,'') !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or length(p_email) > 160 then return 'invalid'; end if;
+
+  -- attached files: only paths in our own bucket folder, at most 6
+  if jsonb_typeof(coalesce(p_files,'[]'::jsonb)) = 'array' then
+    for x in select * from jsonb_array_elements(p_files) limit 6 loop
+      if (x->>'path') ~ '^bk/[0-9a-f-]{36}/[A-Za-z0-9._-]{1,80}$' then
+        v_files := v_files || jsonb_build_array(jsonb_build_object('path', x->>'path', 'name', left(coalesce(x->>'name',''),120), 'type', left(coalesce(x->>'type',''),60), 'size', case when (x->>'size') ~ '^[0-9]{1,9}$' then (x->>'size')::bigint else 0 end));
+      end if;
+    end loop;
+  end if;
+  -- other doctors seen in the past 12 months, at most 6
+  if jsonb_typeof(coalesce(p_doctors,'[]'::jsonb)) = 'array' then
+    for x in select * from jsonb_array_elements(p_doctors) limit 6 loop
+      if length(trim(coalesce(x->>'specialty','') || coalesce(x->>'name','') || coalesce(x->>'diagnosis',''))) > 0 then
+        v_docs := v_docs || jsonb_build_array(jsonb_build_object('specialty', left(coalesce(x->>'specialty',''),60), 'name', left(coalesce(x->>'name',''),120), 'diagnosis', left(coalesce(x->>'diagnosis',''),300)));
+      end if;
+    end loop;
+  end if;
 
   select p.id, s.settings into v_id, v_set
   from public.profiles p join public.provider_schedule s on s.provider_id = p.id
@@ -186,15 +246,32 @@ begin
   v_auto := coalesce((v_set->>'auto')::boolean, false);
   v_status := case when v_auto then 'accepted' else 'pending' end;
   insert into public.booking_requests (provider_id, start_at, end_at, visit_type, patient_name, patient_email, patient_phone,
-    chief_complaint, symptoms, duration, chronic_conditions, purpose, medications, status, location_id, location_name, is_tele)
+    chief_complaint, symptoms, duration, chronic_conditions, purpose, medications, status, location_id, location_name, is_tele, files, past_doctors, saw_others)
   values (v_id, p_start, v_end, case when p_loc is null then left(p_type,60) when v_is_tele then 'Video call' else 'In clinic' end, left(trim(p_name),120), lower(trim(p_email)), left(p_phone,30),
-    left(trim(p_chief),500), left(p_symptoms,1500), left(p_duration,80), left(p_chronic,300), left(p_purpose,80), left(p_meds,1500), v_status, left(p_loc,40), v_lname, v_is_tele);
+    left(trim(p_chief),500), left(p_symptoms,1500), left(p_duration,80), left(p_chronic,300), left(p_purpose,80), left(p_meds,1500), v_status, left(p_loc,40), v_lname, v_is_tele, v_files, v_docs, p_saw_others);
   return case when v_auto then 'ok_accepted' else 'ok' end;
 end $$;
 
 revoke all on function public.public_provider(text) from public;
 revoke all on function public.public_busy(text, timestamptz, timestamptz) from public;
-revoke all on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text) from public;
+revoke all on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean) from public;
 grant execute on function public.public_provider(text) to anon, authenticated;
 grant execute on function public.public_busy(text, timestamptz, timestamptz) to anon, authenticated;
-grant execute on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text) to anon, authenticated;
+grant execute on function public.request_booking(text,text,text,text,timestamptz,text,text,text,text,text,text,text,boolean,text,jsonb,jsonb,boolean) to anon, authenticated;
+
+-- ===== Patient pipeline (stages) =====
+alter table public.booking_requests add column if not exists stage text;
+grant update (status, stage) on public.booking_requests to authenticated;
+
+create table if not exists public.provider_pipeline (
+  provider_id uuid primary key references auth.users(id) on delete cascade,
+  stages jsonb not null default '[]'::jsonb,
+  patient_stage jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.provider_pipeline enable row level security;
+revoke all on public.provider_pipeline from anon, authenticated;
+grant select, insert, update on public.provider_pipeline to authenticated;
+drop policy if exists provider_pipeline_own on public.provider_pipeline;
+create policy provider_pipeline_own on public.provider_pipeline
+  for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
