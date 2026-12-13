@@ -275,3 +275,19 @@ grant select, insert, update on public.provider_pipeline to authenticated;
 drop policy if exists provider_pipeline_own on public.provider_pipeline;
 create policy provider_pipeline_own on public.provider_pipeline
   for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
+
+-- ===== Private notes per patient (visible to the doctor only) =====
+create table if not exists public.provider_patient_notes (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null references auth.users(id) on delete cascade,
+  patient_key text not null,
+  body text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists provider_patient_notes_idx on public.provider_patient_notes (provider_id, patient_key, created_at desc);
+alter table public.provider_patient_notes enable row level security;
+revoke all on public.provider_patient_notes from anon, authenticated;
+grant select, insert, delete on public.provider_patient_notes to authenticated;
+drop policy if exists provider_patient_notes_own on public.provider_patient_notes;
+create policy provider_patient_notes_own on public.provider_patient_notes
+  for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
