@@ -58,6 +58,41 @@ input[type=checkbox]{width:auto;margin-right:8px}.ck{display:flex;align-items:ce
 .kid{display:flex;align-items:center;gap:14px}.kid .av{width:46px;height:46px;border-radius:50%;background:#E1EBD2;color:#2F4A1E;display:flex;align-items:center;justify-content:center;font:400 22px "DM Serif Display",Georgia,serif;flex:none}
 .back{all:unset;cursor:pointer;color:#3F5229;font-weight:600;margin-bottom:10px;display:inline-block}
 @media(max-width:860px){.shell{display:block}.side{position:static;height:auto;flex-direction:row;padding:12px 16px;align-items:center;border-right:0;border-bottom:1px solid #E3DDCF}.side .brand{padding:0;font-size:22px}.side .nv,.who{display:none}.tb{min-width:0;flex:1;padding:8px 2px;font-size:10.5px}.tabbar{width:calc(100% - 20px);bottom:10px;left:50%}.main{padding:20px 16px 110px}h1{font-size:30px}.appt{grid-template-columns:54px minmax(0,1fr)}.appt .pill{grid-column:2;justify-self:start}.two,.three{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.four>*:first-child{grid-column:1/-1}}
+
+.main.wide{max-width:1240px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.dtop h1{margin:0}.dtr{display:flex;gap:10px;align-items:center}
+.bell,.av{all:unset;cursor:pointer;position:relative;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.85);border:1px solid #E4DECF;color:#2F4A1E;box-sizing:border-box}.av{background:#4A6B2E;color:#fff;font-weight:700;border-color:#4A6B2E}.bell:hover{border-color:#5C7340}
+.bell .bd{position:absolute;top:-4px;right:-4px;background:#B5451B;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box}
+.dctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.dsp{flex:1}
+.seg{display:inline-flex;background:rgba(255,255,255,.75);border:1px solid #E4DECF;border-radius:10px;padding:3px}.seg button{all:unset;cursor:pointer;padding:7px 18px;border-radius:8px;font-weight:600;color:#3F4A36}.seg button.on{background:#4A6B2E;color:#fff}
+.ddp{display:flex;align-items:center;gap:10px;flex:1;justify-content:center}.ddp b{min-width:130px;text-align:center;color:#2F4A1E}.ddp button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#2F4A1E;background:rgba(255,255,255,.75);border:1px solid #E4DECF;box-sizing:border-box}.ddp button:disabled{opacity:.3;cursor:default}
+.dhint{background:rgba(255,255,255,.8);border:1px dashed #B5AE9B;border-radius:10px;padding:10px 14px;margin-bottom:14px;color:#37422F;font-size:14.5px}
+.dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:stretch}
+.dc{grid-column:span var(--sp);background:rgba(255,255,255,.84);border:1px solid #E4DECF;border-radius:16px;padding:18px 20px;box-sizing:border-box;min-width:0}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.dh h3{font-size:21px;margin:0}
+.dk{all:unset;cursor:pointer;color:#2F4A1E;font-weight:600;font-size:14.5px}.dk:hover{text-decoration:underline}
+.aichip{background:#E4EBD8;color:#3F5229;font-weight:700;font-size:12px;border-radius:6px;padding:2px 8px}
+.dsum{margin:0;font-size:16.5px;color:#2B3425;line-height:1.6}.dsub{margin:2px 0 8px;color:#3F4A36;font-size:14.5px}
+.dempty{color:#3F4A36;font-size:14.5px;padding:8px 0}
+.drow{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px solid #EEE9DC}.drow:first-of-type{border-top:0}.drow:hover .dch{color:#2F4A1E}
+.dg{flex:1;min-width:0;display:block}.dg b{display:block;font-weight:600;color:#1D2616}.dg small{display:block;color:#3F4A36;font-size:13.5px}.dg em{display:block;font-style:normal;font-size:13.5px;color:#A4500F;font-weight:600}.dg em.w{color:#3F4A36;font-weight:500}.dg em.t{color:#3F5229}
+.dch{color:#5B6650;font-size:24px;line-height:1}
+.dav{width:40px;height:40px;border-radius:50%;background:#E4EBD8;color:#3F5229;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.ddt{width:48px;height:52px;border-radius:10px;background:#E4EBD8;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.ddt small{font-size:11.5px;font-weight:700;color:#3F5229;text-transform:uppercase}.ddt b{font:400 22px/1 "DM Serif Display",Georgia,serif;color:#2F4A1E}
+.dnotebox{all:unset;box-sizing:border-box;display:block;width:100%;background:#F7F4EC;border:1px solid #EAE4D4;border-radius:12px;padding:12px 14px;cursor:pointer}div.dnotebox{cursor:default}
+.dnt{display:flex;gap:12px;align-items:center}.dnotebox .lb{display:block;text-transform:uppercase;font-size:11px;letter-spacing:.04em;font-weight:700;color:#5B6650}
+.dsn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;color:#2B3425;font-size:14.5px}.dnotebox>.dsn:only-child,.dnotebox>.lb+.dsn{margin-top:4px}
+.dact{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+#htest{border:1px solid #D9D2C2;border-radius:8px;padding:6px 10px;background:#fff;font:inherit;font-size:14px;color:#2B3425;max-width:55%}
+.dring{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:4px 0}.dleg{display:flex;flex-direction:column;gap:6px;font-size:14.5px}.dleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.dleg b{color:#3F5229;margin-top:2px}
+.dbars{display:flex;gap:14px;align-items:flex-end;height:100px;padding-top:10px}.dbars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:34px}.dbars i{width:22px;background:#5C7340;border-radius:5px 5px 0 0;display:block}.dbars small{font-size:12px;color:#4F5048}
+.dlegend{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#3F4A36;margin-bottom:4px}.dlegend i{width:10px;height:10px;border-radius:50%;background:#7B4B94}
+.dsup{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px solid #EEE9DC}.dsup:first-of-type{border-top:0}
+.ck{width:22px;height:22px;border-radius:6px;border:2px solid #B5AE9B;box-sizing:border-box;flex:none;display:block;background:#fff}.ck.on{background:#4A6B2E;border-color:#4A6B2E;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");background-size:80%;background-position:center;background-repeat:no-repeat}
+.dkid{font-weight:700;color:#3F5229;margin:10px 0 0}
+.dedit{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:-4px 0 10px;padding-bottom:10px;border-bottom:1px dashed #D9D2C2}.dedit span{font-size:12.5px;font-weight:700;color:#5B6650;margin-right:2px}.dedit button{all:unset;cursor:pointer;border:1px solid #D9D2C2;border-radius:7px;padding:4px 10px;font-size:13px;font-weight:600;background:#fff;color:#2B3425}.dedit button.on{background:#4A6B2E;color:#fff;border-color:#4A6B2E}.dedit span+button+button+span{margin-left:10px}
+.dalert{background:rgba(255,255,255,.9);border:1px solid #D9CFA8;border-left:4px solid #C4922A;border-radius:12px;padding:14px 18px;margin-bottom:14px}.dalert b{font-weight:700}.dalert p{margin:4px 0 0;color:#37422F}.dalert .bar{margin-top:10px}
+@media(max-width:860px){.dc{grid-column:span 12}.main.wide{max-width:none}.dtop h1{font-size:30px}.ddp{order:3;flex-basis:100%}}
 </style></head><body>
 <div id="app"><div class="box"><div class="none">Loading...</div></div></div>
 <script>
@@ -138,23 +173,97 @@ function apptCard(a){var s=status(a),d=pd(a.start_at),where=(a.location_name||a.
 function upcoming(){var now=Date.now();return (D.apps||[]).filter(function(a){return a.status!=='declined'&&new Date(a.end_at).getTime()>=now}).sort(function(x,y){return new Date(x.start_at)-new Date(y.start_at)})}
 function wait(k){return D[k]===undefined?'<div class="none">Loading...</div>':null}
 
+/* ---------- dashboard (mirrors the app home) ---------- */
+var DCARDS=[['summary','Daily Summary'],['kids','Bridgette for Kids'],['careteam','Care Team'],['appointments','Appointments'],['trends','Trends'],['foods','Foods'],['supplements','Supplements & Medicine'],['activity','Activity'],['sleep','Sleep']];
+var DSIZE={third:4,half:6,full:12},DDEF={summary:'full',kids:'half',careteam:'half',appointments:'half',trends:'half',foods:'half',supplements:'half',activity:'half',sleep:'half'};
+function dOrder(){var def=DCARDS.map(function(c){return c[0]}),sv=(D.order||[]).filter(function(k){return def.indexOf(k)>=0});if(!sv.length)return def;
+  var r=sv.slice();['kids','careteam','appointments'].forEach(function(k){if(r.indexOf(k)<0){var at=r.indexOf('summary');r.splice(at>=0?at+1:0,0,k)}});
+  def.forEach(function(k){if(r.indexOf(k)<0)r.push(k)});return r}
+function dSize(k){var v=(D.wsz||{})[k];return DSIZE[v]?v:DDEF[k]}
+function dDate(){return D.hd||today()}
+function dShift(n){var d=new Date(dDate()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function dLabel(s){var d=new Date(s+'T00:00:00Z');return DAYN[d.getUTCDay()]+', '+MON[d.getUTCMonth()]+' '+d.getUTCDate()}
+function dWk(s){return DAYN[new Date(s+'T00:00:00Z').getUTCDay()]}
+function d12(h){var p=String(h||'').split(':'),H=+p[0],M=+p[1]||0;if(isNaN(H))return '';return ((H%12)||12)+':'+(M<10?'0':'')+M+' '+(H<12?'AM':'PM')}
+function dRange(){var p=D.per||'daily';if(p==='daily')return 'log_date=eq.'+dDate();return 'log_date=gte.'+new Date(Date.now()+PH-(p==='weekly'?7:365)*86400000).toISOString().slice(0,10)}
+function loadDash(){var u=uid(),r=dRange(),day='log_date=eq.'+dDate(),daily=(D.per||'daily')==='daily',tag=(D.per||'daily')+dDate();D.dtag=tag;
+  var q=function(t,sel,rg){return GET(t+'?select='+sel+'&patient_id=eq.'+u+'&'+rg+'&order=log_date.asc')};
+  var sets=[q('food_logs','quality,log_date',r),q('sleep_logs','hours_slept,log_date',r),q('activity_logs','log_date',r)];
+  if(!daily)sets=sets.concat([q('food_logs','quality,log_date',day),q('sleep_logs','hours_slept,log_date',day),q('activity_logs','log_date',day)]);
+  return Promise.all(sets).then(function(x){if(D.dtag!==tag)return;D.rng={food:x[0]||[],sleep:x[1]||[],act:x[2]||[]};D.dd=daily?D.rng:{food:x[3]||[],sleep:x[4]||[],act:x[5]||[]}})
+   .catch(function(e){if(!fail(e)&&D.dtag===tag){D.rng={food:[],sleep:[],act:[]};D.dd=D.rng}}).then(function(){if($('main')&&SEC==='home')draw()})}
+function loadDashPrefs(){var u=uid();return GET('profiles?select=dashboard_order,settings&id=eq.'+u).then(function(r){var p=(r&&r[0])||{};D.order=Array.isArray(p.dashboard_order)?p.dashboard_order:[];D.wsz=(p.settings&&p.settings.web_card_sizes)||{}}).catch(function(e){fail(e)}).then(function(){if($('main')&&SEC==='home')draw()})}
+function dSummary(){var d=D.dd;if(!d)return 'Putting together your day...';
+  var c={healthy:0,okay:0,unhealthy:0},p=[];d.food.forEach(function(f){if(c[f.quality]!==undefined)c[f.quality]++});
+  var mt=d.food.length;if(mt){var b=[];if(c.healthy)b.push(c.healthy+' healthy');if(c.okay)b.push(c.okay+' okay');if(c.unhealthy)b.push(c.unhealthy+' less healthy');p.push('You logged '+mt+(mt===1?' meal':' meals')+(b.length?' ('+b.join(', ')+')':'')+'.')}
+  var sh=d.sleep.reduce(function(s,r){return s+(+r.hours_slept||0)},0);if(sh>0)p.push('You slept '+(sh%1===0?sh:sh.toFixed(1))+' hours.');
+  if(d.act.length)p.push('You logged '+d.act.length+(d.act.length===1?' workout.':' workouts.'));
+  var seen={},fl=[];(D.labs||[]).filter(function(l){return l.is_flagged}).sort(function(a,b){return String(b.record_date).localeCompare(String(a.record_date))}).forEach(function(l){if(!seen[l.test_name]&&fl.length<3){seen[l.test_name]=1;fl.push(l.test_name+' '+l.value+(l.unit?' '+l.unit:''))}});
+  if(fl.length)p.push('Recent labs outside the usual range: '+fl.join(', ')+'.');
+  return p.length?p.join(' '):'Nothing logged for '+(dDate()===today()?'today':dLabel(dDate()))+' yet. Add a meal, a sleep entry, or a workout and it will come together here.'}
+function dLine(data,color){if(!data.length)return '<div class="dempty">No data yet for this selection</div>';
+  var W=480,H=120,id='g'+color.slice(1);
+  if(data.length===1)return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img"><circle cx="'+W/2+'" cy="56" r="6" fill="#fff" stroke="'+color+'" stroke-width="2.5"/><text x="'+W/2+'" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="'+color+'">'+E(data[0].value)+'</text><text x="'+W/2+'" y="106" text-anchor="middle" font-size="11" fill="#4F5048">'+E(data[0].label)+'</text></svg><div class="dempty">First reading. A line appears with the next one.</div>';
+  var pt=24,pb=26,pl=30,pr=30,iw=W-pl-pr,ih=H-pt-pb,vs=data.map(function(d){return +d.value}),mn=Math.min.apply(0,vs)*.9,mx=Math.max.apply(0,vs)*1.08;if(mx<=mn)mx=mn+1;
+  var x=function(i){return pl+i/(data.length-1)*iw},y=function(v){return pt+(mx-v)/(mx-mn)*ih},
+      ln=data.map(function(d,i){return (i?'L':'M')+x(i).toFixed(1)+','+y(+d.value).toFixed(1)}).join(' '),
+      ar=ln+' L'+x(data.length-1).toFixed(1)+','+(H-pb)+' L'+x(0).toFixed(1)+','+(H-pb)+' Z';
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-height:190px" role="img"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".18"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><path d="'+ar+'" fill="url(#'+id+')"/><path d="'+ln+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+
+   data.map(function(d,i){return '<circle cx="'+x(i)+'" cy="'+y(+d.value)+'" r="4" fill="#fff" stroke="'+color+'" stroke-width="2"/><text x="'+x(i)+'" y="'+(y(+d.value)-8)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+color+'">'+E(d.value)+'</text><text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9.5" fill="#4F5048">'+E(d.label)+'</text>'}).join('')+'</svg>'}
+function dRing(food){var c={healthy:0,okay:0,unhealthy:0};food.forEach(function(f){if(c[f.quality]!==undefined)c[f.quality]++});var t=c.healthy+c.okay+c.unhealthy,
+  R=[['Healthy',c.healthy,'#5C7340',46],['Okay',c.okay,'#C4922A',36],['Unhealthy',c.unhealthy,'#B5451B',26]];
+  var svg='<svg width="124" height="124" viewBox="0 0 120 120" role="img" aria-label="Food quality">'+R.map(function(r){var ci=2*Math.PI*r[3],dash=t?r[1]/t*ci:0;return '<circle cx="60" cy="60" r="'+r[3]+'" fill="none" stroke="'+(t?r[2]:'#E5DFD3')+'" stroke-width="7" stroke-dasharray="'+dash.toFixed(1)+' '+(ci-dash).toFixed(1)+'" transform="rotate(-90 60 60)" stroke-linecap="round" opacity="'+(t?1:.5)+'"/>'}).join('')+'<text x="60" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#3D3229">'+((D.per||'daily')==='daily'?'Today':'Overall')+'</text><text x="60" y="71" text-anchor="middle" font-size="8" fill="#4F5048">Food Quality</text></svg>';
+  return '<div class="dring">'+svg+'<div class="dleg">'+R.map(function(r){return '<div><i style="background:'+r[2]+'"></i>'+r[0]+(t?' '+r[1]:'')+'</div>'}).join('')+(t?'<b>'+Math.round(c.healthy/t*100)+'% healthy</b>':'')+'</div></div>'+(t?'':'<div class="dempty">No meal quality data yet for this period</div>')}
+function dBars(act){if(!act.length)return '<div class="dempty">No activity logged yet</div>';var by={};act.forEach(function(a){var w=dWk(a.log_date);by[w]=(by[w]||0)+1});
+  var o=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].filter(function(w){return by[w]}),mx=Math.max.apply(0,o.map(function(w){return by[w]}).concat([1]));
+  return '<div class="dbars">'+o.map(function(w){return '<div><i style="height:'+(8+by[w]/mx*52)+'px"></i><small>'+w+'</small></div>'}).join('')+'</div>'}
+function dkSlots(m){if(m.frequency==='As needed')return [];var t=(m.remind_times||[]).slice().sort();if(t.length)return t.map(function(x){return {key:x,label:d12(x),time:x}});
+  var n={'Once a day':1,'Twice a day':2,'3 times a day':3}[m.frequency]||1;if(n===1)return [{key:'d1',label:m.frequency==='Weekly'?'Given this week':'Given today',time:null}];var r=[];for(var i=1;i<=n;i++)r.push({key:'d'+i,label:'Dose '+i,time:null});return r}
+function dkSched(m){if(m.frequency!=='Weekly')return true;var a=m.created_at?new Date(m.created_at):new Date();return a.getDay()===new Date().getDay()}
+function dkTaken(id){var o={};(D.klogs||[]).forEach(function(l){if(l.med_id===id&&l.slot)o[l.slot]=l.id});return o}
+function dkDue(k){var n=new Date(Date.now()+PH),p=function(x){return (x<10?'0':'')+x},hm=p(n.getUTCHours())+':'+p(n.getUTCMinutes()),names=[];
+  (D.kmeds||[]).filter(function(m){return m.kid_id===k.id&&m.active!==false&&dkSched(m)}).forEach(function(m){var tk=dkTaken(m.id);if(dkSlots(m).some(function(s){return !tk[s.key]&&(!s.time||s.time<=hm)}))names.push(m.name)});return names}
+function dTurns(b){if(!b)return '';var d=new Date(b+'T00:00:00Z'),t18=Date.UTC(d.getUTCFullYear()+18,d.getUTCMonth(),d.getUTCDate()),n0=new Date(Date.now()+PH),t0=Date.UTC(n0.getUTCFullYear(),n0.getUTCMonth(),n0.getUTCDate()),n=Math.round((t18-t0)/864e5);
+  return n<=60?(n<=0?'Turned 18':n===1?'Turns 18 tomorrow':'Turns 18 in '+n+' days'):''}
+function dHead(t,link,extra){return '<div class="dh"><h3>'+t+'</h3>'+(link||'')+'</div>'+(extra||'')}
+function dLink(txt,go){return '<button class="dk" data-go="'+go+'">'+txt+'</button>'}
+function dCard(k,inner){var sz=dSize(k),ed='';
+  if(D.edit)ed='<div class="dedit"><span>Move</span><button data-a="dmv" data-id="'+k+'" data-d="-1">Earlier</button><button data-a="dmv" data-id="'+k+'" data-d="1">Later</button><span>Size</span>'+[['third','One third'],['half','Half'],['full','Full']].map(function(s){return '<button class="'+(sz===s[0]?'on':'')+'" data-a="dsz" data-id="'+k+'" data-s="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>';
+  return '<section class="dc" style="--sp:'+DSIZE[sz]+'">'+ed+inner+'</section>'}
+function dBody(k){var per=D.per||'daily',R=D.rng;
+  if(k==='summary')return dHead('Daily Summary','<span class="aichip">AI</span>')+'<p class="dsum">'+E(dSummary())+'</p>';
+  if(k==='kids'){var ks=D.kids||[];return dHead('Bridgette for Kids',dLink(ks.length?'Open':'+ Add a child','kids'))+
+    (ks.length?ks.slice(0,3).map(function(c){var due=dkDue(c),t=dTurns(c.birth_date);return '<button class="drow" data-go="kids"><span class="dav">'+E((c.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="dg"><b>'+E(c.name)+'</b><small>'+E(ageText(c.birth_date))+'</small>'+(due.length?'<em>Due now: '+E(due.join(', '))+'</em>':'')+(t?'<em class="t">'+t+'</em>':'')+'</span><span class="dch">&rsaquo;</span></button>'}).join('')+(ks.length>3?'<p class="dsub">+ '+(ks.length-3)+' more</p>':''):'<p class="dsub">Keep your child\'s vaccines, medicines and doctor visits in one place.</p>')}
+  if(k==='careteam'){var an=(D.notes||[]).filter(function(n){return n.status==='accepted'}).sort(function(a,b){return String(b.created_at).localeCompare(String(a.created_at))})[0],ini='D';
+    if(an)ini=String(an.provider_name||'D').replace(/^(dr\.?|doc)\s+/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')||'D';
+    return dHead('Care Team',dLink('Open','share'))+(an?'<button class="dnotebox" data-go="notes"><span class="dnt"><span class="dav">'+E(ini)+'</span><span class="dg"><small class="lb">Recent note</small><b>'+E(an.provider_name||'Your doctor')+'</b><small>'+E([an.provider_specialty||an.provider_profession,pretty(String(an.created_at).slice(0,10))].filter(Boolean).join('  |  '))+'</small></span></span><span class="dsn">'+E(String(an.note||'').slice(0,260))+'</span></button>':'<div class="dnotebox"><small class="lb">Recent note</small><span class="dsn">No notes from your doctors yet. When a doctor writes one, it shows up here.</span></div>')+
+    '<div class="dact"><button class="btn sm" data-go="share">Open Care Team</button><button class="btn s sm" data-go="share">Share link</button></div>'}
+  if(k==='appointments'){var up=upcoming().slice(0,3);return dHead('Appointments',dLink('See all','appts'),'<p class="dsub">Your booked visits and requests.</p>')+
+    (D.apps===undefined?'<p class="dsub">Loading...</p>':up.length?up.map(function(a){var d=pd(a.start_at),s=status(a);return '<button class="drow" data-go="appts"><span class="ddt"><small>'+MON[d.getUTCMonth()]+'</small><b>'+d.getUTCDate()+'</b></span><span class="dg"><b>'+E(a.doctor_name||'Your doctor')+'</b><small>'+E(a.doctor_specialty||'')+'</small><em class="w">'+E(fd(a.start_at)+', '+fm(a.start_at))+' - '+E(s[1])+'</em></span><span class="dch">&rsaquo;</span></button>'}).join(''):'<div class="dnotebox"><span class="dsn">No appointments yet. When you book through a doctor\'s link, it shows up here.</span></div>')}
+  if(k==='trends'){var names=[],seen={};(D.labs||[]).forEach(function(l){if(!seen[l.test_name]&&l.value!=null&&!isNaN(+l.value)){seen[l.test_name]=1;names.push(l.test_name)}});names.sort();
+    var sel=D.ht&&names.indexOf(D.ht)>=0?D.ht:(names.indexOf('LDL Cholesterol')>=0?'LDL Cholesterol':names[0]),data=[],sd={};
+    if(sel)(D.labs||[]).filter(function(l){return l.test_name===sel&&l.value!=null}).sort(function(a,b){return String(a.record_date).localeCompare(String(b.record_date))}).forEach(function(l){if(!sd[l.record_date]){sd[l.record_date]=1;var p=/^(\d{4})-(\d{2})/.exec(l.record_date||'');data.push({label:p?MON[+p[2]-1]+" '"+p[1].slice(2):'',value:+l.value})}});
+    return dHead('Trends',names.length?'<select id="htest" aria-label="Test">'+names.map(function(n){return '<option'+(n===sel?' selected':'')+'>'+E(n)+'</option>'}).join('')+'</select>':'')+
+     (D.labs===undefined?'<p class="dsub">Loading...</p>':names.length?dLine(data,'#5C7340'):'<div class="dempty">No lab values yet. Add results under Medical records.</div>')+'<button class="dk" data-go="trends" style="margin-top:8px">View full trends &rarr;</button>'}
+  if(k==='foods')return dHead('Foods',dLink('+ Add Meal Log','life'),'<p class="dsub">'+(per==='daily'?E(dLabel(dDate())):per==='weekly'?'This week':'This year')+' &middot; Quality breakdown</p>')+(R?dRing(R.food):'<p class="dsub">Loading...</p>');
+  if(k==='supplements'){var dow=new Date(Date.now()+PH).getUTCDay(),ms=(D.meds||[]).filter(function(m){return m.active!==false&&(m.frequency==='daily'||m.frequency==null||(m.days_of_week||[]).indexOf(dow)>=0)}).sort(function(a,b){return String(a.reminder_time||'').localeCompare(String(b.reminder_time||''))}),
+      tk={};(D.checks||[]).forEach(function(c){tk[c.supplement_id]=1});
+    var kr=(D.kids||[]).map(function(c){var rows=[];(D.kmeds||[]).filter(function(m){return m.kid_id===c.id&&m.active!==false&&dkSched(m)}).forEach(function(m){var t2=dkTaken(m.id);dkSlots(m).forEach(function(s){rows.push('<button class="dsup" data-a="ktake" data-id="'+E(m.id)+'" data-s="'+E(s.key)+'" role="checkbox" aria-checked="'+(t2[s.key]?'true':'false')+'"><span class="dg"><b>'+E(m.name)+'</b><small>'+E(s.label)+(m.dosage?'  |  '+E(m.dosage):'')+(m.kind==='supplement'?'  |  Supplement':'')+'</small></span><i class="ck'+(t2[s.key]?' on':'')+'"></i></button>')})});
+      return rows.length?'<div class="dkid">'+E(c.name)+'</div>'+rows.join(''):''}).join('');
+    return dHead('Supplements &amp; Medicine',dLink('Manage','meds'))+(D.meds===undefined?'<p class="dsub">Loading...</p>':(!ms.length&&!kr)?'<button class="dnotebox" data-go="meds"><span class="dsn">No supplements yet. Click Manage to add your daily list.</span></button>':ms.map(function(m){return '<button class="dsup" data-a="dtake" data-id="'+E(m.id)+'" role="checkbox" aria-checked="'+(tk[m.id]?'true':'false')+'"><span class="dg"><b>'+E(m.name)+'</b><small>'+E(d12(m.reminder_time))+(m.meal_relation==='before_meal'?'  &middot;  Before meal':m.meal_relation==='after_meal'?'  &middot;  After meal':'')+'</small></span><i class="ck'+(tk[m.id]?' on':'')+'"></i></button>'}).join('')+kr)}
+  if(k==='activity')return dHead('Activity',dLink('+ Log Activity','life'))+(R?dBars(R.act):'<p class="dsub">Loading...</p>');
+  if(k==='sleep'){var sd2=R?R.sleep.map(function(r){return {label:dWk(r.log_date),value:+r.hours_slept}}):null;return dHead('Sleep',dLink('+ Add Sleep Log','life'),'<div class="dlegend"><i></i>Duration (hours)</div>')+(sd2?dLine(sd2,'#7B4B94'):'<p class="dsub">Loading...</p>')}
+  return ''}
 function vHome(){
-  var up=upcoming()[0],f=(D.intake&&D.intake.full_name||'').split(' ')[0],t=today();
-  var labs=(D.labs||[]),meds=(D.meds||[]).filter(function(m){return m.active!==false}),al=(D.food||[]).length+(D.medal||[]).length,
-      lg=D.day||{food:[],sleep:[],act:[]};
-  var tile=function(s,k,v,sub){var c=CL[s];return '<button class="tile" data-go="'+s+'" style="--c:'+c[0]+';--t:'+c[1]+';--b:'+c[2]+'"><span class="ic">'+ico(s)+'</span><small>'+k+'</small><b>'+v+'</b><span>'+sub+'</span></button>'};
-  return '<h1>'+(f?'Hello, '+E(f):'Welcome')+'</h1><p class="intro">Your Bridgette account on the web. Everything here belongs to you, and you decide what a doctor can see.</p>'+
-  (up?'<h2>Next appointment</h2>'+apptCard(up):'')+
-  '<h2>Your health at a glance</h2><div class="grid">'+
-  tile('appts','Appointments',(D.apps||[]).length,upcoming().length+' upcoming')+
-  tile('records','Medical records',(D.recs||[]).length,'files and lab results')+
-  tile('trends','Lab trends',new Set(labs.map(function(l){return l.test_name})).size,'tests tracked')+
-  tile('life','Today',lg.food.length+' meals',lg.sleep.length?lg.sleep[0].hours_slept+' h sleep logged':'No sleep logged')+
-  tile('allergy','Allergies',al,al?'listed':'None listed yet')+
-  tile('meds','Medicines',meds.length,'active')+
-  tile('vax','Vaccines',(D.vax||[]).length,'recorded')+
-  tile('share','Share link',(D.links||[]).filter(function(l){return l.is_active&&(!l.expires_at||new Date(l.expires_at)>new Date())}).length,'active')+
-  '</div>'}
+  var f=(D.intake&&D.intake.full_name||'').split(' ')[0],per=D.per||'daily',pend=(D.notes||[]).filter(function(n){return n.status==='pending'}),t=today(),
+   cgl={elevated:'Can help log',representative:'Full representative'};
+  var top='<div class="dtop"><h1>'+(f?'Hello, '+E(f):'Welcome')+'</h1><div class="dtr"><button class="bell" data-go="notes" aria-label="Notifications">'+ico('notes')+(pend.length?'<span class="bd">'+pend.length+'</span>':'')+'</button><button class="av" data-go="prof" aria-label="Health profile">'+E((f||EMAIL||'B').charAt(0).toUpperCase())+'</button></div></div>';
+  var ctl='<div class="dctl"><div class="seg" role="group" aria-label="Period">'+['daily','weekly','annual'].map(function(p){return '<button class="'+(per===p?'on':'')+'" data-a="dper" data-id="'+p+'">'+p.charAt(0).toUpperCase()+p.slice(1)+'</button>'}).join('')+'</div>'+
+   (per==='daily'?'<div class="ddp"><button data-a="dday" data-d="-1" aria-label="Previous day">&lsaquo;</button><b>'+E(dLabel(dDate()))+'</b><button data-a="dday" data-d="1" aria-label="Next day"'+(dDate()>=t?' disabled':'')+'>&rsaquo;</button></div>':'<span class="dsp"></span>')+
+   '<button class="btn s sm" data-a="dedit">'+(D.edit?'Done':'Edit')+'</button></div>'+(D.edit?'<div class="dhint">Use Earlier and Later to move a card, and the size buttons to resize it. Your order also shows on the phone app. Click Done when finished.</div>':'');
+  var inv=(D.cginv||[]).map(function(i){return '<div class="dalert"><b>Caregiver invitation</b><p>'+E(i.patient_email)+' invited you to help manage their health as <b>'+E(cgl[i.tier]||'View only')+'</b>.'+(i.can_chat_providers?' You will also be able to message their doctors.':'')+'</p><div class="bar"><button class="btn s sm" data-a="cgdec" data-id="'+E(i.link_id)+'">Decline</button><button class="btn sm" data-a="cgacc" data-id="'+E(i.link_id)+'">Accept</button></div></div>'}).join('');
+  var nn=pend.map(function(n){return '<div class="dalert"><b>'+E(n.provider_name||'A doctor')+' left you a note</b><p>'+(n.title?E(n.title)+'. ':'')+'It is not in your Care Team yet. Review it to decide.</p><div class="bar"><button class="btn sm" data-go="notes">Review note</button></div></div>'}).join('');
+  return top+ctl+inv+nn+'<div class="dgrid">'+dOrder().map(function(k){return dCard(k,dBody(k))}).join('')+'</div>'}
 function vAppts(){
   if(D.apps===undefined)return '<div class="none">Loading your appointments...</div>';
   var up=upcoming(),rest=D.apps.filter(function(a){return up.indexOf(a)<0});
@@ -311,7 +420,7 @@ function draw(){
   if(!$('main'))shell();tabs();
   $('who').textContent=EMAIL;
   document.querySelectorAll('.nv').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===SEC)});
-  var y=window.scrollY;$('main').style.setProperty('--c',CL[SEC][0]);$('main').innerHTML=early()+(SEC==='home'?'<div class="hero">'+VIEWS[SEC]().replace('</p>','</p></div>'):VIEWS[SEC]());window.scrollTo(0,y);
+  var y=window.scrollY;$('main').style.setProperty('--c',CL[SEC][0]);$('main').className='main'+(SEC==='home'?' wide':'');$('main').innerHTML=early()+VIEWS[SEC]();window.scrollTo(0,y);
 }
 function go(s){SEC=s;MSG='';D.kid=null;D.medEdit=null;D.newlink=null;draw();window.scrollTo(0,0);if(s==='life')loadDay()}
 
@@ -327,7 +436,7 @@ function start(){
   D={};draw();
   safe(rpc('my_appointments'),'apps',[]);
   safe(rpc('my_intake'),'intake',{source:'none'},function(i){if(i&&i.email)EMAIL=i.email});
-  token().then(function(){return rest('POST','profiles?on_conflict=id',{id:u,email:EMAIL||undefined},'resolution=ignore-duplicates,return=minimal')}).catch(function(){}).then(loadProfileSettings);
+  token().then(function(){return rest('POST','profiles?on_conflict=id',{id:u,email:EMAIL||undefined},'resolution=ignore-duplicates,return=minimal')}).catch(function(){}).then(loadProfileSettings).then(loadDashPrefs);
   safe(GET('medical_records?select=*&patient_id=eq.'+u+'&order=record_date.desc.nullslast,created_at.desc'),'recs',[]);
   safe(GET('lab_values?select=*&patient_id=eq.'+u+'&order=record_date.asc'),'labs',[]);
   safe(GET('supplements?select=*&patient_id=eq.'+u+'&active=eq.true&order=created_at.asc'),'meds',[]);
@@ -338,7 +447,9 @@ function start(){
   safe(GET('kids?select=*&parent_id=eq.'+u+'&order=created_at.asc'),'kids',[]);
   safe(GET('kid_vaccinations?select=*&parent_id=eq.'+u),'kvax',[]);
   safe(GET('kid_meds?select=*&parent_id=eq.'+u+'&order=created_at.asc'),'kmeds',[]);
-  loadDay();
+  safe(GET('kid_med_logs?select=*&parent_id=eq.'+u+'&log_date=eq.'+today()),'klogs',[]);
+  safe(rpc('get_my_caregiver_invites'),'cginv',[]);
+  loadDay();loadDash();
 }
 function reload(k,p){return safe(p,k,[])}
 
@@ -413,7 +524,19 @@ document.addEventListener('click',function(e){
   else if(a==='revoke'){if(!confirm('Turn this link off? The doctor will no longer be able to open it.'))return;UPD('share_links',id,{is_active:false}).then(function(){return reload('links',GET('share_links?select=*&patient_id=eq.'+u+'&order=created_at.desc'))}).catch(function(x){fail(x)})}
   else if(a==='accnote')noteDecide(id,true);else if(a==='decnote')noteDecide(id,false);
 });
-document.addEventListener('change',function(e){var t=e.target;
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),id=b.getAttribute('data-id'),dd=+b.getAttribute('data-d')||0,u=uid();
+  if(a==='dper'){D.per=id;D.rng=D.dd=undefined;draw();loadDash()}
+  else if(a==='dday'){var nd=dShift(dd);if(nd>today())return;D.hd=nd;D.rng=D.dd=undefined;draw();loadDash()}
+  else if(a==='dedit'){D.edit=!D.edit;draw()}
+  else if(a==='dtake'){var was=(D.checks||[]).filter(function(c){return c.supplement_id===id})[0];
+    (was?DEL('supplement_checkins',was.id):INS('supplement_checkins',{supplement_id:id,patient_id:u,log_date:today()})).then(function(){return GET('supplement_checkins?select=id,supplement_id&patient_id=eq.'+u+'&log_date=eq.'+today())}).then(function(r){D.checks=r||[];draw()}).catch(function(x){if(!fail(x))alert('Could not save. Try again.')})}
+  else if(a==='dmv'){var o=dOrder(),i=o.indexOf(id),j=i+dd;if(i<0||j<0||j>=o.length)return;o.splice(i,1);o.splice(j,0,id);D.order=o;draw();UPD('profiles',u,{dashboard_order:o}).catch(function(x){fail(x)})}
+  else if(a==='dsz'){var w=Object.assign({},D.wsz||{});w[id]=b.getAttribute('data-s');D.wsz=w;draw();saveSetting('web_card_sizes',w).catch(function(x){fail(x)})}
+  else if(a==='ktake'){var slot=b.getAttribute('data-s'),m=(D.kmeds||[]).filter(function(x){return x.id===id})[0];if(!m)return;var ex=(D.klogs||[]).filter(function(l){return l.med_id===id&&l.slot===slot})[0];
+    (ex?DEL('kid_med_logs',ex.id):INS('kid_med_logs',{kid_id:m.kid_id,med_id:m.id,parent_id:u,med_name:m.name,kind:m.kind,slot:slot,log_date:today()})).then(function(){return GET('kid_med_logs?select=*&parent_id=eq.'+u+'&log_date=eq.'+today())}).then(function(r){D.klogs=r||[];draw()}).catch(function(x){if(!fail(x))alert('Could not save. Try again.')})}
+  else if(a==='cgacc'||a==='cgdec'){rpc(a==='cgacc'?'accept_caregiver_invite':'decline_caregiver_invite',{p_link_id:id}).then(function(){D.cginv=(D.cginv||[]).filter(function(i){return i.link_id!==id});draw()}).catch(function(x){if(!fail(x))alert('Could not update the invitation. Try again.')})}
+});
+document.addEventListener('change',function(e){if(e.target.id==='htest'){D.ht=e.target.value;draw();return}var t=e.target;
   if(t.id==='ldate'){D.date=t.value||today();D.day=null;draw();loadDay()}
   if(t.getAttribute&&t.getAttribute('data-a')==='take'){var id=t.getAttribute('data-id'),u=uid(),was=(D.checks||[]).filter(function(c){return c.supplement_id===id})[0];
     (was?DEL('supplement_checkins',was.id):INS('supplement_checkins',{supplement_id:id,patient_id:u,log_date:today()})).then(function(){return reload('checks',GET('supplement_checkins?select=id,supplement_id&patient_id=eq.'+u+'&log_date=eq.'+today()))}).catch(function(x){fail(x)})}});
