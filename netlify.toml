@@ -53,3 +53,9 @@
   to = "/provider-test/index.html"
   status = 200
   force = true
+
+# Doctor booking pages: /book/<provider code> on bridgette.com.ph (and provider.bridgette.com.ph).
+[[redirects]]
+  from = "/book/*"
+  to = "/book/index.html"
+  status = 200

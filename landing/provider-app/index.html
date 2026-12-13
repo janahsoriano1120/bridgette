@@ -499,6 +499,25 @@ body{font-size:16px}
 .wnm{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px;margin-bottom:8px}
 .wnr{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .wnerr{color:#B5451B;font-size:13.5px;margin-top:10px}
+.pk{background:#F9D6E1;color:#7A1E45}
+.calbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#F4EFE3;border-radius:999px;padding:3px}.seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;color:inherit}.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.calnav{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.callbl{font-size:16px;margin:0 6px}
+.calleg{margin-left:auto;font-size:13px;color:var(--mu);display:flex;gap:6px;align-items:center}.lg{width:12px;height:12px;border-radius:4px;display:inline-block;margin-left:8px}.lg.p{background:#F2A9C0}.lg.a{background:#9CC184}
+.cscroll{overflow-x:auto}.cgrid{width:100%}
+.chead{display:grid;grid-template-columns:52px repeat(var(--n,7),1fr)}
+.cgrid .chead{display:flex}.cgrid .chead .cgut{flex:none;width:52px}.chd{flex:1;border:0;background:transparent;padding:6px 0;font:inherit;cursor:pointer;color:inherit;text-align:center}.chd small{display:block;color:var(--mu);font-size:12px}.chd b{font-size:17px}.chd.place{cursor:default;padding:8px 4px}.chd.place b{font-size:14.5px}.chd.td b{background:var(--t);color:#fff;border-radius:999px;padding:1px 9px}
+.cbody{display:flex}.cbody .cgut{flex:none;width:52px}.chr{position:relative;font-size:11px;color:var(--mu)}.chr span{position:absolute;top:-7px;right:8px}
+.cdays{flex:1;display:grid;border-left:1px solid #EDE6D6;background-image:repeating-linear-gradient(to bottom,#EDE6D6 0,#EDE6D6 1px,transparent 1px,transparent 64px)}
+.ccol{position:relative;border-right:1px solid #EDE6D6}
+.cwh{position:absolute;left:0;right:0;background:rgba(250,246,234,.9);z-index:0}
+.cnow{position:absolute;left:0;right:0;height:2px;background:#D6457A;z-index:3}
+.cev{position:absolute;z-index:2;border:0;border-left:4px solid;border-radius:8px;padding:3px 6px;text-align:left;font:inherit;font-size:12.5px;line-height:1.25;cursor:pointer;overflow:hidden}.cev small{display:block;font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cev.p,.mev.p{background:#F9D6E1;border-color:#D6457A;color:#7A1E45}.cev.a,.mev.a{background:#D8EACB;border-color:#5C7340;color:#2F4A1E}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);border-left:1px solid #EDE6D6;border-top:1px solid #EDE6D6}.mh{padding:6px;font-size:12px;color:var(--mu);font-weight:700;border-right:1px solid #EDE6D6;border-bottom:1px solid #EDE6D6}
+.mc{min-height:92px;padding:4px;border-right:1px solid #EDE6D6;border-bottom:1px solid #EDE6D6;cursor:pointer}.mc.out{background:#FBF8F1;color:#A89F8A}.mn{font-size:12.5px;font-weight:700;margin-bottom:2px}.mc.td .mn{background:var(--t);color:#fff;display:inline-block;border-radius:999px;padding:0 7px}
+.mev{display:block;width:100%;border:0;border-left:3px solid;border-radius:5px;padding:1px 5px;margin-bottom:2px;text-align:left;font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mmore{font-size:11px;color:var(--mu)}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.ltab{border:1px solid #E3DCCB;background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:inherit}.ltab.on{background:var(--t);color:#fff;border-color:var(--t)}
 .wntoast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2B3226;color:#fff;padding:12px 18px;border-radius:14px;z-index:95;font-size:14px;max-width:92vw}
 @media(max-width:600px){.wnm{grid-template-columns:1fr 1fr}.wnm input:first-child{grid-column:1/3}}
 </style></head><body>
@@ -631,7 +650,7 @@ const opt=(arr,v,f)=>arr.map(x=>`<option value="${x}" ${x==v?'selected':''}>${f?
 function slots(){const c=S.sch;const d=c.days.find(x=>x.on&&x.r.length);if(!d)return [];const out=[];d.r.forEach(r=>{for(let t=r[0];t+c.len<=r[1];t+=c.len+c.buf)out.push(fm(t))});return out}
 function schedule(){const c=S.sch,sl=slots(),d1=c.days.find(x=>x.on);
  return `<div class="c" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:24px">Availability</h1><div class="sub">Set the hours you see patients. Changes apply to new requests only.</div></div><div style="display:flex;gap:10px;align-items:center">${c.saved?'<span class="sent">Saved</span>':'<span class="sub">Unsaved changes</span>'}<button class="btn" data-sch-save="1" ${c.saved?'disabled':''}>Save changes</button></div></div>
-<div class="r3"><div class="c"><div class="ch"><div><h3>Weekly hours</h3><div class="sub">Times are Philippine time. Add a second range for a break.</div></div><button class="btn o sm" data-copy="1">Copy Monday to all</button></div>
+${bookCard(c)}<div class="r3"><div class="c"><div class="ch"><div><h3>Weekly hours</h3><div class="sub">Times are Philippine time. Add a second range for a break.</div></div><button class="btn o sm" data-copy="1">Copy Monday to all</button></div>${locTabs(c)}
 ${c.days.map((x,i)=>`<div class="dayr"><b>${x.d}</b><label class="sw"><input type="checkbox" data-sd-on="${i}" ${x.on?'checked':''} aria-label="${x.d} available"><i></i></label><div class="rngs">${x.on?x.r.map((r,j)=>`<div class="rg2"><select class="sel" data-sd-t="${i},${j},0" aria-label="Start">${opt(TO,r[0],fm)}</select><span class="t">to</span><select class="sel" data-sd-t="${i},${j},1" aria-label="End">${opt(TO,r[1],fm)}</select>${x.r.length>1?`<button class="xb" data-sd-rm="${i},${j}" aria-label="Remove">x</button>`:''}</div>`).join('')+`<div><button class="btn o sm" data-sd-add="${i}">Add hours</button></div>`:'<span class="sub" style="padding-top:3px">Unavailable</span>'}</div></div>`).join('')}</div>
 <div style="display:grid;gap:14px;align-content:start"><div class="c"><h3 style="margin-bottom:4px">Appointments</h3>
 <div class="setr"><span>Visit length</span><select class="sel" data-ss="len">${opt([15,20,30,45,60],c.len,x=>x+' min')}</select></div>
@@ -639,16 +658,13 @@ ${c.days.map((x,i)=>`<div class="dayr"><b>${x.d}</b><label class="sw"><input typ
 <div class="setr"><span>Minimum notice<small>How soon before a visit patients can book</small></span><select class="sel" data-ss="notice">${opt([2,12,24,48],c.notice,x=>x+' hours')}</select></div>
 <div class="setr"><span>Booking window<small>How far ahead patients can book</small></span><select class="sel" data-ss="win">${opt([14,30,60,90],c.win,x=>x+' days')}</select></div></div>
 <div class="c"><h3 style="margin-bottom:4px">Requests</h3>
-<div class="setr"><span>Review each request<small>${c.auto?'Requests are accepted automatically':'You accept or decline each paid request'}</small></span><label class="sw"><input type="checkbox" data-sauto="1" ${!c.auto?'checked':''} aria-label="Review each request"><i></i></label></div>
-<div class="setr"><span>Time to respond<small>After this, the patient is refunded automatically</small></span><select class="sel" data-ss="acc">${opt([6,12,24],c.acc,x=>x+' hours')}</select></div></div>
-<div class="c"><h3 style="margin-bottom:4px">How you see patients</h3>
-<div class="setr"><span>Video call, with your own link</span><label class="sw"><input type="checkbox" data-st="video" ${c.types.video?'checked':''}><i></i></label></div>${c.types.video?`<input class="fld" data-slink="1" value="${c.link}" aria-label="Video link" style="margin:6px 0 4px">`:''}
-<div class="setr"><span>Chat in Bridgette</span><label class="sw"><input type="checkbox" data-st="chat" ${c.types.chat?'checked':''}><i></i></label></div>
-<div class="setr"><span>In clinic</span><label class="sw"><input type="checkbox" data-st="clinic" ${c.types.clinic?'checked':''}><i></i></label></div></div></div></div>
+<div class="setr"><span>Review each request<small>${c.auto?'Requests are accepted automatically':'You accept or decline each request'}</small></span><label class="sw"><input type="checkbox" data-sauto="1" ${!c.auto?'checked':''} aria-label="Review each request"><i></i></label></div></div>
+<div class="c"><h3 style="margin-bottom:4px">Consultation fee</h3><div class="setr"><span>Your fee in pesos<small>Shown on your booking page. Paid directly to you. Bridgette does not collect payment.</small></span><input class="fld" type="number" min="0" step="50" data-sfee="1" value="${c.fee||''}" placeholder="e.g. 800" aria-label="Consultation fee in pesos" style="width:120px"></div><input class="fld" data-sfeen="1" value="${bkE(c.feeNote||'')}" placeholder="Fee note (optional), e.g. Follow-ups are free within 7 days" maxlength="160" aria-label="Fee note" style="margin-top:8px"></div>
+${whereCard(c)}</div></div>
 <div class="r21"><div class="c"><div class="ch"><div><h3>Time off</h3><div class="sub">Patients cannot book these dates.</div></div></div>${c.off.length?c.off.map((o,i)=>`<div class="row"><div class="g"><b>${o.d}</b><br><span class="sub">${o.why||'No reason added'}</span></div><button class="btn o sm" data-off-rm="${i}">Remove</button></div>`).join(''):'<div class="sub">No time off added yet.</div>'}
 <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input type="date" class="fld" id="offd" style="width:auto" aria-label="Date"><input class="fld" id="offw" placeholder="Reason (optional)" style="flex:1;min-width:120px" aria-label="Reason"><button class="btn sm" data-off-add="1">Block date</button></div></div>
 <div class="c"><h3 style="margin-bottom:4px">What patients see</h3><div class="sub" style="margin-bottom:8px">${d1?`Open times on ${d1.d}, ${c.len} min visits`:'No open days yet'}</div>${sl.length?sl.map(x=>`<span class="slot">${x}</span>`).join(''):'<div class="sub">Turn on a day to show times.</div>'}
-<div class="sub" style="margin-top:12px">Booking from the Bridgette app opens in the next phase. Your hours are saved now, so they are ready when it does.</div></div></div></div>`}
+<div class="sub" style="margin-top:12px">This is what a patient sees on your booking page.</div></div></div></div>`}
 V.schedule=schedule;
 const _render=render;
 render=function(){_render();const c=S.sch;const ch=()=>{c.saved=false;render()};
@@ -987,7 +1003,7 @@ if(!document.getElementById('srch-ic')){I.search='M11 18a7 7 0 1 0 0-14 7 7 0 0 
 document.querySelector('.srch').innerHTML=ic('search',18)+'<input id="gs" type="search" placeholder="Search patients by name" aria-label="Search patients">';
 const GRP3={doc:[['General',['overview','patients','messages']],['Care tools',['cbv','triggers','scribe']],['Other',['practice','settings']]],adm:[['General',['a_over','a_seats','a_team','a_onb']]]};
 nav=function(){const M={};NAVD.concat(NAVA).forEach(x=>{if(x.length>1)M[x[0]]=x});
- const on=k=>S.v===k||(S.v==='patient'&&k==='patients')||(S.v==='schedule'&&k==='overview');
+ const on=k=>S.v===k||(S.v==='patient'&&k==='patients');
  $('#nav').innerHTML=`<div class="brand"><img class="logo" alt="Bridgette" src="${LOGO3}"></div>`+GRP3[S.role].map(g=>`<div class="rsec">${g[0]}</div>`+g[1].map(k=>{const x=M[k];return `<button class="rb ${on(k)?'on':''}" data-v="${k}">${ic(x[2],20)}<span>${x[1]}</span>${x[3]&&x[3]!=='Add-on'?`<i class="rbd">${x[3]}</i>`:''}${x[3]==='Add-on'?'<em class="rad">Add-on</em>':''}</button>`}).join('')).join('')+(S.role==='adm'?`<button class="rb lock" title="Admins never see patient health data">${ic('lock',20)}<span>Patient records</span></button>`:'');
  document.querySelectorAll('.rb[data-v]').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;render()});
  $('#ttl').textContent=TT[S.v]||'';$('#meav').textContent=S.role==='doc'?'RU':'MR';$('#men').textContent=S.role==='doc'?'Dr. Raymond':'Ms. Rivera';$('#mer').textContent=S.role==='doc'?'Physician':'Clinic admin';
@@ -1298,7 +1314,7 @@ function clearObj(o){Object.keys(o).forEach(k=>delete o[k]);}
 async function loadData(){
   const q=async(t,f)=>{try{const r=await f(sb.from(t));return r.data||[];}catch(_){return [];}};
   const me=(await sb.from('profiles').select('*').eq('id',ME.id).maybeSingle()).data||{};
-  ME.prc=me.prc_number||'';ME.name=me.full_name||'';ME.email=me.email||'';ME.code=me.user_code||'';ME.clinic=me.clinic||'';ME.specialty=me.specialty||'';ME.role=me.role;
+  ME.prc=me.prc_number||'';ME.name=me.full_name||'';ME.email=me.email||'';ME.code=me.user_code||'';ME.clinic=me.clinic||'';ME.specialty=me.specialty||'';ME.role=me.role;ME.more=me.additional_clinics||'';ME.tele=me.offers_telemedicine;
   const links=await q('provider_patients',t=>t.select('patient_id,created_at').eq('provider_id',ME.id).eq('is_active',true));
   const ids=links.map(l=>l.patient_id);
   P.length=0;clearObj(DATA);clearObj(ALG);
@@ -1500,17 +1516,247 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-addnote]')
 
 // ---------- schedule (availability) ----------
 async function loadSched(){
-  const c=S.sch;c.off=[];c.link='';c.saved=true;
+  const c=S.sch;c.off=[];c.link='';c.fee=0;c.feeNote='';c.exists=false;c.locs=null;c.sel=0;c.saved=true;
   const r=await sb.from('provider_schedule').select('settings').eq('provider_id',ME.id).maybeSingle();
-  const st=r.data&&r.data.settings;if(!st)return;
-  ['days','len','buf','notice','win','auto','acc','types','link','off'].forEach(k=>{if(st[k]!==undefined)c[k]=st[k];});
-  c.saved=true;
+  const st=r.data&&r.data.settings;if(!st){seedLocs(c);return;}
+  ['days','len','buf','notice','win','auto','acc','types','link','off','fee','feeNote','locs'].forEach(k=>{if(st[k]!==undefined)c[k]=st[k];});c.exists=true;
+  seedLocs(c);c.saved=true;
 }
 async function saveSched(){
-  const c=S.sch,o={};['days','len','buf','notice','win','auto','acc','types','link','off'].forEach(k=>{o[k]=c[k];});
+  const c=S.sch,o={};c.types={video:c.locs.some(l=>l.tele)?1:0,chat:0,clinic:c.locs.some(l=>!l.tele)?1:0};c.days=c.locs[c.sel||0].days;['days','len','buf','notice','win','auto','acc','types','link','off','fee','feeNote','locs'].forEach(k=>{o[k]=c[k];});o.days=c.locs[0].days;
   const r=await sb.from('provider_schedule').upsert({provider_id:ME.id,settings:o,updated_at:new Date().toISOString()});
   if(r.error){wnToast(/relation|does not exist|schema cache/i.test(r.error.message)?'Saving hours is not switched on yet. The Bridgette team needs to finish setup.':'Could not save: '+r.error.message);return;}
-  c.saved=true;window.render();wnToast('Your hours are saved.');
+  c.saved=true;c.exists=true;window.render();wnToast('Your hours are saved. Your booking link is live.');
+}
+
+
+
+// ---------- places (telemedicine and clinics) ----------
+const cloneD=d=>JSON.parse(JSON.stringify(d));
+function seedLocs(c){
+  if(Array.isArray(c.locs)&&c.locs.length){c.locs.forEach(l=>{if(!l.days)l.days=cloneD(c.days);});c.sel=0;c.days=c.locs[0].days;return;}
+  const L=[];
+  if(ME.tele===true)L.push({id:'tele',name:'Telemedicine',tele:true,days:cloneD(c.days)});
+  const names=[ME.clinic].concat(String(ME.more||'').split(/[\n;,]+/)).map(x=>(x||'').trim()).filter(Boolean);
+  names.forEach((n,i)=>L.push({id:'c'+(i+1),name:n.slice(0,60),tele:false,days:cloneD(c.days)}));
+  if(!L.length)L.push({id:'c1',name:'Clinic',tele:false,days:cloneD(c.days)});
+  c.locs=L;c.sel=0;c.days=L[0].days;
+}
+function locTabs(c){
+  if(!c.locs||c.locs.length<2)return '';
+  return `<div class="ltabs" role="tablist" aria-label="Hours for">${c.locs.map((l,i)=>`<button type="button" class="ltab ${i===(c.sel||0)?'on':''}" data-loc-tab="${i}">${bkE(l.name)}</button>`).join('')}</div><div class="sub" style="margin:0 0 6px">Editing hours for <b>${bkE(c.locs[c.sel||0].name)}</b></div>`;
+}
+function whereCard(c){
+  const hasTele=c.locs.some(l=>l.tele);
+  return `<div class="c"><h3 style="margin-bottom:4px">Where you see patients</h3><div class="sub" style="margin-bottom:8px">Each place has its own weekly hours. Two clinic visits cannot overlap. A telemedicine visit can overlap a clinic visit.</div>
+${c.locs.map((l,i)=>`<div class="setr"><input class="fld" data-loc-name="${i}" value="${bkE(l.name)}" maxlength="60" aria-label="Place name" style="flex:1;min-width:0"><span class="pill ${l.tele?'pb':'pn'}">${l.tele?'Online':'In clinic'}</span><button type="button" class="btn o sm" data-loc-rm="${i}">Remove</button></div>`).join('')}
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input class="fld" id="newLoc" placeholder="Add a clinic, e.g. Clinic B" maxlength="60" aria-label="New clinic name" style="flex:1;min-width:140px"><button type="button" class="btn sm" data-loc-add="1">Add clinic</button></div>
+${hasTele?`<div class="setr" style="margin-top:8px"><span>Video call link<small>Sent to patients you accept</small></span></div><input class="fld" data-slink="1" value="${bkE(c.link||'')}" placeholder="https://meet.google.com/..." aria-label="Video link">`:`<button type="button" class="btn o sm" data-loc-tele="1" style="margin-top:10px">Add telemedicine</button>`}</div>`;
+}
+window.locTabs=locTabs;window.whereCard=whereCard;
+
+// ---------- booking: link, fee, requests ----------
+const BOOK_BASE='https://bridgette.com.ph/book/';
+function bookCard(c){
+  if(!ME.code)return '';
+  const url=BOOK_BASE+ME.code;
+  return `<div class="c" style="margin-bottom:14px"><div class="ch"><div><h3>Your booking link</h3><div class="sub">Share it with patients. They pick a time and fill an intake form. You accept or decline each request.</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="fld" readonly value="${E(url)}" id="bkUrl" aria-label="Booking link" style="flex:1;min-width:220px"><button class="btn sm" data-bk-copy="1">Copy link</button><a class="btn o sm" href="${E(url)}" target="_blank" rel="noopener">Preview</a></div>${c.exists?'':'<div class="sub" style="margin-top:8px">Save your hours first. Patients see open times only after you save.</div>'}</div>
+<div class="c" style="margin-bottom:14px"><div class="ch"><div><h3>Google Calendar</h3><div class="sub">When you accept a request, an Add to Google Calendar button puts the visit on your calendar and invites the patient. Automatic two-way sync is coming.</div></div></div></div>`;
+}
+window.bookCard=bookCard;window.bkE=E;
+function schBind(){
+  const c=S.sch;
+  document.querySelectorAll('[data-loc-tab]').forEach(e=>e.onclick=()=>{c.sel=+e.dataset.locTab;c.days=c.locs[c.sel].days;window.render();});
+  document.querySelectorAll('[data-loc-name]').forEach(e=>e.onchange=()=>{const v=e.value.trim();if(v){c.locs[+e.dataset.locName].name=v.slice(0,60);c.saved=false;}window.render();});
+  document.querySelectorAll('[data-loc-rm]').forEach(e=>e.onclick=()=>{if(c.locs.length<=1){wnToast('Keep at least one place.');return;}c.locs.splice(+e.dataset.locRm,1);c.sel=0;c.days=c.locs[0].days;c.saved=false;window.render();});
+  document.querySelectorAll('[data-loc-add]').forEach(e=>e.onclick=()=>{const i=document.getElementById('newLoc'),v=(i&&i.value||'').trim();if(!v){wnToast('Type the clinic name first.');return;}if(c.locs.length>=8){wnToast('That is the most places you can add.');return;}c.locs.push({id:'c'+Date.now().toString(36),name:v.slice(0,60),tele:false,days:cloneD(c.locs[c.sel||0].days)});c.sel=c.locs.length-1;c.days=c.locs[c.sel].days;c.saved=false;window.render();});
+  document.querySelectorAll('[data-loc-tele]').forEach(e=>e.onclick=()=>{c.locs.unshift({id:'tele',name:'Telemedicine',tele:true,days:cloneD(c.locs[c.sel||0].days)});c.sel=0;c.days=c.locs[0].days;c.saved=false;window.render();});
+  document.querySelectorAll('[data-bk-copy]').forEach(e=>e.onclick=()=>{const u=BOOK_BASE+ME.code;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{e.textContent='Copied';setTimeout(()=>e.textContent='Copy link',1800)}).catch(()=>{const i=document.getElementById('bkUrl');if(i){i.select();}wnToast('Select the link and copy it.')})});
+  document.querySelectorAll('[data-sfee]').forEach(e=>e.onchange=()=>{c.fee=Math.max(0,Math.floor(+e.value||0));c.saved=false;window.render();});
+  document.querySelectorAll('[data-sfeen]').forEach(e=>e.onchange=()=>{c.feeNote=e.value.trim();c.saved=false;window.render();});
+}
+const BK={rows:[],loaded:false,err:'',open:null};
+async function loadBk(){
+  const r=await sb.from('booking_requests').select('*').eq('provider_id',ME.id).order('start_at',{ascending:true});
+  if(r.error){BK.err=r.error.message;BK.rows=[];}else{BK.err='';BK.rows=r.data||[];}
+  BK.loaded=true;bkBadge();
+}
+function bkBadge(){const n=BK.rows.filter(x=>x.status==='pending'&&new Date(x.end_at)>new Date()).length;NAVD.forEach(x=>{if(x[0]==='requests')x[3]=n?String(n):'';});}
+function install2(){setInterval(async()=>{try{await loadBk();}catch(_){return;}if(document.getElementById('wnb')){}else if(S.v==='requests'||S.v==='calendar')bkRefresh();else if(window.nav)window.nav();},30000);}
+const phT=t=>new Date(t).toLocaleString('en-US',{timeZone:'Asia/Manila',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function gcalUrl(b){
+  const f=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const loc=isTele(b)?(S.sch.link||''):(b.location_name||ME.clinic||'');
+  const det='Bridgette consultation\nPatient: '+b.patient_name+'\nEmail: '+b.patient_email+(b.patient_phone?'\nPhone: '+b.patient_phone:'')+(b.visit_type?'\nType: '+b.visit_type:'');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Consultation: '+b.patient_name)+'&dates='+f(b.start_at)+'/'+f(b.end_at)+'&details='+encodeURIComponent(det)+(loc?'&location='+encodeURIComponent(loc):'')+'&add='+encodeURIComponent(b.patient_email);
+}
+function bkMsg(b){
+  const first=(b.patient_name||'').split(' ')[0]||'there',nm=wnName(),c=S.sch;
+  const how=isTele(b)?(c.link?'Video call: '+c.link:'Video call (I will send the link)'):'In clinic'+((b.location_name||ME.clinic)?': '+(b.location_name||ME.clinic):'');
+  return 'Hello '+first+',\n\nYour consultation with '+nm+' is confirmed.\n\nWhen: '+phT(b.start_at)+' (Philippine time)\nHow: '+how+(c.fee>0?'\nFee: '+String.fromCharCode(8369)+Number(c.fee).toLocaleString('en-PH')+', paid directly to me':'')+'\n\nI use Bridgette to keep my patients\' records in one place. You can create a free account to see your appointment, track your labs and daily logs, and share them with me with your consent:\nhttps://bridgette.com.ph/?ref='+encodeURIComponent(ME.code||'')+'#waitlist\n\n'+nm;
+}
+function bkDecl(b){
+  const first=(b.patient_name||'').split(' ')[0]||'there',nm=wnName();
+  return 'Hello '+first+',\n\nThank you for your request. I cannot take '+phT(b.start_at)+' (Philippine time). Please pick another time here:\n'+BOOK_BASE+(ME.code||'')+'\n\n'+nm;
+}
+const isTele=b=>b.is_tele===true||b.visit_type==='Video call';
+const bkWhere=b=>b.location_name||(isTele(b)?'Video call':(b.visit_type||'Consultation'));
+function bkDetail(b){
+  const fld=(k,v)=>v?`<div style="margin:8px 0"><div class="sub" style="font-size:12.5px">${k}</div><div>${E(v)}</div></div>`:'';
+  return `${fld('Chief complaint',b.chief_complaint)}${fld('Symptoms',b.symptoms)}${fld('How long',b.duration)}${fld('Purpose',b.purpose)}${fld('Chronic conditions',b.chronic_conditions)}${fld('Medicines',b.medications)}${fld('Email',b.patient_email)}${fld('Mobile',b.patient_phone)}<div class="sub" style="margin-top:8px">Entered by the patient on your booking page. Only you can see this.</div>`;
+}
+function bkActs(b){
+  const st=b.status,past=new Date(b.end_at)<new Date();
+  if(st==='pending'&&!past)return `<button class="btn o sm" data-bk-no="${E(b.id)}">Decline</button><button class="btn sm" data-bk-yes="${E(b.id)}">Accept</button>`;
+  if(st==='accepted'&&!past)return `<a class="btn o sm" target="_blank" rel="noopener" href="${E(gcalUrl(b))}">Add to Google Calendar</a><a class="btn o sm" href="mailto:${E(b.patient_email)}?subject=${encodeURIComponent('Your consultation with '+wnName())}&body=${encodeURIComponent(bkMsg(b))}">Email patient</a><button class="btn o sm" data-bk-copymsg="${E(b.id)}">Copy message</button>`;
+  if(st==='declined')return `<a class="btn o sm" href="mailto:${E(b.patient_email)}?subject=${encodeURIComponent('Your consultation request')}&body=${encodeURIComponent(bkDecl(b))}">Email patient</a>`;
+  return '';
+}
+function bkPill(b){const past=new Date(b.end_at)<new Date();return b.status==='accepted'?'<span class="pill pg">Accepted</span>':b.status==='declined'?'<span class="pill po">Declined</span>':past?'<span class="pill po">Expired</span>':'<span class="pill pk">Needs your reply</span>';}
+function bkRow(b){
+  const open=BK.open===b.id;
+  const detail=open?`<div style="padding:4px 0 8px 46px">${bkDetail(b)}</div>`:'';
+  return `<div class="row" style="flex-wrap:wrap">${av(b.patient_name||'P',36)}<div class="g"><b>${E(b.patient_name)}</b> ${bkPill(b)}<br><span class="sub">${E(phT(b.start_at))} | ${E(bkWhere(b))}</span><br><span class="sub">${E((b.chief_complaint||'').slice(0,110))}</span></div><button class="btn o sm" data-bk-open="${E(b.id)}">${open?'Hide intake':'See intake'}</button>${bkActs(b)}</div>${detail}`;
+}
+function requestsView(){
+  const head=`<div class="c" style="margin-bottom:14px"><h1 style="font-size:24px">Appointment requests</h1><div class="sub">Patients ask for a time on your booking link. Accept or decline each one. Times are Philippine time.</div></div>`;
+  if(!BK.loaded)return head+'<div class="c"><div class="lockb">Loading...</div></div>';
+  if(BK.err){const off=/relation|does not exist|schema cache|404/i.test(BK.err);return head+`<div class="c"><div class="lockb">${off?'Booking is not switched on yet. The Bridgette team needs to finish setup.':'Could not load: '+E(BK.err)}</div></div>`;}
+  const now=new Date(),R=BK.rows;
+  const pend=R.filter(x=>x.status==='pending'&&new Date(x.end_at)>=now),up=R.filter(x=>x.status==='accepted'&&new Date(x.end_at)>=now),past=R.filter(x=>!pend.includes(x)&&!up.includes(x)).sort((a,b)=>new Date(b.start_at)-new Date(a.start_at)).slice(0,20);
+  const sec=(t,L,emp)=>`<div class="c" style="margin-bottom:14px"><h3 style="margin-bottom:4px">${t}</h3>${L.length?L.map(bkRow).join(''):`<div class="sub" style="padding:8px 0">${emp}</div>`}</div>`;
+  const link=ME.code?`<div class="sub" style="margin:0 0 14px">Your booking link: <b>${E(BOOK_BASE+ME.code)}</b>. Set your hours and fee in Schedule.</div>`:'';
+  return head+link+sec('Needs your reply',pend,'No new requests.')+sec('Upcoming',up,'No accepted visits yet.')+(past.length?sec('Past and declined',past,''):'');
+}
+function bkRefresh(){
+  const m=document.getElementById('wnb');if(m)m.remove();
+  if(S.v==='calendar'){document.getElementById('main').innerHTML=calendarView();calBind();}
+  else if(S.v==='requests'){document.getElementById('main').innerHTML=requestsView();bkBind();}
+  window.nav&&window.nav();
+}
+function bkBind(){
+  const upd=async(id,status)=>{const r=await sb.from('booking_requests').update({status}).eq('id',id);if(r.error){wnToast('Could not update: '+r.error.message);return false;}await loadBk();return true;};
+  document.querySelectorAll('[data-bk-open]').forEach(e=>e.onclick=()=>{BK.open=BK.open===e.dataset.bkOpen?null:e.dataset.bkOpen;bkRefresh();});
+  document.querySelectorAll('[data-bk-yes]').forEach(e=>e.onclick=async()=>{e.disabled=true;if(await upd(e.dataset.bkYes,'accepted')){wnToast('Accepted. Add it to Google Calendar and send the confirmation to the patient.');}bkRefresh();});
+  document.querySelectorAll('[data-bk-no]').forEach(e=>e.onclick=async()=>{e.disabled=true;if(await upd(e.dataset.bkNo,'declined')){wnToast('Declined. That time is open again.');}bkRefresh();});
+  document.querySelectorAll('[data-bk-copymsg]').forEach(e=>e.onclick=()=>{const b=BK.rows.find(x=>x.id===e.dataset.bkCopymsg);if(!b)return;(navigator.clipboard?navigator.clipboard.writeText(bkMsg(b)):Promise.reject()).then(()=>{e.textContent='Copied';setTimeout(()=>e.textContent='Copy message',1800)}).catch(()=>wnToast('Could not copy. Use Email patient instead.'));});
+}
+
+// ---------- calendar ----------
+const PHMS=8*3600e3,DAYMS=86400000;
+const CAL={mode:(window.innerWidth<720?'day':'week'),cur:null,loc:'all'};
+const dstart=t=>Math.floor((t+PHMS)/DAYMS)*DAYMS-PHMS;
+const dowOf=t=>(new Date(t+PHMS).getUTCDay()+6)%7;
+const minOf=t=>{const d=new Date(t+PHMS);return d.getUTCHours()*60+d.getUTCMinutes();};
+const MONN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOWS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const pd=t=>{const d=new Date(t+PHMS);return {y:d.getUTCFullYear(),m:d.getUTCMonth(),d:d.getUTCDate()};};
+const hh=m=>{const h=Math.floor(m/60),mm=m%60;return ((h%12)||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h>=12?'p':'a');};
+function calRange(){
+  const cur=CAL.cur||(CAL.cur=dstart(Date.now()));
+  if(CAL.mode==='day')return [cur,cur+DAYMS];
+  if(CAL.mode==='week'){const s0=cur-dowOf(cur)*DAYMS;return [s0,s0+7*DAYMS];}
+  const p=pd(cur),a=Date.UTC(p.y,p.m,1)-PHMS,b=Date.UTC(p.y,p.m+1,1)-PHMS;return [a,b];
+}
+function calStep(dir){
+  const cur=CAL.cur||dstart(Date.now());
+  if(CAL.mode==='day')CAL.cur=cur+dir*DAYMS;
+  else if(CAL.mode==='week')CAL.cur=cur+dir*7*DAYMS;
+  else{const p=pd(cur);CAL.cur=Date.UTC(p.y,p.m+dir,1)-PHMS;}
+}
+function calLabel(){
+  const [a,b]=calRange(),pa=pd(a),pb=pd(b-1);
+  if(CAL.mode==='day')return `${DOWS[dowOf(a)]}, ${MONN[pa.m].slice(0,3)} ${pa.d}, ${pa.y}`;
+  if(CAL.mode==='week')return pa.m===pb.m?`${MONN[pa.m].slice(0,3)} ${pa.d} to ${pb.d}, ${pb.y}`:`${MONN[pa.m].slice(0,3)} ${pa.d} to ${MONN[pb.m].slice(0,3)} ${pb.d}, ${pb.y}`;
+  return `${MONN[pa.m]} ${pa.y}`;
+}
+function calEvents(a,b){
+  return BK.rows.filter(x=>x.status==='pending'||x.status==='accepted').filter(x=>CAL.loc==='all'||x.location_id===CAL.loc).map(x=>({b:x,s:Date.parse(x.start_at),e:Date.parse(x.end_at)})).filter(x=>x.s<b&&x.e>a).sort((p,q)=>p.s-q.s||p.e-q.e);
+}
+function calLayout(evs){
+  const cols=[];let cl=[],clEnd=0;const out=[];
+  const flush=()=>{cl.forEach(x=>{x.n=Math.max(1,cols.length)});out.push(...cl);cl=[];cols.length=0;};
+  evs.forEach(x=>{
+    if(cl.length&&x.s>=clEnd)flush();
+    let c=cols.findIndex(end=>end<=x.s);if(c<0){c=cols.length;cols.push(0);}
+    cols[c]=x.e;x.c=c;cl.push(x);clEnd=Math.max(clEnd,x.e);
+  });
+  flush();return out;
+}
+function calEv(x,style){
+  const b=x.b,cls=b.status==='accepted'?'a':'p';
+  return `<button type="button" class="cev ${cls}" data-cal-ev="${E(b.id)}" style="${style}" title="${E(b.patient_name)}"><b>${hh(minOf(x.s))}</b> ${E(b.patient_name)}<small>${E(bkWhere(b))}</small></button>`;
+}
+function calHours(day){
+  const L=(S.sch&&S.sch.locs)||[];const use=CAL.loc==='all'?L:L.filter(l=>l.id===CAL.loc);const out=[];
+  use.forEach(l=>{const d=(l.days||[])[dowOf(day)];if(d&&d.on)(d.r||[]).forEach(r=>out.push(r));});
+  return out;
+}
+function calGrid(){
+  const [a,b]=calRange(),L=(S.sch&&S.sch.locs)||[];
+  const multi=CAL.mode==='day'&&CAL.loc==='all'&&L.length>1;
+  const evs=calEvents(a,b),today=dstart(Date.now());
+  // column spec: either one column per place (day view, all places) or one per day
+  let spec;
+  if(multi){
+    spec=L.map(l=>({key:l.id,label:l.name,sub:l.tele?'Online':'In clinic',day:a,evs:evs.filter(x=>x.b.location_id===l.id),hrs:(((l.days||[])[dowOf(a)]||{}).on?((l.days[dowOf(a)].r)||[]):[])}));
+    const loose=evs.filter(x=>!L.some(l=>l.id===x.b.location_id));
+    if(loose.length)spec.push({key:'_',label:'No place set',sub:'',day:a,evs:loose,hrs:[]});
+  }else{
+    const n=CAL.mode==='day'?1:7;
+    spec=[...Array(n)].map((_,i)=>{const d=a+i*DAYMS;return {key:d,label:null,day:d,evs:evs.filter(x=>dstart(x.s)===d),hrs:calHours(d)};});
+  }
+  let lo=7*60,hi=21*60;evs.forEach(x=>{lo=Math.min(lo,Math.floor(minOf(x.s)/60)*60);if(dstart(x.e-1)===dstart(x.s))hi=Math.max(hi,Math.ceil(minOf(x.e)/60)*60);});
+  const HH=64,H=(hi-lo)/60*HH,n=spec.length;
+  const hours=[];for(let m=lo;m<hi;m+=60)hours.push(m);
+  const head=spec.map(c=>c.label!==null
+    ?`<div class="chd place"><b>${E(c.label)}</b><small>${E(c.sub)}</small></div>`
+    :`<button type="button" class="chd ${c.day===today?'td':''}" data-cal-day="${c.day}"><small>${DOWS[dowOf(c.day)]}</small><b>${pd(c.day).d}</b></button>`).join('');
+  const cols=spec.map(c=>{
+    const wh=c.hrs.map(r=>`<div class="cwh" style="top:${(Math.max(r[0],lo)-lo)/60*HH}px;height:${Math.max(0,(Math.min(r[1],hi)-Math.max(r[0],lo)))/60*HH}px"></div>`).join('');
+    const E2=calLayout(c.evs.filter(x=>dstart(x.s)===c.day).map(x=>({...x})));
+    const evh=E2.map(x=>{const top=(Math.max(minOf(x.s),lo)-lo)/60*HH,h=Math.max(22,(x.e-x.s)/3600000*HH-2);return calEv(x,`top:${top}px;height:${h}px;left:calc(${x.c/x.n*100}% + 2px);width:calc(${100/x.n}% - 4px)`)}).join('');
+    const now=Date.now(),line=(c.day===today&&minOf(now)>=lo&&minOf(now)<hi)?`<div class="cnow" style="top:${(minOf(now)-lo)/60*HH}px"></div>`:'';
+    return `<div class="ccol" style="height:${H}px">${wh}${evh}${line}</div>`;
+  }).join('');
+  const labels=hours.map(m=>`<div class="chr" style="height:${HH}px"><span>${hh(m)}</span></div>`).join('');
+  const minw=multi?Math.max(n*170,520):(n===1?0:720);
+  return `${multi?'<div class="sub" style="margin:0 0 8px 4px">Side by side for '+E(calLabel())+'. Shaded areas are each place\'s open hours.</div>':''}<div class="cscroll"><div class="cgrid" style="min-width:${minw}px"><div class="chead"><div class="cgut"></div>${head}</div><div class="cbody"><div class="cgut">${labels}</div><div class="cdays" style="grid-template-columns:repeat(${n},1fr);background-size:100% ${HH}px">${cols}</div></div></div></div>`;
+}
+function calMonth(){
+  const [a,b]=calRange(),first=a-dowOf(a)*DAYMS,total=Math.ceil((b-first)/(7*DAYMS))*7,evs=calEvents(first,first+total*DAYMS),today=dstart(Date.now()),m0=pd(a).m;
+  const head=DOWS.map(d=>`<div class="mh">${d}</div>`).join('');
+  const cells=[...Array(total)].map((_,i)=>{
+    const d=first+i*DAYMS,p=pd(d),L=evs.filter(x=>dstart(x.s)===d);
+    return `<div class="mc ${p.m!==m0?'out':''} ${d===today?'td':''}" data-cal-day="${d}"><div class="mn">${p.d}</div>${L.slice(0,3).map(x=>`<button type="button" class="mev ${x.b.status==='accepted'?'a':'p'}" data-cal-ev="${E(x.b.id)}">${hh(minOf(x.s))} ${E(x.b.patient_name)}</button>`).join('')}${L.length>3?`<div class="mmore">+${L.length-3} more</div>`:''}</div>`;
+  }).join('');
+  return `<div class="cscroll"><div class="mgrid" style="min-width:620px">${head}${cells}</div></div>`;
+}
+function calendarView(){
+  if(!BK.loaded)return '<div class="c"><div class="lockb">Loading...</div></div>';
+  if(BK.err){const off=/relation|does not exist|schema cache|404/i.test(BK.err);return `<div class="c"><div class="lockb">${off?'Booking is not switched on yet. The Bridgette team needs to finish setup.':'Could not load: '+E(BK.err)}</div></div>`;}
+  const L=(S.sch&&S.sch.locs)||[];
+  const chips=L.length>1?`<div class="ltabs" style="margin:0"><button type="button" class="ltab ${CAL.loc==='all'?'on':''}" data-cal-loc="all">All places</button>${L.map(l=>`<button type="button" class="ltab ${CAL.loc===l.id?'on':''}" data-cal-loc="${E(l.id)}">${E(l.name)}</button>`).join('')}</div>`:'';
+  const [a,b]=calRange(),pend=calEvents(a,b).filter(x=>x.b.status==='pending').length;
+  return `<div class="c" style="margin-bottom:14px"><div class="calbar"><div><h1 style="font-size:24px">Calendar</h1><div class="sub">Philippine time. ${CAL.mode==='day'&&CAL.loc==='all'&&L.length>1?'Each place has its own column. ':''}${pend?pend+' request'+(pend>1?'s':'')+' waiting for your approval in this view.':'Requests and confirmed visits appear here.'}</div></div><div class="seg" role="tablist">${['day','week','month'].map(m=>`<button type="button" class="${CAL.mode===m?'on':''}" data-cal-mode="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div></div>
+  <div class="calnav"><button type="button" class="btn o sm" data-cal-step="-1" aria-label="Previous">&lsaquo;</button><button type="button" class="btn o sm" data-cal-today="1">Today</button><button type="button" class="btn o sm" data-cal-step="1" aria-label="Next">&rsaquo;</button><b class="callbl">${E(calLabel())}</b><span class="calleg"><i class="lg p"></i>Needs approval <i class="lg a"></i>Confirmed</span></div>${chips?`<div style="margin-top:10px">${chips}</div>`:''}</div>
+  <div class="c" style="padding:12px">${CAL.mode==='month'?calMonth():calGrid()}</div>`;
+}
+function calModal(id){
+  const b=BK.rows.find(x=>x.id===id);if(!b)return;
+  const m=document.createElement('div');m.className='wnb';m.id='wnb';
+  m.innerHTML=`<div class="wnc" role="dialog" aria-label="Appointment"><div class="row" style="padding-top:0">${av(b.patient_name||'P',40)}<div class="g"><h3 style="margin:0">${E(b.patient_name)}</h3><div class="sub">${E(phT(b.start_at))} | ${E(bkWhere(b))}</div></div>${bkPill(b)}</div>${bkDetail(b)}<div class="wnr"><button type="button" class="btn o" id="calX">Close</button>${bkActs(b)}</div></div>`;
+  document.body.appendChild(m);m.querySelector('#calX').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove();};
+  bkBind();
+}
+function calBind(){
+  const re=()=>{document.getElementById('main').innerHTML=calendarView();calBind();};
+  document.querySelectorAll('[data-cal-mode]').forEach(e=>e.onclick=()=>{CAL.mode=e.dataset.calMode;re();});
+  document.querySelectorAll('[data-cal-step]').forEach(e=>e.onclick=()=>{calStep(+e.dataset.calStep);re();});
+  document.querySelectorAll('[data-cal-today]').forEach(e=>e.onclick=()=>{CAL.cur=dstart(Date.now());re();});
+  document.querySelectorAll('[data-cal-loc]').forEach(e=>e.onclick=()=>{CAL.loc=e.dataset.calLoc;re();});
+  document.querySelectorAll('[data-cal-ev]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();calModal(e.dataset.calEv);});
+  document.querySelectorAll('[data-cal-day]').forEach(e=>e.onclick=()=>{CAL.cur=+e.dataset.calDay;if(CAL.mode!=='day'){CAL.mode='day';}re();});
 }
 
 // ---------- practice panel ----------
@@ -1550,7 +1796,7 @@ function practiceBind(){
   document.querySelectorAll('[data-pr-no]').forEach(b=>b.onclick=async()=>{await sb.rpc('respond_practice',{p_practice:b.dataset.prNo,p_accept:false});await redo();});
   document.querySelectorAll('[data-pr-leave]').forEach(b=>b.onclick=async()=>{if(!confirm(PR.me.my_role==='owner'?'Close this practice for everyone?':'Leave this practice?'))return;await sb.rpc('leave_practice',{p_practice:PR.me.practice_id});await redo();});
 }
-const V2={overview,patients,patient,
+const V2={overview,patients,patient,requests:requestsView,calendar:calendarView,
   messages:messagesView,
   cbv:()=>soon('Care Between Visits','Turning visit guidance into reminders is coming to the web app.'),
   triggers:()=>soon('Care Triggers','Care Triggers are coming to the web app.'),
@@ -1562,11 +1808,12 @@ function install(){
   Object.keys(V2).forEach(k=>{V[k]=V2[k];});window.overview=overview;window.patients=patients;window.patient=patient;
   S.role='doc';S.v='overview';S.pid=null;S.open=[];S.pending=[];S.pt='overview';S.q='';
   window.calCard=function(){return '';};
-  try{const g=GRP3.doc[0][1];if(!g.includes('schedule'))g.splice(2,0,'schedule');}catch(_){}
+  try{const g=GRP3.doc[0][1];if(!g.includes('schedule'))g.splice(2,0,'schedule');if(!g.includes('requests'))g.splice(g.indexOf('schedule'),0,'requests');if(!g.includes('calendar'))g.splice(g.indexOf('requests'),0,'calendar');}catch(_){}
+  if(!NAVD.some(x=>x[0]==='requests')){const i=NAVD.findIndex(x=>x[0]==='messages');NAVD.splice(i+1,0,['requests','Requests','list','']);}if(!NAVD.some(x=>x[0]==='calendar')){const i=NAVD.findIndex(x=>x[0]==='messages');NAVD.splice(i+1,0,['calendar','Calendar','cal','']);}TT.requests='Appointment requests';TT.calendar='Calendar';SH.Requests='Requests';SH.Calendar='Calendar';
   NAVD.forEach(x=>{if(x[0]==='messages')x[3]='';if(['cbv','triggers','scribe'].includes(x[0]))x[3]='Soon';});
   const _nav=window.nav;window.nav=function(){_nav();const nm=ME.name||'Provider';const ini=nm.split(' ').filter(w=>!/^dr\.?$/i.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'DR';
     $('#meav').textContent=ini;$('#men').textContent=nm;$('#mer').textContent=ME.specialty||'Physician';};
-  const _r=window.render;window.render=function(){_r();const s=document.getElementById('sgo');if(s)s.onclick=signOut;if(S.v==='messages')mgBind();if(S.v==='practice'){if(!PR.loaded&&!PR.loading)loadPractice().then(()=>{if(S.v==='practice'){document.getElementById('main').innerHTML=practiceView();practiceBind();}});else practiceBind();}if(S.v==='schedule')document.querySelectorAll('[data-sch-save]').forEach(e=>e.onclick=saveSched);};
+  const _r=window.render;window.render=function(){_r();const s=document.getElementById('sgo');if(s)s.onclick=signOut;if(S.v==='messages')mgBind();if(S.v==='practice'){if(!PR.loaded&&!PR.loading)loadPractice().then(()=>{if(S.v==='practice'){document.getElementById('main').innerHTML=practiceView();practiceBind();}});else practiceBind();}if(S.v==='schedule'){document.querySelectorAll('[data-sch-save]').forEach(e=>e.onclick=saveSched);schBind();}if(S.v==='requests')bkBind();if(S.v==='calendar')calBind();};
   document.title='Bridgette for providers';
 }
 async function ensureProv(sb,u){
@@ -1584,7 +1831,7 @@ async function start(){
   const pr=await ensureProv(sb,data.session.user);
   if(!pr||pr.role!=='provider'){await sb.auth.signOut();location.replace(LOGIN+'?notprovider=1');return;}
   document.getElementById('main').innerHTML='<div class="ldg">Loading your patients...</div>';
-  await loadData();install();try{await loadMsgs();}catch(_){}try{await loadSent();}catch(_){LIVE.sent=[];}try{await loadSched();}catch(_){}ov.style.display='none';window.render();$$('lgB').disabled=false;
+  await loadData();install();try{await loadMsgs();}catch(_){}try{await loadSent();}catch(_){LIVE.sent=[];}try{await loadSched();}catch(_){}try{await loadBk();}catch(_){BK.loaded=true;}install2();ov.style.display='none';window.render();$$('lgB').disabled=false;
 }
 if(sb)sb.auth.getSession().then(r=>{if(r.data&&r.data.session)start();else location.replace(LOGIN);});
 })();
