@@ -389,3 +389,19 @@ grant select, insert, update, delete on public.provider_note_templates to authen
 drop policy if exists provider_note_templates_own on public.provider_note_templates;
 create policy provider_note_templates_own on public.provider_note_templates
   for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
+
+-- ===== Medicine shortcuts: each doctor's own keyword templates for prescription lines =====
+create table if not exists public.provider_med_templates (
+  id uuid primary key default gen_random_uuid(),
+  provider_id uuid not null,
+  keyword text not null,
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+create unique index if not exists provider_med_templates_kw on public.provider_med_templates (provider_id, lower(keyword));
+alter table public.provider_med_templates enable row level security;
+revoke all on public.provider_med_templates from anon, authenticated;
+grant select, insert, update, delete on public.provider_med_templates to authenticated;
+drop policy if exists provider_med_templates_own on public.provider_med_templates;
+create policy provider_med_templates_own on public.provider_med_templates
+  for all to authenticated using (provider_id = auth.uid()) with check (provider_id = auth.uid());
