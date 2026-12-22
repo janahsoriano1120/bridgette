@@ -2389,7 +2389,7 @@ function hsqDraw(root,r){
   const none=st.left===0;
   const chips=st.msgs.length?'':['Summarize this story','Latest lab results','Current medicines','Follow-ups from the notes'].map(c=>`<button type="button" class="hsq-chip" data-q="${E(c)}" ${none?'disabled':''}>${E(c)}</button>`).join('');
   const body=st.msgs.map(m=>`<div class="hsq-m ${m.r==='u'?'u':'a'}">${E(m.t)}</div>`).join('')+(st.busy?'<div class="hsq-m a hsq-dots"><i></i><i></i><i></i></div>':'')+(st.err?`<div class="hsq-err">${E(st.err)}</div>`:'');
-  const lt=st.left==null?'':none?'No questions left today':st.left+' of 3 left today';
+  const lt=st.left==null?'':none?'No questions left today':st.left+' of 10 left today';
   root.innerHTML=`<aside class="hsq-p" role="dialog" aria-label="Ask about ${E(fn)}'s story"><div class="hsq-h"><span class="hsq-t">${spark}<b>Ask Bridgette</b></span><button type="button" class="hsq-x" id="hsqClose" aria-label="Close">Close</button></div>
   <div class="hsq-b" id="hsqBody">${st.msgs.length||st.busy?'':`<div class="hsq-intro">Ask about what ${E(fn)} shared. Answers come only from this story and never replace your judgment.</div>`}${body}</div>
   <div class="hsq-chips">${chips}</div>
@@ -2404,11 +2404,18 @@ function hsqDraw(root,r){
 }
 async function hsqAsk(r,q){
   const k=r.patient_key,st=hsqSt(k);if(st.busy||st.left===0)return;
+  if(/\b(add|save|send|put|attach|post)\b/i.test(q)&&/\b(dashboard|patient|note|summary|story)\b/i.test(q)&&!/\?\s*$/.test(q)){
+    st.msgs.push({r:'u',t:q});
+    const A=HSAI[k];
+    if(A&&A.st==='ok'){st.msgs.push({r:'a',t:'Opening the note form with the AI summary filled in. Review it, edit if you want, then send. The patient sees it first and decides whether it goes into their care team.'});hsqSync();try{window.hsAddToPatient(k)}catch(_){}}
+    else{st.msgs.push({r:'a',t:'There is no AI summary yet. Press Generate summary with AI on the AI summary card first, then ask me again.'});hsqSync();}
+    return;
+  }
   const hist=st.msgs.slice(-4);
   st.msgs.push({r:'u',t:q});st.busy=true;st.err='';hsqSync();
   try{
     const res=await sb.functions.invoke('ask-story',{body:{key:k,facts:mvFacts(r.payload),question:q,history:hist}});
-    if(res.error){let t='';try{t=await res.error.context.text()}catch(_){}if(/limit/.test(t)){st.left=0;st.msgs.pop();st.err='You have used the 3 questions for this patient today. It resets tomorrow.';}else throw new Error(t||res.error.message);}
+    if(res.error){let t='';try{t=await res.error.context.text()}catch(_){}if(/limit/.test(t)){st.left=0;st.msgs.pop();st.err='You have used the 10 questions for this patient today. It resets tomorrow.';}else throw new Error(t||res.error.message);}
     else{const d=res.data;if(!d||!d.answer)throw new Error('empty');st.msgs.push({r:'a',t:d.answer});if(typeof d.left==='number')st.left=Math.max(0,d.left);}
   }catch(e){st.msgs.pop();st.err='That question could not be answered right now. It was not counted. Try again.';}
   st.busy=false;hsqSync();
