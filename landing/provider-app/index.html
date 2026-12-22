@@ -2357,7 +2357,7 @@ function hsKeep(fn){const y=window.scrollY,m=document.getElementById('main'),mt=
 function mvAiCard(key,fn,sharedAt){
   let a=HSAI[key];if(a&&a.st==='ok'&&a.shared!==sharedAt)a=null;
   const busy=a&&a.st==='load',has=a&&a.st==='ok';
-  const btn=`<button type="button" class="btn hsgen" data-hsai="${E(key)}" ${busy?'disabled':''}>${busy?'Writing summary':has?'Generate again':'Generate summary with AI'}</button>`;
+  const btn=`<button type="button" class="btn hsgen" style="background:linear-gradient(180deg,#6B8650,#4E6636)!important;color:#fff!important;border:1px solid #4E6636!important" data-hsai="${E(key)}" ${busy?'disabled':''}>${busy?'Writing summary':has?'Generate again':'Generate summary with AI'}</button>`;
   const head=`<div class="ch"><h3>AI summary</h3><span class="pill pn">Paid plan</span><span style="flex:1"></span>${btn}</div>`;
   if(busy)return `<section class="c hsai" id="hsf-ai">${head}<div class="hsask"><i></i><i></i><i></i><i></i></div></section>`;
   if(a&&a.st==='err')return `<section class="c hsai" id="hsf-ai">${head}<div class="mvem">The summary could not be made right now. Your health story is unchanged.</div><div class="mvem" style="font-size:12.5px;word-break:break-word">Reason: ${E(a.msg||'unknown')}</div></section>`;
