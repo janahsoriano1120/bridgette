@@ -2295,7 +2295,7 @@ function patientsHub(){
 }
 const WN={rows:[],loaded:false};
 const HS={rows:[],loaded:false};
-async function loadHs(){const r=await sb.from('provider_health_snapshots').select('*').eq('provider_id',ME.id);HS.rows=r.error?[]:(r.data||[]);HS.rows.forEach(x=>{const m=x.ai_summary;if(m&&m.d&&m.shared===x.shared_at&&typeof HSAI!=='undefined')HSAI[x.patient_key]={st:'ok',d:m.d,shared:m.shared,at:m.at};if(m&&m.mine&&m.shared===x.shared_at)(window.HSMINE=window.HSMINE||{})[x.patient_key]=m.mine;});HS.loaded=true;}
+async function loadHs(){const r=await sb.from('provider_health_snapshots').select('*').eq('provider_id',ME.id);HS.rows=r.error?[]:(r.data||[]);HS.rows.forEach(x=>{const m=x.ai_summary;if(m&&m.d&&m.shared===x.shared_at&&typeof HSAI!=='undefined')HSAI[x.patient_key]={st:'ok',d:m.d,shared:m.shared,at:m.at};if(m&&m.mine&&m.shared===x.shared_at)(window.HSMINE=window.HSMINE||{})[x.patient_key]=m.mine;const c=x.ai_chat;if(c&&Array.isArray(c.msgs)&&c.msgs.length){try{hsqSt(x.patient_key).msgs=c.msgs.slice(-40);}catch(_){}}});HS.loaded=true;}
 async function loadWn(){const r=await sb.from('provider_patient_notes').select('*').eq('provider_id',ME.id).order('created_at',{ascending:false});WN.rows=r.error?[]:(r.data||[]);WN.err=r.error?r.error.message:'';WN.loaded=true;}
 const nkey=e=>((e.email||'')||e.key).toLowerCase();
 function wsCard(id,title,dot,body){const off=(S.wc||{})[id];return `<div class="wcd"><button class="wch" data-wc="${id}" aria-expanded="${!off}"><i style="background:${dot}"></i><span>${title}</span><svg viewBox="0 0 24 24" width="16" height="16" style="transform:rotate(${off?180:0}deg)"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${off?'':`<div class="wcb">${body}</div>`}</div>`;}
@@ -2406,6 +2406,7 @@ function hsqDraw(root,r){
   const bd=root.querySelector('#hsqBody');if(bd)bd.scrollTop=bd.scrollHeight;
   if(!st.busy&&!none)ta.focus();
 }
+function hsqPersist(k){const r=HS.rows.find(x=>x.patient_key===k);if(!r)return;const st=hsqSt(k);const v={msgs:st.msgs.slice(-40)};r.ai_chat=v;sb.from('provider_health_snapshots').update({ai_chat:v}).eq('id',r.id).then(u=>{if(u&&u.error)console.warn('chat not saved',u.error.message);});}
 async function hsqAsk(r,q){
   const k=r.patient_key,st=hsqSt(k);if(st.busy||st.left===0)return;
   if(/\b(add|save|send|put|attach|post)\b/i.test(q)&&/\b(dashboard|patient|note|summary|story)\b/i.test(q)&&!/\?\s*$/.test(q)){
@@ -2413,7 +2414,7 @@ async function hsqAsk(r,q){
     const A=HSAI[k];
     if(A&&A.st==='ok'){st.msgs.push({r:'a',t:'Opening the note form with the AI summary filled in. Review it, edit if you want, then send. The patient sees it first and decides whether it goes into their care team.'});hsqSync();try{window.hsAddToPatient(k)}catch(_){}}
     else{st.msgs.push({r:'a',t:'There is no AI summary yet. Press Generate summary with AI on the AI summary card first, then ask me again.'});hsqSync();}
-    return;
+    hsqPersist(k);return;
   }
   const hist=st.msgs.slice(-4);
   st.msgs.push({r:'u',t:q});st.busy=true;st.err='';hsqSync();
@@ -2422,7 +2423,7 @@ async function hsqAsk(r,q){
     if(res.error){let t='';try{t=await res.error.context.text()}catch(_){}if(/limit/.test(t)){st.left=0;st.msgs.pop();st.err='You have used the 10 questions for this patient today. It resets tomorrow.';}else throw new Error(t||res.error.message);}
     else{const d=res.data;if(!d||!d.answer)throw new Error('empty');st.msgs.push({r:'a',t:d.answer});if(typeof d.left==='number')st.left=Math.max(0,d.left);}
   }catch(e){st.msgs.pop();st.err='That question could not be answered right now. It was not counted. Try again.';}
-  st.busy=false;hsqSync();
+  st.busy=false;hsqSync();hsqPersist(k);
 }
 
 const HSAI={};
@@ -2435,7 +2436,7 @@ async function hsAiRun(key){
     if(res.error){let t='';try{t=await res.error.context.text()}catch(_){}throw new Error((t||res.error.message||'request failed').slice(0,300));}
     if(!d||d.error||!d.overview)throw new Error(String(d&&d.error||'empty answer').slice(0,300));
     HSAI[key]={st:'ok',d:d,shared:r.shared_at,at:new Date().toISOString()};
-    try{const sv={d:d,shared:r.shared_at,at:HSAI[key].at};if((window.HSMINE||{})[key])sv.mine=window.HSMINE[key];r.ai_summary=sv;const u=await sb.from('provider_health_snapshots').update({ai_summary:sv}).eq('id',r.id);if(u.error)console.warn('summary not saved',u.error.message);}catch(_){}
+    try{const sv={d:d,shared:r.shared_at,at:HSAI[key].at};(window.HSMINE=window.HSMINE||{})[key]='';r.ai_summary=sv;const u=await sb.from('provider_health_snapshots').update({ai_summary:sv}).eq('id',r.id);if(u.error)console.warn('summary not saved',u.error.message);}catch(_){}
   }catch(e){HSAI[key]={st:'err',msg:String(e&&e.message||e)};}
   if(S.v==='hsfull'&&S.hsk===key)hsKeep(render);
 }
@@ -2456,20 +2457,28 @@ window.hsAddToPatient=function(k){
   if(n)n.value=txt.slice(0,6000);
 };
 function hsKeep(fn){const y=window.scrollY,m=document.getElementById('main'),mt=m?m.scrollTop:0;fn();if(S.v==='requests'&&typeof bkBind==='function'){try{bkBind();}catch(_){}}window.scrollTo(0,y);if(m)m.scrollTop=mt;}
+function mvAiText(d){const pri=t=>/medic/i.test(t)?0:/care team/i.test(t)?1:/lab/i.test(t)?2:/follow/i.test(t)?3:/not shared/i.test(t)?5:4;const secs=(d.sections||[]).filter(x=>x&&(x.points||[]).length).sort((x,y)=>pri(x.title)-pri(y.title));return String(d.overview||'')+'\n\n'+secs.map(x=>x.title+'\n'+x.points.map(y=>'- '+y).join('\n')).join('\n\n');}
 function mvAiCard(key,fn,sharedAt){
   let a=HSAI[key];if(a&&a.st==='ok'&&a.shared!==sharedAt)a=null;
   const busy=a&&a.st==='load',has=a&&a.st==='ok';
-  const btn=`<button type="button" class="btn hsgen" style="background:linear-gradient(180deg,#6B8650,#4E6636)!important;color:#fff!important;border:1px solid #4E6636!important" data-hsai="${E(key)}" ${busy?'disabled':''}>${busy?'Writing summary':has?'Generate again':'Generate summary with AI'}</button>`+'';
-  const head=`<div class="ch"><h3>AI summary</h3><span class="pill pn">Paid plan</span><span style="flex:1"></span>${btn}</div>`;
+  const mine=((window.HSMINE||{})[key]||''),ed=!!(window.HSEDIT||{})[key];
+  const gbtn=`<button type="button" class="btn hsgen" style="background:linear-gradient(180deg,#6B8650,#4E6636)!important;color:#fff!important;border:1px solid #4E6636!important" data-hsai="${E(key)}" ${busy?'disabled':''}>${busy?'Writing summary':has?'Generate again':'Generate summary with AI'}</button>`;
+  const ebtn=(!busy&&!ed&&(has||mine))?`<button type="button" class="btn o" data-hsed="${E(key)}">Edit summary</button>`:(!busy&&!ed&&!has?`<button type="button" class="btn o" data-hsed="${E(key)}">Write your own</button>`:'');
+  const head=`<div class="ch"><h3>AI summary</h3><span class="pill pn">Paid plan</span><span style="flex:1"></span>${ebtn}${gbtn}</div>`;
   if(busy)return `<section class="c hsai" id="hsf-ai">${head}<div class="hsask"><i></i><i></i><i></i><i></i></div></section>`;
-  if(a&&a.st==='err')return `<section class="c hsai" id="hsf-ai">${head}<div class="mvem">The summary could not be made right now. Your health story is unchanged.</div><div class="mvem" style="font-size:12.5px;word-break:break-word">Reason: ${E(a.msg||'unknown')}</div></section>`;
-  if(!a)return `<section class="c hsai" id="hsf-ai">${head}<div class="mvem">Summarizes only what ${E(fn)} shared, across the care team notes, medicines, labs, lifestyle logs and records. Names are removed before it is sent. It is not a diagnosis.</div>${mvMine(key)}</section>`;
+  if(a&&a.st==='err'&&!ed&&!mine)return `<section class="c hsai" id="hsf-ai">${head}<div class="mvem">The summary could not be made right now. Your health story is unchanged.</div><div class="mvem" style="font-size:12.5px;word-break:break-word">Reason: ${E(a.msg||'unknown')}</div></section>`;
+  const addb=`<div class="hsmine"><button type="button" class="btn o" data-hsadd="${E(key)}">Add to patient's dashboard</button></div>`;
+  if(ed){const base=mine||(has?mvAiText(a.d):'');return `<section class="c hsai" id="hsf-ai">${head}<div class="hsmine"><textarea data-hsmt="${E(key)}" maxlength="6000" aria-label="Edit summary">${E(base)}</textarea><div class="r"><button type="button" class="btn" data-hsmine="${E(key)}">Save</button><button type="button" class="btn o" data-hscancel="${E(key)}">Cancel</button><span class="sub" id="hsmmsg">Add or change anything. Your edits are kept with this story.</span></div></div></section>`;}
+  if(mine)return `<section class="c hsai" id="hsf-ai">${head}<div class="hsmine"><div class="hsmv">${E(mine)}</div><div class="sub" style="margin-top:8px">Edited by you.${has?` <button type="button" class="mvbl" data-hsrest="${E(key)}">Restore AI version</button>`:''}</div></div>${addb}</section>`;
+  if(!has)return `<section class="c hsai" id="hsf-ai">${head}<div class="mvem">Summarizes only what ${E(fn)} shared, across the care team notes, medicines, labs, lifestyle logs and records. Names are removed before it is sent. It is not a diagnosis.</div></section>`;
   const pri=t=>/medic/i.test(t)?0:/care team/i.test(t)?1:/lab/i.test(t)?2:/follow/i.test(t)?3:/not shared/i.test(t)?5:4;
   const d=a.d,secs=(d.sections||[]).filter(x=>x&&(x.points||[]).length).sort((x,y)=>pri(x.title)-pri(y.title));
-  return `<section class="c hsai" id="hsf-ai">${head}<p class="hsov">${E(d.overview)}</p><div class="hsgr">${secs.map(x=>`<div><div class="mvsh">${E(x.title)}</div><ul>${x.points.map(y=>`<li>${E(y)}</li>`).join('')}</ul></div>`).join('')}</div><div class="mvfoot">Made ${E(mvDay(a.at))}. Written by AI from what ${E(fn)} shared. Names are removed before it is sent. It only organizes what was shared. It is not a diagnosis or medical advice. Check the sections below for the full record.</div>${mvMine(key)}</section>`;
+  return `<section class="c hsai" id="hsf-ai">${head}<p class="hsov">${E(d.overview)}</p><div class="hsgr">${secs.map(x=>`<div><div class="mvsh">${E(x.title)}</div><ul>${x.points.map(y=>`<li>${E(y)}</li>`).join('')}</ul></div>`).join('')}</div><div class="mvfoot">Made ${E(mvDay(a.at))}. Written by AI from what ${E(fn)} shared. Names are removed before it is sent. It only organizes what was shared. It is not a diagnosis or medical advice. Check the sections below for the full record.</div>${addb}</section>`;
 }
-function mvMine(key){const v=(window.HSMINE||{})[key]||'';return `<div class="hsmine"><div class="mvsh" style="margin:10px 0 6px">Your own summary</div><textarea data-hsmt="${E(key)}" maxlength="6000" placeholder="Write your own summary of this story">${E(v)}</textarea><div class="r"><button type="button" class="btn o sm" data-hsmine="${E(key)}">Save my summary</button><button type="button" class="btn o sm" data-hsadd="${E(key)}">Add to patient's dashboard</button><span class="sub" id="hsmmsg"></span></div></div>`;}
-window.hsMineSave=function(k){const t=document.querySelector('[data-hsmt]');if(!t)return;const v=t.value.trim();(window.HSMINE=window.HSMINE||{})[k]=v;const r=HS.rows.find(x=>x.patient_key===k);if(!r)return;const m=document.getElementById('hsmmsg');const base=Object.assign({},r.ai_summary&&r.ai_summary.shared===r.shared_at?r.ai_summary:{}, {shared:r.shared_at,mine:v});r.ai_summary=base;sb.from('provider_health_snapshots').update({ai_summary:base}).eq('id',r.id).then(u=>{if(m)m.textContent=u.error?'Could not save: '+u.error.message:'Saved.';});};
+function hsMinePersist(k,v){const r=HS.rows.find(x=>x.patient_key===k);if(!r)return Promise.resolve({});(window.HSMINE=window.HSMINE||{})[k]=v;const base=Object.assign({},r.ai_summary&&r.ai_summary.shared===r.shared_at?r.ai_summary:{},{shared:r.shared_at});if(v)base.mine=v;else delete base.mine;r.ai_summary=base;return sb.from('provider_health_snapshots').update({ai_summary:base}).eq('id',r.id);}
+window.hsMineSave=function(k){const t=document.querySelector('[data-hsmt]');if(!t)return;const v=t.value.trim();(window.HSEDIT=window.HSEDIT||{})[k]=false;hsMinePersist(k,v).then(u=>{if(u&&u.error)wnToast('Could not save: '+u.error.message);});hsKeep(render);};
+window.hsMineEdit=function(k,on){(window.HSEDIT=window.HSEDIT||{})[k]=!!on;hsKeep(render);};
+window.hsMineRestore=function(k){hsMinePersist(k,'').then(u=>{if(u&&u.error)wnToast('Could not restore: '+u.error.message);});hsKeep(render);};
 function hsFullView(){
   const r=HS.rows.find(x=>x.patient_key===S.hsk);
   if(!r||!r.payload)return `<div class="c" style="padding:24px"><h3>Health story not found</h3><p class="sub">It may have been removed, or the patient stopped sharing.</p><button type="button" class="btn o" data-hsback="1">Back</button></div>`;
@@ -3986,7 +3995,7 @@ html body .chst.ok i:after{content:"";width:6px;height:11px;border:solid #fff;bo
 .hsfm{display:flex;flex-direction:column;gap:16px;min-width:0}.hsfs,.hsai{scroll-margin-top:12px}
 .hsfs .mvhsb,.hsai .hsov,.hsai .hsgr{padding-left:18px;padding-right:18px}
 .hsov{font-size:15.5px;line-height:1.55;margin:4px 0 12px}
-.hsgr{display:flex;flex-direction:column;gap:16px;padding-bottom:6px}.hsmine{padding:4px 18px 14px}.hsmine textarea{width:100%;min-height:110px;border:1px solid var(--bd,#E3DED3);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical;background:#fff}.hsmine .r{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.hsgr{display:flex;flex-direction:column;gap:16px;padding-bottom:6px}.hsmine{padding:4px 18px 14px}.hsmv{white-space:pre-wrap;line-height:1.55}.hsmine textarea{width:100%;min-height:110px;border:1px solid var(--bd,#E3DED3);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical;background:#fff}.hsmine .r{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .hsgr ul{margin:6px 0 0;padding-left:18px}.hsgr li{margin:3px 0;line-height:1.45}
 .hsask{padding:8px 18px 18px;display:grid;gap:10px}.hsask i{height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(0,0,0,.12),rgba(0,0,0,.06));background-size:200% 100%;animation:hsshim 1.3s linear infinite}
 .hsask i:nth-child(2){width:86%}.hsask i:nth-child(3){width:64%}.hsask i:nth-child(4){width:78%}
@@ -4015,6 +4024,9 @@ document.addEventListener('click',function(e){
  var q4=e.target.closest&&e.target.closest('[data-hss]');if(q4){try{S.hss=q4.getAttribute('data-hss');hsKeep(render)}catch(x){}return}
  var q5=e.target.closest&&e.target.closest('[data-hsfull]');if(q5){try{S.hsb={v:S.v,wk:S.wk};S.hsk=q5.getAttribute('data-hsfull');S.hsx=[];S.hsall=false;S.hsm='all';S.hss='all';S.v='hsfull';try{var hid=window.hsIdOf(S.hsk);if(hid)history.pushState(null,'',location.pathname+location.search+'#/health-story/'+hid)}catch(_){}render();window.scrollTo(0,0)}catch(x){}return}
  var q6=e.target.closest&&e.target.closest('[data-hsback]');if(q6){try{var bk=S.hsb||{v:'patients'};try{if(/^#\/health-story\//.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(_){}S.v=bk.v;if(bk.wk!==undefined)S.wk=bk.wk;render();if(S.v==='requests'&&typeof bkBind==='function'){try{bkBind()}catch(_){}}}catch(x){}return}
+ var q12=e.target.closest&&e.target.closest('[data-hsed]');if(q12){try{window.hsMineEdit(q12.getAttribute('data-hsed'),true)}catch(x){}return}
+ var q13=e.target.closest&&e.target.closest('[data-hscancel]');if(q13){try{window.hsMineEdit(q13.getAttribute('data-hscancel'),false)}catch(x){}return}
+ var q14=e.target.closest&&e.target.closest('[data-hsrest]');if(q14){try{window.hsMineRestore(q14.getAttribute('data-hsrest'))}catch(x){}return}
  var q11=e.target.closest&&e.target.closest('[data-hsmine]');if(q11){try{window.hsMineSave(q11.getAttribute('data-hsmine'))}catch(x){}return}
  var q10=e.target.closest&&e.target.closest('[data-hsadd]');if(q10){try{window.hsAddToPatient(q10.getAttribute('data-hsadd'))}catch(x){}return}
  var q9=e.target.closest&&e.target.closest('[data-hscr]');if(q9){try{if(/^#\/health-story\//.test(location.hash))history.replaceState(null,'',location.pathname+location.search);if(q9.getAttribute('data-hscr')==='patient'&&window.hsOpenPatient(S.hsk)){render()}else if(q9.getAttribute('data-hscr')==='patient'){var bk2=S.hsb||{v:'patients'};S.v=bk2.v;render();if(S.v==='requests'&&typeof window.bkBind==='function'){try{window.bkBind()}catch(_){}}}else{S.focus=false;S.v='patients';render()}window.scrollTo(0,0)}catch(x){}return}
