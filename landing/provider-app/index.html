@@ -2246,7 +2246,12 @@ function wsView(){
   if(!tabs.some(t=>t[0]===S.wt))S.wt='intake';
   const latest=e.kind==='l'?e.top:e.rows[0];
   const fld=(k,v)=>`<div class="wf"><small>${k}</small><div>${v?E(v):'Not given'}</div></div>`;
-  const brief=`<div class="wcol"><div class="wbh">Patient brief</div><div class="wbb"><small class="wk">Name</small><div class="wnm">${av(e.name||'P',34)}<b>${E(e.name)}</b></div><div style="margin:10px 0 4px">${stPill(e.stage)} <span class="pill pn">${e.kind==='a'?'Bridgette app':'Booking link'}</span></div></div>
+  const mvIni=String(e.name||'P').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
+  const mvAge=e.kind==='a'?(e.p&&e.p.a?String(e.p.a):''):(latest&&latest.patient_age!=null?String(latest.patient_age):'');
+  const mvSex=latest&&latest.patient_sex?String(latest.patient_sex):'';
+  const mvFirst=String(e.name||'the patient').trim().split(/\s+/)[0];
+  const mvLock='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const brief=`<div class="wcol mvprof"><div class="mvpc"><div class="mvring"><span>${E(mvIni)}</span></div><div class="mvnm">${E(e.name)}</div><div class="mvsub">${latest?'Visit '+E(phT(latest.start_at)):'Patient'}</div><div class="mvchips">${mvAge?`<span class="pill pn">${E(mvAge)} yrs</span>`:''}${mvSex?`<span class="pill pn">${E(mvSex)}</span>`:''}${stPill(e.stage)}<span class="pill pn">${e.kind==='a'?'Bridgette app':'Booking link'}</span></div><div class="mvlk"><i>${mvLock}</i><span>${e.kind==='a'?'Shared by '+E(mvFirst)+' through the app. They can revoke access any time.':'Entered by the patient on your booking page. Only you can see this.'}</span></div></div>
   ${wsCard('det','Details','#5C7340',fld('Email',e.email)+fld('Phone',e.phone)+fld('Next or last visit',latest?phT(latest.start_at):'')+fld('Where',latest?bkWhere(latest):'')+(e.kind==='a'?fld('Age',String(e.p.a||''))+fld('Date of birth',e.p.dob)+fld('Conditions',e.p.cond)+fld('Allergies',e.p.allergies?String(e.p.allergies):''):(latest?fld('Birthdate',latest.patient_dob)+fld('Age',latest.patient_age!=null?String(latest.patient_age):'')+fld('Sex',latest.patient_sex)+fld('City',latest.patient_city)+fld('Allergies',latest.allergies)+fld('Family history',latest.family_history)+fld('Past surgeries',latest.past_surgeries):'')))}
   ${wsCard('src','Lead source','#C4611A',`<b>${e.kind==='a'?'Bridgette app':'Your booking link'}</b><div class="sub">${e.kind==='a'?'Connected with you from the patient app':'Requested a time on your booking page'}</div>${e.rows.length?`<div class="sub" style="margin-top:6px">First request ${E(fdayS(e.rows[e.rows.length-1].created_at))}</div>`:''}`)}</div>`;
   let body='';
@@ -3472,6 +3477,32 @@ html body.mv-menu .rail .rb .rbd{position:absolute!important;top:8px;right:10px;
 html body.mv-menu .rail .rb .rad{position:absolute;top:8px;right:8px;margin:0}
 html body.mv-menu .rail .rb.lock{opacity:.5}
 @media(max-width:860px){html body:not(.focus) .frame{margin:0!important;border-radius:0!important;padding:0 0 18px!important}.mvlg small{display:none}html body.mv-menu .rail{grid-template-columns:repeat(2,minmax(0,1fr));top:70px}}
+
+/* ---- layout pass: plain greeting + profile card ---- */
+html body .hero{background:transparent!important;color:var(--ink)!important;box-shadow:none!important;padding:6px 4px 8px!important;min-height:0!important}
+html body .hero h1{font-size:34px!important;color:var(--ink)!important}
+html body .hero p{color:var(--mu)!important;opacity:1!important}
+html body .hero svg.art{display:none!important}
+html body .k4{gap:16px!important}
+html body .kp b{font-size:40px!important}
+html body .mvprof{padding:0!important;overflow:visible!important}
+.mvpc{padding:26px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;border-bottom:1px solid rgba(0,0,0,.06)}
+.mvring{width:112px;height:112px;border-radius:50%;padding:7px;background:conic-gradient(#C4611A 0 85%,#E4E1DC 85% 100%);box-shadow:0 6px 16px rgba(196,97,26,.2)}
+.mvring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#E9F0DE;color:#44572F;font:700 32px "DM Sans",sans-serif;letter-spacing:-.02em}
+.mvnm{font:500 26px/1.15 "DM Sans",sans-serif;letter-spacing:-.015em;color:var(--ink)}
+.mvsub{color:var(--mu);font-size:14px}
+.mvchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+html body .mvchips .pill{border-radius:999px!important;background:linear-gradient(180deg,#fff,#F1EFEC);box-shadow:0 2px 6px rgba(60,50,40,.1);padding:3px 12px}
+.mvlk{display:flex;gap:10px;align-items:center;text-align:left;margin-top:10px;font-size:13.5px;color:#4a4b45;width:100%}
+.mvlk i{width:38px;height:38px;border-radius:50%;background:#E9F0DE;color:#44572F;display:grid;place-items:center;flex:none}
+html body .wcb .wf{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:9px 0;margin:0;border-bottom:1px solid rgba(0,0,0,.05)}
+html body .wcb .wf small{font-size:14px;letter-spacing:0;text-transform:none;color:var(--mu);font-weight:400;margin:0;flex:none}
+html body .wcb .wf>div{text-align:right;font-size:14.5px;min-width:0;overflow-wrap:anywhere}
+html body .wch{font-weight:500!important;font-size:17px!important;color:var(--ink)!important}
+html body .wtabs button{background:transparent!important;color:#55564f!important;font-weight:600!important}
+html body .wtabs button.on{background:linear-gradient(180deg,#3B3B3B,#161616 55%,#000)!important;color:#fff!important}
+html body .wchips button.on{background:linear-gradient(180deg,#E8914F,#C4611A)!important;border-color:#C4611A!important}
+html body .wchips button{border-radius:999px!important;background:linear-gradient(180deg,#fff,#F1EFEC)!important;border:1px solid #fff!important;box-shadow:0 2px 6px rgba(60,50,40,.1);color:#2b2c28!important}
 </style>
 <script id="mv-theme-js">
 (function(){
