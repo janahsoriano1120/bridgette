@@ -2272,7 +2272,7 @@ function wsView(){
   const fee=S.sch&&S.sch.fee?'PHP '+Number(S.sch.fee).toLocaleString('en-US'):'No fee set';
   const mvSt=(PL.stages||[]),mvCi=Math.max(0,mvSt.findIndex(x=>x.id===e.stage));
   const mvNotes=WN.rows.filter(n=>n.patient_key===nkey(e)).length;
-  const mvSteps=mvSt.map((x,i)=>`<div class="mvst ${i<mvCi?'dn':i===mvCi?'cur':''}"><i></i><b>${E(x.name)}</b><small>${i<mvCi?'Done':i===mvCi?'Current':'Next'}</small></div>`).join('');
+  const mvSteps=mvSt.map((x,i)=>`<div class="mvst ${i<mvCi?'dn':i===mvCi?'cur':''}" style="--i:${i}"><i></i><b>${E(x.name)}</b><small>${i<mvCi?'Done':i===mvCi?'Current':'Next'}</small></div>`).join('');
   const mvOv=`<div class="c mvovc"><div class="ch"><h3>Visit overview</h3><span class="pill po">${E((mvSt[mvCi]&&mvSt[mvCi].name)||'Patient')}</span></div><div class="mvsteps" style="--n:${mvSt.length||1}">${mvSteps}</div><div class="mvtiles"><div class="mvtile"><small>Next or last visit</small><b style="font-size:24px">${latest?E(phT(latest.start_at)):'None yet'}</b><em>${latest?E(bkWhere(latest)):''}</em></div><div class="mvtile"><small>Consultation fee</small><b>${E(fee.replace('PHP ','PHP '))}</b><em>${e.stage==='paid'?'Paid':e.stage==='waiting'?'Waiting for payment':''}</em></div><div class="mvtile"><small>Visits booked</small><b>${e.rows.length}</b><em>${e.kind==='a'?'Bridgette app':'Booking link'}</em></div><div class="mvtile"><small>Notes written</small><b>${mvNotes}</b><em>Visible to you only</em></div></div></div>`;
   const mvCrumb=S.focus?'':`<div class="mvcrumb"><button type="button" class="mvback" data-mvgo="patients" aria-label="Back to patients"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="mvbc">Patients <i>/</i> <b>${E(e.name)}</b></span><span style="flex:1"></span><button type="button" class="btn o" data-mvgo="messages">Message</button><button type="button" class="btn" data-chart="1">Start visit chart</button></div>`;
   const right=`<div class="wcol2"><div class="wsw"><button data-wnav="-1" ${idx<=0?'disabled':''} aria-label="Previous patient">&#8249;</button><select data-wsel="1" aria-label="Switch patient">${L.map(x=>`<option value="${E(x.key)}" ${x.key===e.key?'selected':''}>${E(x.name)}</option>`).join('')}</select><button data-wnav="1" ${idx>=L.length-1?'disabled':''} aria-label="Next patient">&#8250;</button></div>
@@ -3551,6 +3551,54 @@ html body.bg-cream:not(.focus) .frame{min-height:calc(125vh - 28px)!important;ma
 html body:not(.focus) main.main{min-height:60vh}
 html body:not(.focus) .rail,html body.bg-cream:not(.focus) .rail{background:transparent!important;border:0!important}
 html body{min-height:100vh}
+
+/* ================= motion ================= */
+@keyframes mvin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mvfade{from{opacity:0}to{opacity:1}}
+@keyframes mvpop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes mvgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mvpulse{0%{box-shadow:0 0 0 0 rgba(196,97,26,.38)}70%{box-shadow:0 0 0 11px rgba(196,97,26,0)}100%{box-shadow:0 0 0 0 rgba(196,97,26,0)}}
+@keyframes mvslide{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes mvfill{from{background-size:0 100%}to{background-size:100% 100%}}
+@keyframes mvrise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+/* page enter, staggered */
+#main.mv-enter>*{animation:mvin .5s cubic-bezier(.2,.7,.2,1) both}
+#main.mv-enter>*:nth-child(2){animation-delay:.05s}#main.mv-enter>*:nth-child(3){animation-delay:.1s}#main.mv-enter>*:nth-child(4){animation-delay:.15s}#main.mv-enter>*:nth-child(5){animation-delay:.2s}#main.mv-enter>*:nth-child(n+6){animation-delay:.25s}
+#main.mv-enter .k4>*,#main.mv-enter .mvtiles>*,#main.mv-enter .mvov>*>*{animation:mvin .55s cubic-bezier(.2,.7,.2,1) both}
+#main.mv-enter .k4>*:nth-child(2),#main.mv-enter .mvtiles>*:nth-child(2){animation-delay:.08s}#main.mv-enter .k4>*:nth-child(3),#main.mv-enter .mvtiles>*:nth-child(3){animation-delay:.16s}#main.mv-enter .k4>*:nth-child(4),#main.mv-enter .mvtiles>*:nth-child(4){animation-delay:.24s}
+/* side panel slides in, chart opens softly */
+html body:not(.focus) .rail{animation:mvslide .3s cubic-bezier(.2,.7,.2,1)}
+.dmod{animation:mvfade .25s ease both}.dmod .dform,.dmod .dprev #dpaper{animation:mvrise .45s cubic-bezier(.2,.7,.2,1) both}
+.bellp{animation:mvrise .25s ease both}
+/* hover, press */
+.c,.kp,.kc,.mvgrp,.mvtile,.pl,.tlc,.ovr,.wcol,.wmain{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,background .2s ease}
+html body .kp.ovk:hover,html body .kc:hover,html body .pl:hover,html body .tlc:hover,html body .mvtile:hover,html body .mvgrp:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(60,50,40,.16),inset 0 1px 0 #fff!important}
+html body .mvpr:hover,html body .ovr:hover{transform:translateX(3px)}
+.btn,.chst,.rb,.seg3 button,.wtabs button,.wchips button,.mvgrid,.mvback,.bellb,.srch{transition:background .2s ease,box-shadow .25s ease,transform .18s cubic-bezier(.2,.7,.2,1),color .2s ease}
+.btn:hover,.mvgrid:hover,.mvback:hover,.bellb:hover{transform:translateY(-1px)}
+.btn:active,.chst:active,.rb:active,.mvgrid:active,.mvback:active,.bellb:active,.seg3 button:active{transform:scale(.96)}
+.rb:hover{transform:translateX(3px)}
+html body .wtabs button,html body .seg3 button{position:relative}
+.mvg2>div,.wf{transition:background .2s}
+/* roadmap bar in the visit chart */
+html body .chs{display:flex;align-items:center;gap:0;margin-left:22px}
+html body .chst{position:relative;display:flex;align-items:center;gap:9px;border:0!important;background:none!important;border-radius:999px;padding:6px 12px 6px 6px;color:#7A7B74;font:600 14px "DM Sans",sans-serif}
+html body .chst+.chst{margin-left:34px}
+html body .chst+.chst:before{content:"";position:absolute;left:-32px;top:50%;width:30px;height:4px;margin-top:-2px;border-radius:4px;background:#E4E1DC linear-gradient(90deg,#5C7340,#5C7340) no-repeat;background-size:0 100%}
+html body .chst.ok+.chst:before{background-size:100% 100%;animation:mvfill .6s ease both}
+html body .chst i{width:28px;height:28px;border-radius:50%;background:#E4E1DC;color:#6b6a63;font:700 13px "DM Sans",sans-serif;display:grid;place-items:center;flex:none;position:relative}
+html body .chst:hover{color:var(--ink)}html body .chst:hover i{transform:scale(1.08)}
+html body .chst.on{color:var(--td)}
+html body .chst.on i{background:linear-gradient(180deg,#E8914F,#C4611A);color:#fff;animation:mvpop .45s both,mvpulse 2.4s 1s infinite}
+html body .chst.ok{color:#44572F}
+html body .chst.ok i{background:linear-gradient(180deg,#78914F,#5C7340);font-size:0;animation:mvpop .45s both}
+html body .chst.ok i:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+/* visit overview roadmap */
+#main.mv-enter .mvst i{animation:mvpop .5s both;animation-delay:calc(var(--i,0)*.14s + .1s)}
+#main.mv-enter .mvst:before{transform-origin:left center;animation:mvgrow .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.14s)}
+#main.mv-enter .mvst.cur i{animation:mvpop .5s both calc(var(--i,0)*.14s + .1s),mvpulse 2.4s 1.2s infinite}
+.mvst b,.mvst small{transition:color .3s}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 <script id="mv-theme-js">
 (function(){
@@ -3571,6 +3619,30 @@ document.addEventListener('click',function(e){
  if(e.target.closest&&e.target.closest('#mvgrid')){setCol(!document.body.classList.contains('mv-collapsed'));return}
  if(window.innerWidth<=860&&e.target.closest&&e.target.closest('.rail .rb'))setCol(true)
 });
+})();
+</script>
+<script id="mv-motion-js">
+(function(){
+var last='',t=0;
+function count(root){
+ root.querySelectorAll('.kp b,.mvtile b').forEach(function(b){
+  var n=b.firstChild;if(!n||n.nodeType!==3)return;var txt=n.nodeValue.trim();if(!/^\d{1,5}$/.test(txt))return;
+  var end=parseInt(txt,10);if(!end)return;var t0=null;
+  function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/700),e=1-Math.pow(1-p,3);n.nodeValue=String(Math.round(end*e));if(p<1)requestAnimationFrame(step);else n.nodeValue=String(end)}
+  n.nodeValue='0';requestAnimationFrame(step)});
+}
+function wrap(){
+ var orig=window.render;if(typeof orig!=='function'||orig.__mv)return;
+ var w=function(){
+  orig.apply(this,arguments);
+  try{
+   var key=[S.v,S.wk,S.wt].join('|');
+   if(key!==last){last=key;var m=document.getElementById('main');if(m){m.classList.remove('mv-enter');void m.offsetWidth;m.classList.add('mv-enter');clearTimeout(t);t=setTimeout(function(){m.classList.remove('mv-enter')},1400);count(m)}}
+  }catch(e){}
+ };
+ w.__mv=1;window.render=w;
+}
+wrap();
 })();
 </script>
 </body></html>
