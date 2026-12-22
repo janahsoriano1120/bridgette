@@ -2319,10 +2319,10 @@ function mvFacts(pl){
   const snap=pl.snapshot||{},pt=pl.patient||{},team=snap.care_team||[],toks=[];
   String(pt.name||'').split(/\s+/).forEach(w=>{if(w.length>2)toks.push(w)});
   team.forEach(d=>String(d.name||'').split(/\s+/).forEach(w=>{if(w.length>3&&!/^(dra?|md|rdn|pt)\.?$/i.test(w))toks.push(w)}));
-  const clean=t=>{let x=String(t||'');toks.forEach(w=>{x=x.replace(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),'[name]')});return x.slice(0,700);};
+  const clean=t=>{let x=String(t||'');toks.forEach(w=>{x=x.replace(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),'[name]')});return x.slice(0,400);};
   let age=null;if(pt.dob){const b=new Date(pt.dob);if(!isNaN(b)){age=Math.floor((Date.now()-b.getTime())/31557600000);}}
   const by={};(pl.labs||[]).forEach(r=>{const v=Number(r.value);if(!r.test||isNaN(v))return;(by[r.test]=by[r.test]||[]).push({date:r.date,value:v,unit:r.unit,low:r.low,high:r.high});});
-  const labs=Object.keys(by).map(n=>{const a=by[n].sort((x,y)=>String(x.date).localeCompare(String(y.date))).slice(-6),L=a[a.length-1];return {test:n,unit:L.unit||'',report_low:L.low,report_high:L.high,values:a.map(x=>({date:x.date,value:x.value}))};});
+  const labs=Object.keys(by).map(n=>{const a=by[n].sort((x,y)=>String(x.date).localeCompare(String(y.date))).slice(-3),L=a[a.length-1];return {test:n,unit:L.unit||'',report_low:L.low,report_high:L.high,values:a.map(x=>({date:x.date,value:x.value}))};});
   const f={age:age,sex:pt.sex||null,
     conditions:(snap.conditions||[]).map(c=>({name:clean(c.name),status:c.status||'current',year:c.year||null})),
     surgeries:(snap.surgeries||[]).map(x=>({procedure:clean(x.procedure),year:x.surgery_year||null})),
