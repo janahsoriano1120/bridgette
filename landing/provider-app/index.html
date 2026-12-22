@@ -2270,6 +2270,11 @@ function wsView(){
   const evs=wsEvents(e).filter(x=>!S.waf||S.waf==='all'||x.k===S.waf);
   const act=`<div class="wmain" style="margin-top:14px"><div class="wacth"><h3 style="margin:0">Recent activity</h3><div class="wchips">${[['all','All'],['note','Notes'],['req','Requests'],['visit','Visits']].map(f=>`<button data-waf="${f[0]}" class="${(S.waf||'all')===f[0]?'on':''}">${f[1]}</button>`).join('')}</div></div><div class="wpad">${evs.length?evs.map(x=>`<div class="wev"><i></i><div><b>${E(x.h)}</b>${x.d?`<div>${E(x.d.slice(0,300))}</div>`:''}<div class="sub">${E(new Date(x.t).toLocaleDateString('en-US',{timeZone:'Asia/Manila',month:'short',day:'numeric',year:'numeric'}))}</div></div></div>`).join(''):'<div class="sub">Nothing here yet.</div>'}</div></div>`;
   const fee=S.sch&&S.sch.fee?'PHP '+Number(S.sch.fee).toLocaleString('en-US'):'No fee set';
+  const mvSt=(PL.stages||[]),mvCi=Math.max(0,mvSt.findIndex(x=>x.id===e.stage));
+  const mvNotes=WN.rows.filter(n=>n.patient_key===nkey(e)).length;
+  const mvSteps=mvSt.map((x,i)=>`<div class="mvst ${i<mvCi?'dn':i===mvCi?'cur':''}"><i></i><b>${E(x.name)}</b><small>${i<mvCi?'Done':i===mvCi?'Current':'Next'}</small></div>`).join('');
+  const mvOv=`<div class="c mvovc"><div class="ch"><h3>Visit overview</h3><span class="pill po">${E((mvSt[mvCi]&&mvSt[mvCi].name)||'Patient')}</span></div><div class="mvsteps" style="--n:${mvSt.length||1}">${mvSteps}</div><div class="mvtiles"><div class="mvtile"><small>Next or last visit</small><b style="font-size:24px">${latest?E(phT(latest.start_at)):'None yet'}</b><em>${latest?E(bkWhere(latest)):''}</em></div><div class="mvtile"><small>Consultation fee</small><b>${E(fee.replace('PHP ','PHP '))}</b><em>${e.stage==='paid'?'Paid':e.stage==='waiting'?'Waiting for payment':''}</em></div><div class="mvtile"><small>Visits booked</small><b>${e.rows.length}</b><em>${e.kind==='a'?'Bridgette app':'Booking link'}</em></div><div class="mvtile"><small>Notes written</small><b>${mvNotes}</b><em>Visible to you only</em></div></div></div>`;
+  const mvCrumb=S.focus?'':`<div class="mvcrumb"><button type="button" class="mvback" data-mvgo="patients" aria-label="Back to patients"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="mvbc">Patients <i>/</i> <b>${E(e.name)}</b></span><span style="flex:1"></span><button type="button" class="btn o" data-mvgo="messages">Message</button><button type="button" class="btn" data-chart="1">Start visit chart</button></div>`;
   const right=`<div class="wcol2"><div class="wsw"><button data-wnav="-1" ${idx<=0?'disabled':''} aria-label="Previous patient">&#8249;</button><select data-wsel="1" aria-label="Switch patient">${L.map(x=>`<option value="${E(x.key)}" ${x.key===e.key?'selected':''}>${E(x.name)}</option>`).join('')}</select><button data-wnav="1" ${idx>=L.length-1?'disabled':''} aria-label="Next patient">&#8250;</button></div>
   <div class="wcol">${wsCard('stg','Pipeline stage','#5C7340',stSel(e)+`<div class="sub" style="margin-top:8px">Consultation fills in on the day of the visit.</div>`)}
   ${wsCard('pay','Payment','#C4611A',`<div class="sub">Consultation fee</div><b>${E(fee)}</b>${(e.stage==='accepted'||e.stage==='waiting')?'<div style="margin-top:10px"><button class="btn o sm" data-wpaid="1">Mark as paid</button></div>':''}`)}
@@ -2277,7 +2282,7 @@ function wsView(){
   ${wsCard('act','Visit actions','#5C7340',latest?bkActs(latest)||'<div class="sub">No actions for this visit.</div>':'<div class="sub">No booked visit.</div>')}
   ${S.focus?'':`<div style="padding:10px 14px"><button class="btn o sm" data-wfocus="1">Open full page</button></div>`}</div></div>`;
   const bar=S.focus?focusBar():'';
-  return bar+`<div class="wsg3">${brief}<div style="min-width:0">${centerTop}${act}</div>${right}</div>`;
+  return bar+mvCrumb+`<div class="wsg3">${brief}<div style="min-width:0;display:grid;gap:16px">${mvOv}${centerTop}${act}</div>${right}</div>`;
 }
 const GROUPS=[{v:['patients','patient','ws','requests','messages'],tabs:[['patients','Patients'],['requests','Requests'],['messages','Messages']]},{v:['calendar','schedule'],tabs:[['calendar','Calendar'],['schedule','Schedule']]}];
 function subBar(){
@@ -3493,6 +3498,59 @@ html body .ovcal .dayr,html body .ovcal .lockb{max-width:none!important;width:10
 .mvg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}.mvg2 small{display:block;color:var(--mu);font-size:13px}.mvg2 b{font-weight:500;font-size:15px;overflow-wrap:anywhere}
 html body .wsg3{grid-template-columns:320px minmax(0,1fr) 320px!important;gap:18px!important}
 @media(max-width:1100px){html body .wsg3{grid-template-columns:1fr!important}}
+
+/* ---- profile card, greeting, label rows (restored) ---- */
+html body .hero{background:transparent!important;color:var(--ink)!important;box-shadow:none!important;padding:6px 4px 8px!important;min-height:0!important}
+html body .hero h1{font-size:34px!important;color:var(--ink)!important}
+html body .hero p{color:var(--mu)!important;opacity:1!important}
+html body .hero svg.art{display:none!important}
+html body .k4{gap:16px!important}
+html body .kp b{font-size:40px!important}
+html body .mvprof{padding:0!important;overflow:hidden!important}
+html body .mvpc{padding:26px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;border-bottom:1px solid rgba(0,0,0,.06)}
+html body .mvring{width:112px;height:112px;border-radius:50%;padding:7px;background:conic-gradient(#C4611A 0 85%,#E4E1DC 85% 100%);box-shadow:0 6px 16px rgba(196,97,26,.2);flex:none}
+html body .mvring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#E9F0DE;color:#44572F;font:700 32px "DM Sans",sans-serif;letter-spacing:-.02em}
+html body .mvnm{font:500 26px/1.15 "DM Sans",sans-serif;letter-spacing:-.015em;color:var(--ink)}
+html body .mvsub{color:var(--mu);font-size:14px}
+html body .mvchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+html body .mvchips .pill{border-radius:999px!important;background:linear-gradient(180deg,#fff,#F1EFEC);box-shadow:0 2px 6px rgba(60,50,40,.1);padding:3px 12px}
+html body .mvlk{display:flex;gap:10px;align-items:center;text-align:left;margin-top:10px;font-size:13.5px;color:#4a4b45;width:100%}
+html body .mvlk i{width:38px;height:38px;border-radius:50%;background:#E9F0DE;color:#44572F;display:grid;place-items:center;flex:none}
+html body .wcb .wf{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:9px 0;margin:0;border-bottom:1px solid rgba(0,0,0,.05)}
+html body .wcb .wf small{font-size:14px;letter-spacing:0;text-transform:none;color:var(--mu);font-weight:400;margin:0;flex:none}
+html body .wcb .wf>div{text-align:right;font-size:14.5px;min-width:0;overflow-wrap:anywhere}
+html body .wch{font-weight:500!important;font-size:17px!important;color:var(--ink)!important}
+html body .wtabs button{background:transparent!important;color:#55564f!important;font-weight:600!important}
+html body .wtabs button.on{background:linear-gradient(180deg,#3B3B3B,#161616 55%,#000)!important;color:#fff!important}
+html body .wchips button.on{background:linear-gradient(180deg,#E8914F,#C4611A)!important;border-color:#C4611A!important}
+html body .wchips button{border-radius:999px!important;background:linear-gradient(180deg,#fff,#F1EFEC)!important;border:1px solid #fff!important;box-shadow:0 2px 6px rgba(60,50,40,.1);color:#2b2c28!important}
+
+/* ---- visit overview + breadcrumb ---- */
+.mvcrumb{display:flex;align-items:center;gap:12px;padding:0 4px 16px}
+.mvback{width:46px;height:46px;border-radius:50%;border:1px solid #fff;background:linear-gradient(180deg,#fff,#EFEDEA);box-shadow:0 2px 8px rgba(60,50,40,.12),inset 0 1px 0 #fff;display:grid;place-items:center;color:#2b2c28;cursor:pointer;padding:0}
+.mvbc{font-size:20px;color:var(--mu)}.mvbc i{font-style:normal;margin:0 4px}.mvbc b{color:var(--ink);font-weight:600}
+.mvsteps{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));margin:20px 0 26px}
+.mvst{text-align:center;position:relative;min-width:0}
+.mvst i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 8px;background:#E4E1DC;position:relative;z-index:1}
+.mvst i:after{content:"";position:absolute;inset:11px;border-radius:50%;background:#B7B2A8}
+.mvst.dn i{background:#5C7340}.mvst.dn i:after{background:#fff}
+.mvst.cur i{background:#C4611A;box-shadow:0 0 0 8px rgba(196,97,26,.15)}.mvst.cur i:after{background:#fff}
+.mvst:before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:4px;background:#E4E1DC}
+.mvst:first-child:before{display:none}.mvst.dn:before,.mvst.cur:before{background:#5C7340}
+.mvst b{display:block;font-weight:500;font-size:14px}.mvst small{color:var(--mu);font-size:12.5px}.mvst.cur b{color:var(--td)}
+.mvtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mvtile{border-radius:22px;background:linear-gradient(180deg,#fff,#F6F4F1);border:1px solid #fff;box-shadow:0 2px 10px rgba(60,50,40,.08);padding:16px 18px;min-width:0}
+.mvtile small{color:var(--mu);font-size:14px;display:block}
+.mvtile b{display:block;font:400 34px/1.15 "DM Sans",sans-serif;letter-spacing:-.02em;margin-top:2px}
+.mvtile em{font-style:normal;color:var(--gd);font-weight:600;font-size:13.5px}
+html body .mvnm{font-size:30px}
+
+/* ---- fill the screen, no square cream box ---- */
+html body.bg-cream:not(.focus) .col,html body:not(.focus) .col{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+html body.bg-cream:not(.focus) .frame{min-height:calc(125vh - 28px)!important;margin:14px!important;border-radius:30px!important;background:linear-gradient(155deg,#FDFCFB,#F3F1EF 55%,#EBE8E5)!important;border:1px solid #fff!important;box-shadow:0 24px 60px rgba(50,45,40,.22),inset 0 1px 0 #fff!important}
+html body:not(.focus) main.main{min-height:60vh}
+html body:not(.focus) .rail,html body.bg-cream:not(.focus) .rail{background:transparent!important;border:0!important}
+html body{min-height:100vh}
 </style>
 <script id="mv-theme-js">
 (function(){
@@ -3509,6 +3567,7 @@ setCol(pref===null?window.innerWidth<=860:pref==='0');
 build();
 new MutationObserver(function(){if(!tb.querySelector('#mvgrid')||!tb.querySelector('.mvlg'))build()}).observe(tb,{childList:true});
 document.addEventListener('click',function(e){
+ var gb=e.target.closest&&e.target.closest('[data-mvgo]');if(gb){try{S.v=gb.dataset.mvgo;render()}catch(x){}return}
  if(e.target.closest&&e.target.closest('#mvgrid')){setCol(!document.body.classList.contains('mv-collapsed'));return}
  if(window.innerWidth<=860&&e.target.closest&&e.target.closest('.rail .rb'))setCol(true)
 });
