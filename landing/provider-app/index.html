@@ -2353,11 +2353,22 @@ window.hsIdOf=function(k){const r=HS.rows.find(x=>x.patient_key===k);return r?r.
 window.hsKeyOf=function(id){const r=HS.rows.find(x=>x.id===id);return r?r.patient_key:''};
 window.hsOpenPatient=function(k){const p=P.find(x=>(x.email||'').toLowerCase()===k);if(!p)return false;S.focus=false;S.v='ws';S.wk='a:'+p.uid;S.wt='record';return true;};
 window.bkBind=function(){return bkBind()};
+window.hsAddToPatient=function(k){
+  const a=HSAI[k];if(!a||a.st!=='ok')return;
+  const p=P.find(x=>(x.email||'').toLowerCase()===k);
+  if(!p){wnToast('This patient is not connected through the Bridgette app, so there is nowhere to add it yet.');return;}
+  const d=a.d,secs=(d.sections||[]).filter(x=>x&&(x.points||[]).length);
+  const txt=String(d.overview||'')+'\n\n'+secs.map(x=>x.title+'\n'+x.points.map(y=>'- '+y).join('\n')).join('\n\n')+'\n\nDrafted with AI from the health story you shared, then reviewed by '+wnName()+'.';
+  wnOpen(p.uid);
+  const t=document.getElementById('wnT'),n=document.getElementById('wnN');
+  if(t)t.value='Summary of your shared health story';
+  if(n)n.value=txt.slice(0,6000);
+};
 function hsKeep(fn){const y=window.scrollY,m=document.getElementById('main'),mt=m?m.scrollTop:0;fn();if(S.v==='requests'&&typeof bkBind==='function'){try{bkBind();}catch(_){}}window.scrollTo(0,y);if(m)m.scrollTop=mt;}
 function mvAiCard(key,fn,sharedAt){
   let a=HSAI[key];if(a&&a.st==='ok'&&a.shared!==sharedAt)a=null;
   const busy=a&&a.st==='load',has=a&&a.st==='ok';
-  const btn=`<button type="button" class="btn hsgen" style="background:linear-gradient(180deg,#6B8650,#4E6636)!important;color:#fff!important;border:1px solid #4E6636!important" data-hsai="${E(key)}" ${busy?'disabled':''}>${busy?'Writing summary':has?'Generate again':'Generate summary with AI'}</button>`;
+  const btn=`<button type="button" class="btn hsgen" style="background:linear-gradient(180deg,#6B8650,#4E6636)!important;color:#fff!important;border:1px solid #4E6636!important" data-hsai="${E(key)}" ${busy?'disabled':''}>${busy?'Writing summary':has?'Generate again':'Generate summary with AI'}</button>`+(has?`<button type="button" class="btn o" data-hsadd="${E(key)}">Add to patient's dashboard</button>`:'');
   const head=`<div class="ch"><h3>AI summary</h3><span class="pill pn">Paid plan</span><span style="flex:1"></span>${btn}</div>`;
   if(busy)return `<section class="c hsai" id="hsf-ai">${head}<div class="hsask"><i></i><i></i><i></i><i></i></div></section>`;
   if(a&&a.st==='err')return `<section class="c hsai" id="hsf-ai">${head}<div class="mvem">The summary could not be made right now. Your health story is unchanged.</div><div class="mvem" style="font-size:12.5px;word-break:break-word">Reason: ${E(a.msg||'unknown')}</div></section>`;
@@ -3910,6 +3921,7 @@ document.addEventListener('click',function(e){
  var q4=e.target.closest&&e.target.closest('[data-hss]');if(q4){try{S.hss=q4.getAttribute('data-hss');hsKeep(render)}catch(x){}return}
  var q5=e.target.closest&&e.target.closest('[data-hsfull]');if(q5){try{S.hsb={v:S.v,wk:S.wk};S.hsk=q5.getAttribute('data-hsfull');S.hsx=[];S.hsall=false;S.hsm='all';S.hss='all';S.v='hsfull';try{var hid=window.hsIdOf(S.hsk);if(hid)history.pushState(null,'',location.pathname+location.search+'#/health-story/'+hid)}catch(_){}render();window.scrollTo(0,0)}catch(x){}return}
  var q6=e.target.closest&&e.target.closest('[data-hsback]');if(q6){try{var bk=S.hsb||{v:'patients'};try{if(/^#\/health-story\//.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(_){}S.v=bk.v;if(bk.wk!==undefined)S.wk=bk.wk;render();if(S.v==='requests'&&typeof bkBind==='function'){try{bkBind()}catch(_){}}}catch(x){}return}
+ var q10=e.target.closest&&e.target.closest('[data-hsadd]');if(q10){try{window.hsAddToPatient(q10.getAttribute('data-hsadd'))}catch(x){}return}
  var q9=e.target.closest&&e.target.closest('[data-hscr]');if(q9){try{if(/^#\/health-story\//.test(location.hash))history.replaceState(null,'',location.pathname+location.search);if(q9.getAttribute('data-hscr')==='patient'&&window.hsOpenPatient(S.hsk)){render()}else if(q9.getAttribute('data-hscr')==='patient'){var bk2=S.hsb||{v:'patients'};S.v=bk2.v;render();if(S.v==='requests'&&typeof window.bkBind==='function'){try{window.bkBind()}catch(_){}}}else{S.focus=false;S.v='patients';render()}window.scrollTo(0,0)}catch(x){}return}
  var q7=e.target.closest&&e.target.closest('[data-hsai]');if(q7){try{hsAiRun(q7.getAttribute('data-hsai'))}catch(x){}return}
  var q8=e.target.closest&&e.target.closest('[data-hsgo]');if(q8){try{var tg=document.getElementById(q8.getAttribute('data-hsgo'));if(tg)tg.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}return}
