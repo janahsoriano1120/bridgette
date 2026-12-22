@@ -724,7 +724,7 @@ details.dsec>summary{cursor:pointer;font-weight:700;color:#3b3c38}
 .mvbl:hover{text-decoration:underline;color:#1D1E20}
 <style id="hs-gen-css">
 .hsai .ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.btn.hsgen{background:linear-gradient(180deg,#6B8650,#4E6636);color:#fff;border:1px solid #4E6636;box-shadow:0 6px 14px rgba(78,102,54,.28),inset 0 1px 0 rgba(255,255,255,.28)}
+.hsai .btn.hsgen,button.btn.hsgen{background:linear-gradient(180deg,#6B8650,#4E6636)!important;color:#fff!important;border:1px solid #4E6636!important;box-shadow:0 6px 14px rgba(78,102,54,.28),inset 0 1px 0 rgba(255,255,255,.28)!important}
 .btn.hsgen:hover{filter:brightness(1.05)}.btn.hsgen[disabled]{opacity:.65;cursor:default}
 </style>
 </head><body>
@@ -2342,9 +2342,10 @@ async function hsAiRun(key){
   try{
     const res=await sb.functions.invoke('summarize-story',{body:{facts:mvFacts(r.payload)}});
     let d=res.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){}}
-    if(res.error||!d||d.error||!d.overview)throw new Error('failed');
+    if(res.error){let t='';try{t=await res.error.context.text()}catch(_){}throw new Error((t||res.error.message||'request failed').slice(0,300));}
+    if(!d||d.error||!d.overview)throw new Error(String(d&&d.error||'empty answer').slice(0,300));
     HSAI[key]={st:'ok',d:d,shared:r.shared_at,at:new Date().toISOString()};
-  }catch(e){HSAI[key]={st:'err'};}
+  }catch(e){HSAI[key]={st:'err',msg:String(e&&e.message||e)};}
   if(S.v==='hsfull'&&S.hsk===key)hsKeep(render);
 }
 window.hsKeep=function(fn){return hsKeep(fn)};window.hsAiRun=function(k){return hsAiRun(k)};
@@ -2359,7 +2360,7 @@ function mvAiCard(key,fn,sharedAt){
   const btn=`<button type="button" class="btn hsgen" data-hsai="${E(key)}" ${busy?'disabled':''}>${busy?'Writing summary':has?'Generate again':'Generate summary with AI'}</button>`;
   const head=`<div class="ch"><h3>AI summary</h3><span class="pill pn">Paid plan</span><span style="flex:1"></span>${btn}</div>`;
   if(busy)return `<section class="c hsai" id="hsf-ai">${head}<div class="hsask"><i></i><i></i><i></i><i></i></div></section>`;
-  if(a&&a.st==='err')return `<section class="c hsai" id="hsf-ai">${head}<div class="mvem">The summary could not be made right now. Your health story is unchanged. Try again in a moment.</div></section>`;
+  if(a&&a.st==='err')return `<section class="c hsai" id="hsf-ai">${head}<div class="mvem">The summary could not be made right now. Your health story is unchanged.</div><div class="mvem" style="font-size:12.5px;word-break:break-word">Reason: ${E(a.msg||'unknown')}</div></section>`;
   if(!a)return `<section class="c hsai" id="hsf-ai">${head}<div class="mvem">Summarizes only what ${E(fn)} shared, across the care team notes, medicines, labs, lifestyle logs and records. Names are removed before it is sent. It is not a diagnosis.</div></section>`;
   const d=a.d,secs=(d.sections||[]).filter(x=>x&&(x.points||[]).length);
   return `<section class="c hsai" id="hsf-ai">${head}<p class="hsov">${E(d.overview)}</p><div class="hsgr">${secs.map(x=>`<div><div class="mvsh">${E(x.title)}</div><ul>${x.points.map(y=>`<li>${E(y)}</li>`).join('')}</ul></div>`).join('')}</div><div class="mvfoot">Made ${E(mvDay(a.at))}. Written by AI from what ${E(fn)} shared. Names are removed before it is sent. It only organizes what was shared. It is not a diagnosis or medical advice. Check the sections below for the full record.</div></section>`;
