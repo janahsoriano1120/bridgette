@@ -1934,7 +1934,7 @@ document.addEventListener('click',async e=>{
 });
 function bkDetail(b){
   const fld=(k,v)=>v?`<div style="margin:8px 0"><div class="sub" style="font-size:12.5px">${k}</div><div>${E(v)}</div></div>`:'';
-  return `${fld('Birthdate',b.patient_dob)}${fld('Age',b.patient_age!=null?String(b.patient_age):'')}${fld('Sex',b.patient_sex)}${fld('City',b.patient_city)}${fld('Allergies',b.allergies)}${fld('Family history',b.family_history)}${fld('Past surgeries',b.past_surgeries)}${fld('Chief complaint',b.chief_complaint)}${fld('Symptoms',b.symptoms)}${fld('How long',b.duration)}${fld('Purpose',b.purpose)}${fld('Chronic conditions',b.chronic_conditions)}${fld('Medicines',b.medications)}${bkOther(b)}${bkFiles(b)}${fld('Email',b.patient_email)}${fld('Mobile',b.patient_phone)}<div class="sub" style="margin-top:8px">Entered by the patient on your booking page. Only you can see this.</div>`;
+  return `${fld('Birthdate',b.patient_dob)}${fld('Age',b.patient_age!=null?String(b.patient_age):'')}${fld('Sex',b.patient_sex)}${fld('City',b.patient_city)}${fld('Allergies',b.allergies)}${fld('Family history',b.family_history)}${fld('Past surgeries',b.past_surgeries)}${fld('Chief complaint',b.chief_complaint)}${fld('Symptoms',b.symptoms)}${fld('How long',b.duration)}${fld('Purpose',b.purpose)}${fld('Chronic conditions',b.chronic_conditions)}${fld('Medicines',b.medications)}${bkOther(b)}${bkFiles(b)}${fld('Email',b.patient_email)}${fld('Mobile',b.patient_phone)}<div class="sub" style="margin-top:8px">${bkHsOf(b)?'Shared by '+E(String(b.patient_name||'the patient').trim().split(/\s+/)[0])+' through the Bridgette app. Their health story is under View health story. They can stop sharing any time.':'Entered by the patient on your booking page. Only you can see this.'}</div>`;
 }
 function bkActs(b){
   const st=b.status,past=new Date(b.end_at)<new Date();
@@ -1944,10 +1944,17 @@ function bkActs(b){
   return '';
 }
 function bkPill(b){const past=new Date(b.end_at)<new Date();return b.status==='accepted'?'<span class="pill pg">Accepted</span>':b.status==='declined'?'<span class="pill po">Declined</span>':past?'<span class="pill po">Expired</span>':'<span class="pill pk">Needs your reply</span>';}
+function bkHsOf(b){try{const k=String(b.patient_email||'').toLowerCase();const r=HS.rows.find(x=>x.patient_key===k);return r&&r.payload&&r.payload.snapshot?r:null;}catch(_){return null;}}
+function mvHsTabsOf(pl){return [['team','Care team and notes'],['meds','Medications and history']].concat((pl.includes&&pl.includes.labs===false)?[]:[['labs','Labs and trends']],(pl.includes&&pl.includes.lifestyle)?[['life','Lifestyle']]:[],(pl.records||[]).length?[['recs','Uploaded records']]:[]);}
+function bkHsPanel(b,hs){
+  const pl=hs.payload,fn=String(b.patient_name||'the patient').trim().split(/\s+/)[0],tabs=mvHsTabsOf(pl),t=tabs.some(x=>x[0]===S.hst)?S.hst:'team';
+  const ent=(typeof ENT==='function'?ENT():[]).find(e=>e.kind==='l'&&e.rows.some(r=>r.id===b.id));
+  return `<div class="bkhs"><div class="bkhh"><div><b>${E(fn)}'s health story</b><span>Snapshot shared ${E(mvDay(hs.shared_at))}. Live connection is off, so you see what ${E(fn)} last shared.</span></div>${ent?`<button type="button" class="btn o sm" data-mvopen="${E(ent.key)}">Open patient page</button>`:''}</div><div class="mvhst">${tabs.map(x=>`<button type="button" data-hst="${x[0]}" class="${t===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><div class="mvhsb">${mvHsBody(pl,t,fn)}</div><div class="mvfoot">Entered by ${E(fn)} and their providers. Bridgette has not verified it. ${E(fn)} can stop sharing any time.</div></div>`;
+}
 function bkRow(b){
-  const open=BK.open===b.id;
+  const open=BK.open===b.id,hs=bkHsOf(b),hsOpen=hs&&BK.hs===b.id;
   const detail=open?`<div style="padding:4px 0 8px 46px">${bkDetail(b)}</div>`:'';
-  return `<div class="row" style="flex-wrap:wrap">${av(b.patient_name||'P',36)}<div class="g"><b>${E(b.patient_name)}</b> ${bkPill(b)}<br><span class="sub">${E(phT(b.start_at))} | ${E(bkWhere(b))}</span><br><span class="sub">${E((b.chief_complaint||'').slice(0,110))}</span></div><button class="btn o sm" data-bk-open="${E(b.id)}">${open?'Hide intake':'See intake'}</button>${bkActs(b)}</div>${detail}`;
+  return `<div class="row" style="flex-wrap:wrap">${av(b.patient_name||'P',36)}<div class="g"><b>${E(b.patient_name)}</b> ${bkPill(b)}${hs?' <span class="pill pn">Bridgette patient</span>':''}<br><span class="sub">${E(phT(b.start_at))} | ${E(bkWhere(b))}</span><br><span class="sub">${E((b.chief_complaint||'').slice(0,110))}</span></div>${hs?`<button class="btn sm" data-bk-hs="${E(b.id)}">${hsOpen?'Hide health story':'View health story'}</button>`:''}<button class="btn o sm" data-bk-open="${E(b.id)}">${open?'Hide intake':'See intake'}</button>${bkActs(b)}</div>${detail}${hsOpen?bkHsPanel(b,hs):''}`;
 }
 function requestsView(){
   const head=`<div class="c" style="margin-bottom:14px"><h1 style="font-size:24px">Appointment requests</h1><div class="sub">Patients ask for a time on your booking link. Accept or decline each one. Times are Philippine time.</div></div>`;
@@ -1969,6 +1976,8 @@ function bkRefresh(){
 function bkBind(){
   const upd=async(id,status)=>{const r=await sb.from('booking_requests').update({status}).eq('id',id);if(r.error){wnToast('Could not update: '+r.error.message);return false;}await loadBk();return true;};
   document.querySelectorAll('[data-bk-open]').forEach(e=>e.onclick=()=>{BK.open=BK.open===e.dataset.bkOpen?null:e.dataset.bkOpen;bkRefresh();});
+  document.querySelectorAll('[data-bk-hs]').forEach(e=>e.onclick=()=>{BK.hs=BK.hs===e.dataset.bkHs?null:e.dataset.bkHs;bkRefresh();});
+  document.querySelectorAll('[data-mvopen]').forEach(e=>e.onclick=()=>{S.v='ws';S.wk=e.dataset.mvopen;render();});
   document.querySelectorAll('[data-bk-yes]').forEach(e=>e.onclick=async()=>{e.disabled=true;if(await upd(e.dataset.bkYes,'accepted')){wnToast('Accepted. They are now in your Patients as Accepted. Add it to Google Calendar and send the confirmation.');}bkRefresh();});
   document.querySelectorAll('[data-bk-no]').forEach(e=>e.onclick=async()=>{e.disabled=true;if(await upd(e.dataset.bkNo,'declined')){wnToast('Declined. That time is open again.');}bkRefresh();});
   document.querySelectorAll('[data-bk-copymsg]').forEach(e=>e.onclick=()=>{const b=BK.rows.find(x=>x.id===e.dataset.bkCopymsg);if(!b)return;(navigator.clipboard?navigator.clipboard.writeText(bkMsg(b)):Promise.reject()).then(()=>{e.textContent='Copied';setTimeout(()=>e.textContent='Copy message',1800)}).catch(()=>wnToast('Could not copy. Use Email patient instead.'));});
@@ -3736,6 +3745,12 @@ html body .chst.ok i:after{content:"";width:6px;height:11px;border:solid #fff;bo
 .mvonly{font-size:11px;background:rgba(0,0,0,.06);border-radius:8px;padding:1px 7px;margin-left:4px}
 @media(max-width:900px){.mvm3{grid-template-columns:1fr}.mvcm{grid-template-columns:auto 1fr}}
 @media(prefers-reduced-motion:reduce){.mvsp path{animation:none;stroke-dashoffset:0}.mvlink.on>i{animation:none}.mvhsb,.mvbd{animation:none}}
+
+/* ---- requests: Bridgette patient story ---- */
+.bkhs{margin:2px 0 14px 46px;border:1px solid rgba(0,0,0,.06);background:rgba(255,255,255,.6);border-radius:18px;padding:14px 0 0;animation:mvfade .35s ease both}
+.bkhh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:0 18px 8px}
+.bkhh b{display:block;font:500 16px "DM Sans",sans-serif}.bkhh span{color:var(--mu);font-size:13px}
+@media(max-width:700px){.bkhs{margin-left:0}}
 </style>
 <script id="mv-theme-js">
 (function(){
