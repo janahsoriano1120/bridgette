@@ -2237,6 +2237,11 @@ function wsEvents(e){
   if(e.kind==='a'&&e.p.since)ev.push({t:e.p.since,k:'req',h:'Connected in the Bridgette app',d:''});
   return ev.sort((a,b)=>new Date(b.t)-new Date(a.t));
 }
+function mvIntake(b){
+  const g=(t,rows,extra)=>{const r=rows.filter(x=>x[1]);if(!r.length&&!extra)return '';return `<div class="mvgrp"><h4>${t}</h4>${r.length?`<div class="mvg2">${r.map(x=>`<div><small>${x[0]}</small><b>${E(x[1])}</b></div>`).join('')}</div>`:''}${extra||''}</div>`;};
+  const n=b.patient_age!=null?String(b.patient_age):'';
+  return `<div class="mvint">${g('Visit request',[['Purpose',b.purpose],['Chief complaint',b.chief_complaint],['Symptoms',b.symptoms],['How long',b.duration],['When',phT(b.start_at)],['Where',bkWhere(b)]])}${g('Other care',[],bkOther(b)+bkFiles(b))}${g('About the patient',[['Sex',b.patient_sex],['Age',n],['Birthdate',b.patient_dob],['City',b.patient_city]])}${g('Contact',[['Email',b.patient_email],['Mobile',b.patient_phone]])}<div class="sub">Entered by the patient on your booking page. Only you can see this.</div></div>`;
+}
 function wsView(){
   const L=filterEnt();let e=entByKey(S.wk);if(!e)e=L[0]||null;
   if(!e)return '<div class="c"><div class="lockb">No patients yet. When someone books on your link, they appear here.</div></div>';
@@ -2252,10 +2257,11 @@ function wsView(){
   const mvFirst=String(e.name||'the patient').trim().split(/\s+/)[0];
   const mvLock='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   const brief=`<div class="wcol mvprof"><div class="mvpc"><div class="mvring"><span>${E(mvIni)}</span></div><div class="mvnm">${E(e.name)}</div><div class="mvsub">${latest?'Visit '+E(phT(latest.start_at)):'Patient'}</div><div class="mvchips">${mvAge?`<span class="pill pn">${E(mvAge)} yrs</span>`:''}${mvSex?`<span class="pill pn">${E(mvSex)}</span>`:''}${stPill(e.stage)}<span class="pill pn">${e.kind==='a'?'Bridgette app':'Booking link'}</span></div><div class="mvlk"><i>${mvLock}</i><span>${e.kind==='a'?'Shared by '+E(mvFirst)+' through the app. They can revoke access any time.':'Entered by the patient on your booking page. Only you can see this.'}</span></div></div>
-  ${wsCard('det','Details','#5C7340',fld('Email',e.email)+fld('Phone',e.phone)+fld('Next or last visit',latest?phT(latest.start_at):'')+fld('Where',latest?bkWhere(latest):'')+(e.kind==='a'?fld('Age',String(e.p.a||''))+fld('Date of birth',e.p.dob)+fld('Conditions',e.p.cond)+fld('Allergies',e.p.allergies?String(e.p.allergies):''):(latest?fld('Birthdate',latest.patient_dob)+fld('Age',latest.patient_age!=null?String(latest.patient_age):'')+fld('Sex',latest.patient_sex)+fld('City',latest.patient_city)+fld('Allergies',latest.allergies)+fld('Family history',latest.family_history)+fld('Past surgeries',latest.past_surgeries):'')))}
+  ${wsCard('hs','Health story','#5C7340',e.kind==='a'?fld('Conditions',e.p.cond)+fld('Allergies',e.p.allergies?String(e.p.allergies):''):(latest?fld('Conditions',latest.chronic_conditions)+fld('Medicines',latest.medications)+fld('Allergies',latest.allergies)+fld('Family history',latest.family_history)+fld('Past surgeries',latest.past_surgeries):''))}
+  ${wsCard('det','Contact and visit','#C4611A',fld('Email',e.email)+fld('Phone',e.phone)+fld('Next or last visit',latest?phT(latest.start_at):'')+fld('Where',latest?bkWhere(latest):'')+(e.kind==='a'?fld('Age',String(e.p.a||''))+fld('Date of birth',e.p.dob):(latest?fld('Birthdate',latest.patient_dob)+fld('City',latest.patient_city):'')))}
   ${wsCard('src','Lead source','#C4611A',`<b>${e.kind==='a'?'Bridgette app':'Your booking link'}</b><div class="sub">${e.kind==='a'?'Connected with you from the patient app':'Requested a time on your booking page'}</div>${e.rows.length?`<div class="sub" style="margin-top:6px">First request ${E(fdayS(e.rows[e.rows.length-1].created_at))}</div>`:''}`)}</div>`;
   let body='';
-  if(S.wt==='intake')body=latest?bkDetail(latest):'<div class="lockb">No booking intake for this patient. Their health record is in the Health record tab.</div>';
+  if(S.wt==='intake')body=latest?mvIntake(latest):'<div class="lockb">No booking intake for this patient. Their health record is in the Health record tab.</div>';
   if(S.wt==='note')body=`<div class="dstart"><div><b>Chart this visit</b><div class="sub">Note, prescription, referral and certificates, with a live preview. It saves as you go.</div></div><button type="button" class="btn" data-chart="1">Start visit chart</button></div><div class="sub" style="margin:0 0 6px">Or write a quick private note:</div><textarea id="wnote" class="in2" placeholder="Write a note about this patient..." style="width:100%;min-height:130px;border-radius:14px;resize:vertical">${E(S.wnd||'')}</textarea>${tplRef()}<div class="sub" style="margin:8px 0 10px">Notes are visible to you only.${WN.err&&/relation|does not exist|schema cache|404/i.test(WN.err)?' Notes will not save until the Bridgette team finishes setup.':''}</div><div style="text-align:right"><button class="btn" data-wnote="1">Save note</button></div>${chNotes(e)}`;
   if(S.wt==='visits')body=e.rows.length?e.rows.map(bkRow).join(''):'<div class="lockb">No visits booked through your link.</div>';
   if(S.wt==='record')body=patient();
@@ -3379,11 +3385,13 @@ function overviewX(){
   const cal=ovCal(acc,key);
   const cnt={};L.forEach(e=>{cnt[e.stage]=(cnt[e.stage]||0)+1;});
   const stages=(PL.stages||[]).map(s=>{const c=STC[s.id]||['#EFEAE0','#3b3c38','#DDD6C6'];return `<button type="button" class="ovr" data-ovst="${E(s.id)}"><i class="ovdot" style="background:${c[2]}"></i><span class="ovm"><b>${E(s.name)}</b></span><span class="ovn">${cnt[s.id]||0}</span></button>`;}).join('');
+  const mvRow=e=>{const lt=e.kind==='l'?e.top:(e.rows&&e.rows[0]);return `<button type="button" class="ovr mvpr" data-ovk="${E(e.key)}"><i class="ovav" style="background:#5C7340">${E(ovInit(e.name))}</i><span class="ovm"><b>${E(e.name||'Patient')}</b><small>${e.kind==='a'?'Bridgette app':'Booking link'}${lt?' | '+E(phT(lt.start_at)):''}</small></span>${stPill(e.stage)}</button>`;};
+  const mvPat=L.length?L.slice(0,8).map(mvRow).join('')+(L.length>8?`<div class="sub" style="padding:8px 4px">And ${L.length-8} more</div>`:''):`<div class="lockb">Your patients will show up here.</div>`;
   return `<div class="hero"><h1>${greet()}${first?', Dr. '+E(first):''}</h1><p>${L.length?(L.length+' patient'+(L.length===1?'':'s')+'. '+(A.length?A.length+' need'+(A.length===1?'s':'')+' your attention.':'Nothing needs you right now.')):'Your patients will show up here.'}</p></div>
   <div class="k4">${kp('Patients',L.length,'patients',nApp+' from the app | '+nLink+' from your booking link','patients')}${kp('Needs your reply',pend.length,'requests','Booking requests waiting','requests')}${kp('Visits this week',wk.length,'visits',today.length+' today','calendar')}${kp('Waiting for payment',wait.length,'patients','Payment arranged with you','patients')}</div>
-  <div class="ovg"><div class="c ovcal" id="ovcal">${cal}</div>
-  <div style="display:grid;gap:14px;align-content:start"><div class="c"><div class="ch"><h3>Needs your attention</h3></div>${attn}</div>
-  <div class="c"><div class="ch"><h3>Patients by stage</h3><button type="button" class="btn o sm" data-ovgo="patients">All patients</button></div>${stages||''}</div></div></div>`;}
+  <div class="ovg mvov"><div style="display:grid;gap:16px;align-content:start;min-width:0"><div class="c"><div class="ch"><h3>Your patients</h3><button type="button" class="btn o sm" data-ovgo="patients">All patients</button></div>${mvPat}</div>
+  <div class="c"><div class="ch"><h3>Patients by stage</h3></div>${stages||''}</div></div>
+  <div style="display:grid;gap:16px;align-content:start;min-width:0"><div class="c ovcal" id="ovcal">${cal}</div><div class="c"><div class="ch"><h3>Needs your attention</h3></div>${attn}</div></div></div>`;}
 function ovRedraw(){const el=document.getElementById('ovcal');if(!el)return;const now=Date.now(),em=ovEnt();const key=b=>{const e=em[String(b.patient_email||'').toLowerCase()];return e?e.key:'';};const acc=BK.rows.filter(b=>b.status==='accepted'&&new Date(b.end_at)>now-864e5).sort((a,b)=>new Date(a.start_at)-new Date(b.start_at));el.innerHTML=ovCal(acc,key);ovBind();}
 function ovBind(){
   const g=(s,f)=>document.querySelectorAll(s).forEach(f);
@@ -3438,7 +3446,7 @@ if(sb)sb.auth.getSession().then(r=>{if(r.data&&r.data.session)start();else locat
 <style id="mv-theme">
 /* ===== glossy neutral theme (matches approved mockup) ===== */
 html body:not(.focus){background:radial-gradient(900px 600px at 8% 0%,#F1ECE6 0,transparent 60%),radial-gradient(1000px 700px at 100% 100%,#C9C6C2 0,transparent 55%),#D9D8D6!important;background-attachment:fixed!important}
-html body:not(.focus) .frame{display:block!important;margin:14px!important;padding:6px 6px 22px!important;border-radius:30px!important;background:linear-gradient(155deg,#FDFCFB,#F3F1EF 55%,#EBE8E5)!important;border:1px solid #fff!important;box-shadow:0 24px 60px rgba(50,45,40,.22),inset 0 1px 0 #fff!important;overflow:visible!important;min-height:calc(100vh - 28px)!important}
+html body:not(.focus) .frame{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:0!important;margin:14px!important;padding:6px 6px 22px!important;border-radius:30px!important;background:linear-gradient(155deg,#FDFCFB,#F3F1EF 55%,#EBE8E5)!important;border:1px solid #fff!important;box-shadow:0 24px 60px rgba(50,45,40,.22),inset 0 1px 0 #fff!important;overflow:visible!important;min-height:calc(100vh - 28px)!important}
 html body .col{background:transparent!important;gap:0!important}
 html body:not(.focus) .tb2{display:flex!important;align-items:center;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:14px 18px!important;gap:12px!important}
 html body:not(.focus) main.main{padding:6px 18px 8px!important}
@@ -3460,70 +3468,50 @@ html body .seg3 button.on{background:linear-gradient(180deg,#3B3B3B,#161616 55%,
 .mvlg{display:flex;align-items:center;gap:8px;padding-right:6px}.mvlg img{height:34px;width:auto;display:block}.mvlg small{font-size:12.5px;color:#7A7B74;font-weight:600}
 html body .srch{background:linear-gradient(180deg,#fff,#F1EFEC)!important;border:1px solid #fff;box-shadow:0 2px 8px rgba(60,50,40,.10),inset 0 1px 0 #fff}
 html body .bellb,.mvgrid{width:46px;height:46px;border-radius:50%;border:1px solid #fff;background:linear-gradient(180deg,#fff,#EFEDEA)!important;box-shadow:0 2px 8px rgba(60,50,40,.12),inset 0 1px 0 #fff;display:grid;place-items:center;color:#2b2c28;cursor:pointer;padding:0}
-.mvgrid[aria-expanded=true]{background:linear-gradient(180deg,#3B3B3B,#161616 55%,#000)!important;color:#fff}
-.mvgrid svg{width:20px;height:20px;fill:currentColor}
+.mvgrid svg{width:22px;height:22px;fill:none}
 html body .tb2 select{border-radius:999px;border:1px solid #fff;background:linear-gradient(180deg,#fff,#EFEDEA);padding:9px 12px}
-/* nav becomes a tile menu opened from the grid button */
-html body .rail{display:none!important}
-html body.mv-menu::after{content:"";position:fixed;inset:0;background:rgba(40,36,32,.18);z-index:150}
-html body.mv-menu .rail{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:fixed!important;top:88px;left:50%;transform:translateX(-50%);width:min(580px,92vw);max-height:78vh;height:auto!important;overflow:auto;z-index:200;padding:18px!important;border-radius:28px!important;border:1px solid #fff!important;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(243,241,239,.92))!important;box-shadow:0 30px 70px rgba(40,35,30,.35),inset 0 1px 0 #fff!important;flex-direction:initial}
-html body.mv-menu .rail .brand{display:none}
-html body.mv-menu .rail .rsec{grid-column:1/-1;margin:6px 4px 0;font-size:12px;letter-spacing:.04em;text-transform:none;color:#7A7B74}
-html body.mv-menu .rail .rb{flex-direction:column!important;justify-content:center!important;align-items:center;text-align:center!important;gap:8px!important;min-height:92px;padding:14px 8px!important;border-radius:20px!important;background:linear-gradient(180deg,#fff,#F1EFEC)!important;border:1px solid #fff!important;box-shadow:0 2px 8px rgba(60,50,40,.10),inset 0 1px 0 #fff!important;color:#2b2c28!important;font-size:13.5px!important;width:100%!important;min-width:0}
-html body.mv-menu .rail .rb:hover{background:linear-gradient(180deg,#fff,#E9E6E2)!important}
-html body.mv-menu .rail .rb.on{outline:2px solid var(--t);color:var(--td)!important;font-weight:700!important}
-html body.mv-menu .rail .rb.on:before{display:none}
-html body.mv-menu .rail .rb .rbd{position:absolute!important;top:8px;right:10px;margin:0}
-html body.mv-menu .rail .rb .rad{position:absolute;top:8px;right:8px;margin:0}
-html body.mv-menu .rail .rb.lock{opacity:.5}
-@media(max-width:860px){html body:not(.focus) .frame{margin:0!important;border-radius:0!important;padding:0 0 18px!important}.mvlg small{display:none}html body.mv-menu .rail{grid-template-columns:repeat(2,minmax(0,1fr));top:70px}}
+/* left side panel, opened and closed with the hamburger */
+html body:not(.focus) .rail{display:flex!important;flex-direction:column;width:236px;position:sticky!important;top:14px;align-self:start;height:auto!important;max-height:calc(100vh - 28px);overflow:auto;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:14px 10px 14px 14px!important;gap:2px!important}
+html body.mv-collapsed:not(.focus) .rail{display:none!important}
+html body:not(.focus) .rail .brand{padding:2px 8px 12px}
+html body:not(.focus) .rail .rb{border-radius:16px!important;background:transparent!important}
+html body:not(.focus) .rail .rb:hover{background:rgba(255,255,255,.7)!important}
+html body:not(.focus) .rail .rb.on{background:linear-gradient(180deg,#fff,#F1EFEC)!important;box-shadow:0 4px 12px rgba(60,50,40,.14),inset 0 1px 0 #fff!important;color:var(--td)!important}
+html body:not(.focus) .rail .rb.on:before{display:none}
+html body:not(:has(.mv-nothing)):not(.mv-collapsed) .mvlg{display:none}
+@media(max-width:860px){html body:not(.focus) .frame{display:block!important;margin:0!important;border-radius:0!important;padding:0 0 18px!important}.mvlg small{display:none}html body:not(.focus) .rail{position:fixed!important;left:8px;top:70px;z-index:200;width:min(290px,88vw);max-height:80vh;background:#fff!important;border-radius:24px!important;box-shadow:0 30px 70px rgba(40,35,30,.35)!important}html body.mv-collapsed:not(.focus) .rail{display:none!important}}
 
-/* ---- layout pass: plain greeting + profile card ---- */
-html body .hero{background:transparent!important;color:var(--ink)!important;box-shadow:none!important;padding:6px 4px 8px!important;min-height:0!important}
-html body .hero h1{font-size:34px!important;color:var(--ink)!important}
-html body .hero p{color:var(--mu)!important;opacity:1!important}
-html body .hero svg.art{display:none!important}
-html body .k4{gap:16px!important}
-html body .kp b{font-size:40px!important}
-html body .mvprof{padding:0!important;overflow:visible!important}
-.mvpc{padding:26px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;border-bottom:1px solid rgba(0,0,0,.06)}
-.mvring{width:112px;height:112px;border-radius:50%;padding:7px;background:conic-gradient(#C4611A 0 85%,#E4E1DC 85% 100%);box-shadow:0 6px 16px rgba(196,97,26,.2)}
-.mvring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#E9F0DE;color:#44572F;font:700 32px "DM Sans",sans-serif;letter-spacing:-.02em}
-.mvnm{font:500 26px/1.15 "DM Sans",sans-serif;letter-spacing:-.015em;color:var(--ink)}
-.mvsub{color:var(--mu);font-size:14px}
-.mvchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:2px}
-html body .mvchips .pill{border-radius:999px!important;background:linear-gradient(180deg,#fff,#F1EFEC);box-shadow:0 2px 6px rgba(60,50,40,.1);padding:3px 12px}
-.mvlk{display:flex;gap:10px;align-items:center;text-align:left;margin-top:10px;font-size:13.5px;color:#4a4b45;width:100%}
-.mvlk i{width:38px;height:38px;border-radius:50%;background:#E9F0DE;color:#44572F;display:grid;place-items:center;flex:none}
-html body .wcb .wf{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:9px 0;margin:0;border-bottom:1px solid rgba(0,0,0,.05)}
-html body .wcb .wf small{font-size:14px;letter-spacing:0;text-transform:none;color:var(--mu);font-weight:400;margin:0;flex:none}
-html body .wcb .wf>div{text-align:right;font-size:14.5px;min-width:0;overflow-wrap:anywhere}
-html body .wch{font-weight:500!important;font-size:17px!important;color:var(--ink)!important}
-html body .wtabs button{background:transparent!important;color:#55564f!important;font-weight:600!important}
-html body .wtabs button.on{background:linear-gradient(180deg,#3B3B3B,#161616 55%,#000)!important;color:#fff!important}
-html body .wchips button.on{background:linear-gradient(180deg,#E8914F,#C4611A)!important;border-color:#C4611A!important}
-html body .wchips button{border-radius:999px!important;background:linear-gradient(180deg,#fff,#F1EFEC)!important;border:1px solid #fff!important;box-shadow:0 2px 6px rgba(60,50,40,.1);color:#2b2c28!important}
+/* ---- layout pass 2 ---- */
+html body .mvov{grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr)!important;gap:16px!important}
+@media(max-width:1000px){html body .mvov{grid-template-columns:minmax(0,1fr)!important}}
+html body .mvpr{padding:11px 10px!important;border-radius:16px;margin-top:4px}html body .mvpr:hover{background:linear-gradient(180deg,#fff,#EFEDEA)!important}
+html body .mvpr .pill{margin-left:auto;flex:none}
+html body .ovcal .dayr,html body .ovcal .lockb{max-width:none!important;width:100%!important}
+.mvint{display:grid;gap:14px}
+.mvgrp{border-radius:20px;background:linear-gradient(180deg,#fff,#F6F4F1);border:1px solid #fff;box-shadow:0 2px 10px rgba(60,50,40,.08);padding:16px 18px}
+.mvgrp h4{margin:0 0 10px;font:500 16px "DM Sans",sans-serif;display:flex;gap:8px;align-items:center}.mvgrp h4:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t)}
+.mvg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}.mvg2 small{display:block;color:var(--mu);font-size:13px}.mvg2 b{font-weight:500;font-size:15px;overflow-wrap:anywhere}
+html body .wsg3{grid-template-columns:320px minmax(0,1fr) 320px!important;gap:18px!important}
+@media(max-width:1100px){html body .wsg3{grid-template-columns:1fr!important}}
 </style>
 <script id="mv-theme-js">
 (function(){
 var tb=document.querySelector('.tb2');if(!tb)return;
-var G='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>';
+var H='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function logo(){try{return typeof LOGO3!=='undefined'?LOGO3:''}catch(e){return ''}}
 function build(){
- if(!tb.querySelector('.mvlg')){var l=document.createElement('div');l.className='mvlg';var s=logo();l.innerHTML=(s?'<img class="logo" alt="Bridgette" src="'+s+'">':'<b>Bridgette</b>')+'<small>for providers</small>';tb.insertBefore(l,tb.firstChild)}
- if(!tb.querySelector('#mvgrid')){var b=document.createElement('button');b.id='mvgrid';b.className='mvgrid';b.type='button';b.setAttribute('aria-label','Open menu');b.setAttribute('aria-expanded','false');b.innerHTML=G;var bell=tb.querySelector('#bell');tb.insertBefore(b,bell||tb.querySelector('.me'))}
+ if(!tb.querySelector('#mvgrid')){var b=document.createElement('button');b.id='mvgrid';b.className='mvgrid';b.type='button';b.setAttribute('aria-label','Show or hide the side menu');b.innerHTML=H;tb.insertBefore(b,tb.firstChild)}
+ if(!tb.querySelector('.mvlg')){var l=document.createElement('div');l.className='mvlg';var s=logo();l.innerHTML=(s?'<img class="logo" alt="Bridgette" src="'+s+'">':'<b>Bridgette</b>')+'<small>for providers</small>';tb.insertBefore(l,tb.querySelector('#mvgrid').nextSibling)}
 }
-function setOpen(o){document.body.classList.toggle('mv-menu',o);var b=document.getElementById('mvgrid');if(b)b.setAttribute('aria-expanded',o?'true':'false')}
+function setCol(c){document.body.classList.toggle('mv-collapsed',c);try{localStorage.setItem('mv_nav',c?'0':'1')}catch(e){}}
+var pref=null;try{pref=localStorage.getItem('mv_nav')}catch(e){}
+setCol(pref===null?window.innerWidth<=860:pref==='0');
 build();
 new MutationObserver(function(){if(!tb.querySelector('#mvgrid')||!tb.querySelector('.mvlg'))build()}).observe(tb,{childList:true});
 document.addEventListener('click',function(e){
- var g=e.target.closest&&e.target.closest('#mvgrid');
- if(g){setOpen(!document.body.classList.contains('mv-menu'));return}
- if(!document.body.classList.contains('mv-menu'))return;
- if(e.target.closest('.rail .rb')){setTimeout(function(){setOpen(false)},0);return}
- if(!e.target.closest('.rail'))setOpen(false)
+ if(e.target.closest&&e.target.closest('#mvgrid')){setCol(!document.body.classList.contains('mv-collapsed'));return}
+ if(window.innerWidth<=860&&e.target.closest&&e.target.closest('.rail .rb'))setCol(true)
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
 })();
 </script>
 </body></html>
