@@ -59,3 +59,10 @@
   from = "/book/*"
   to = "/book/index.html"
   status = 200
+
+# Patient web portal: app.bridgette.com.ph
+[[redirects]]
+  from = "https://app.bridgette.com.ph/"
+  to = "/my/index.html"
+  status = 200
+  force = true
