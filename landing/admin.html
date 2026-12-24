@@ -435,6 +435,7 @@ tbody tr.row:hover{background:#F8F7F2}
       <button class="tab nav" data-tab="users" data-title="Users and plans"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.7 2.7 2.3 3 5.2"/></svg><span>Users and plans</span></button>
       <button class="tab nav" data-tab="audit" data-title="Plan history"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>Plan history</span></button>
       <button class="tab nav" data-tab="pay" data-title="Payments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg><span>Payments</span></button>
+          <button class="tab nav" data-tab="errs" data-title="Errors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>Errors</span></button>
           <div class="grp">Outreach</div>
       <button class="tab nav" data-tab="tpl" data-title="Email templates"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email templates</button>
     </nav>
@@ -496,6 +497,10 @@ tbody tr.row:hover{background:#F8F7F2}
       <div id="payOut"></div>
     </section>
 
+    <section id="paneErrs" class="hide">
+      <div class="tools"><input type="search" id="eSearch" placeholder="Search member, email or message"><select id="eArea"><option value="all">All areas</option><option value="share-link">Share link</option><option value="api">Server errors</option><option value="script">Page errors</option></select><span class="sp"></span><button class="btn ghost sm" id="refreshE">Refresh</button></div>
+      <div id="errOut"></div>
+    </section>
     <section id="paneAudit" class="hide">
       <div class="tools"><span class="sp"></span><button class="btn ghost sm" id="refreshL">Refresh</button><button class="btn ghost sm" id="csvL">Export CSV</button></div>
       <div id="auditOut"></div>
@@ -578,7 +583,7 @@ function startIdle(){const r=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{sign
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
-  [['board','paneBoard'],['over','paneOver'],['users','paneUsers'],['apps','paneApps'],['wait','paneWait'],['audit','paneAudit'],['pay','paneMoney'],['tpl','paneTpl']].forEach(x=>$(x[1]).classList.toggle('hide',t.dataset.tab!==x[0]));}));
+  [['board','paneBoard'],['over','paneOver'],['users','paneUsers'],['apps','paneApps'],['wait','paneWait'],['audit','paneAudit'],['errs','paneErrs'],['pay','paneMoney'],['tpl','paneTpl']].forEach(x=>$(x[1]).classList.toggle('hide',t.dataset.tab!==x[0]));}));
 
 /* ---------- applications ---------- */
 async function loadApps(){
@@ -735,7 +740,7 @@ async function loadPlans(){
   const {data,error}=await db.rpc('admin_users');
   if(error){const m='<div class="empty">'+esc(error.message&&/admin_users|function/i.test(error.message)?plansHelp:'Could not load users: '+error.message)+'</div>';
     $('usersOut').innerHTML=m;$('ostats').innerHTML=m;return;}
-  users=data||[];renderUsers();renderOver();loadLedger();
+  users=data||[];renderUsers();renderOver();loadLedger();loadErrs();
 }
 async function loadLedger(){
   const {data,error}=await db.from('plan_ledger').select('*').order('created_at',{ascending:false}).limit(500);
@@ -800,6 +805,17 @@ function renderUsers(){
 }
 function updateBulk(){$('bulkBar').classList.toggle('hide',!picked.size);$('bulkN').textContent=picked.size+' selected';}
 ['uSearch','uTier','uSrc'].forEach(id=>$(id).addEventListener('input',renderUsers));
+
+let errs=[];
+async function loadErrs(){const {data,error}=await db.from('error_logs').select('*').order('created_at',{ascending:false}).limit(300);
+  if(error){$('errOut').innerHTML='<div class="empty">Could not load errors: '+esc(error.message)+'. Run supabase/error_logs.sql once in the Supabase SQL Editor.</div>';return;}
+  errs=data||[];renderErrs();}
+function renderErrs(){const q=($('eSearch').value||'').toLowerCase(),ar=$('eArea').value;
+  const rows=errs.filter(e=>(ar==='all'||e.area===ar)&&(!q||((e.email||'')+' '+(e.message||'')+' '+(e.page||'')).toLowerCase().includes(q)));
+  if(!rows.length){$('errOut').innerHTML='<div class="empty">No errors logged.</div>';return;}
+  const by={};errs.forEach(e=>{const k=e.email||e.user_id||'unknown';by[k]=(by[k]||0)+1;});
+  $('errOut').innerHTML='<table><thead><tr><th>When</th><th>Member</th><th>Area</th><th>What happened</th><th>Page</th></tr></thead><tbody>'+rows.map(e=>'<tr><td>'+esc(new Date(e.created_at).toLocaleString('en-PH',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'</td><td>'+esc(e.email||'unknown')+(by[e.email||e.user_id||'unknown']>1?' <span class="muted">('+by[e.email||e.user_id||'unknown']+' errors)</span>':'')+'</td><td>'+esc(e.area||'')+'</td><td style="word-break:break-word;max-width:420px">'+esc(e.message||'')+'</td><td>'+esc(e.page||'')+'</td></tr>').join('')+'</tbody></table>';}
+$('refreshE').addEventListener('click',loadErrs);$('eSearch').addEventListener('input',renderErrs);$('eArea').addEventListener('change',renderErrs);
 $('refreshU').addEventListener('click',loadPlans);$('refreshO').addEventListener('click',loadPlans);$('refreshL').addEventListener('click',loadLedger);
 $('bulkGo').addEventListener('click',async()=>{
   const why=$('bulkWhy').value.trim(),m=+$('bulkM').value;
@@ -1040,11 +1056,11 @@ async function openPerson(em,list){
   const BADGE={note:'NOTE',call:'CALL',stage:'STAGE',plan:'PLAN',ref:'INVITE','':'ACCOUNT'};
   const posts=T.length?'<div class="tlw">'+T.map(x=>'<div class="tl post" data-k="'+x.k+'"><i class="'+x.k+'"></i><b>'+esc(x.t)+'</b>'+(x.d?'<div>'+esc(x.d)+'</div>':'')+'<div class="by">'+esc(fmtDate(x.at))+(x.by?' by '+esc(x.by):'')+'</div></div>').join('')+'</div>':'<div class="sub" style="padding:16px">Nothing yet.</div>';
   const C=
-   '<div class="pcard2"><div class="ptabs"><button class="pt on" data-p="note">Create Note</button><button class="pt" data-p="plan">Plan</button><button class="pt" data-p="pay">Payments</button><button class="pt" data-p="tix">Support tickets<span class="tcount" id="tixCount"></span></button></div>'+
+   '<div class="pcard2"><div class="ptabs"><button class="pt on" data-p="note">Create Note</button><button class="pt" data-p="plan">Plan</button><button class="pt" data-p="pay">Payments</button><button class="pt" data-p="tix">Support tickets<span class="tcount" id="tixCount"></span></button><button class="pt" data-p="err">Errors<span class="tcount">'+(errsFor(em).length||'')+'</span></button></div>'+
    '<div class="pp" id="pp-note"><textarea id="noteIn" rows="6" placeholder="Write a note about this member..."></textarea><div class="phint">Notes are visible to admins only.</div><div class="pact"><button class="pbtn" id="noteSave">Save note</button></div></div>'+
       '<div class="pp hide" id="pp-plan">'+(u?planBlock(u):'<div class="sub">No account yet, so there is no plan to manage.</div>')+'</div>'+
    '<div class="pp hide" id="pp-pay">'+payBlock(em)+'</div>'+
-   '<div class="pp hide" id="pp-tix">'+tixHtml(em)+'</div></div>'+
+   '<div class="pp hide" id="pp-tix">'+tixHtml(em)+'</div>'+'<div class="pp hide" id="pp-err">'+errBlock(em)+'</div></div>'+
    '<div class="pcard2" style="margin-top:20px"><div class="ptitle">Recent activity<span class="fchips" id="fchips"><button class="on" data-f="">All</button><button data-f="note">Notes</button><button data-f="stage">Stages</button><button data-f="plan">Plan and payments</button><button data-f="ref">Invites</button></span></div><div class="posts" id="posts" style="padding:18px 20px 14px">'+posts+'</div></div>';
   // ----- right
   const at=pfList.indexOf(em),total=pfList.length;
@@ -1067,7 +1083,7 @@ async function openPerson(em,list){
   $('xBtn').addEventListener('click',closeDrawer);
   const again=()=>openPerson(em);
   document.querySelectorAll('.pftop [data-go]').forEach(b=>b.addEventListener('click',()=>{closeDrawer();const t=document.querySelector('.tab.nav[data-tab="'+b.dataset.go+'"]');if(t)t.click();}));
-  const showTab=k=>{document.querySelectorAll('.pt').forEach(x=>x.classList.toggle('on',x.dataset.p===k));['note','plan','pay','tix'].forEach(x=>$('pp-'+x).classList.toggle('hide',x!==k));};
+  const showTab=k=>{document.querySelectorAll('.pt').forEach(x=>x.classList.toggle('on',x.dataset.p===k));['note','plan','pay','tix','err'].forEach(x=>$('pp-'+x).classList.toggle('hide',x!==k));};
   document.querySelectorAll('.pt').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.p)));
   if($('goPlan'))$('goPlan').addEventListener('click',()=>{showTab('plan');window.scrollTo(0,0);document.querySelector('.pfview').scrollTo(0,0);});
   document.querySelectorAll('#fchips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#fchips button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('#posts .post').forEach(x=>{x.style.display=(!f||x.dataset.k===f)?'':'none';});}));
@@ -1181,6 +1197,9 @@ let tickets=[],tixOk=false;
 async function loadTickets(){const r=await db.from('support_tickets').select('*').order('created_at',{ascending:false});tixOk=!r.error;tickets=r.error?[]:(r.data||[]);}
 
 const TIX_ST={open:'Open',pending:'Pending',resolved:'Resolved'};
+function errsFor(em){return (typeof errs!=='undefined'?errs:[]).filter(e=>lc(e.email)===em);}
+function errBlock(em){const l=errsFor(em);if(!l.length)return '<div class="sub">No errors logged for this member.</div>';
+  return l.slice(0,50).map(e=>'<div class="tix"><div class="sub"><b>'+esc(e.area||'')+'</b> | '+esc(new Date(e.created_at).toLocaleString('en-PH',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+' | '+esc(e.page||'')+'</div><div style="word-break:break-word;margin-top:4px">'+esc(e.message||'')+'</div></div>').join('');}
 function tixHtml(em){
   if(!tixOk)return '<div class="sub">Support tickets are not set up yet. Run supabase/admin_tickets.sql in the Supabase SQL Editor, then refresh.</div>';
   const list=tickets.filter(t=>lc(t.email)===em);
