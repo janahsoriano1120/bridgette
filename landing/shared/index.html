@@ -124,7 +124,31 @@ h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacin
 @media(max-width:900px){.gate{grid-template-columns:1fr;max-width:600px!important}.gcol,.gform{grid-column:1}.gcol{grid-row:2}.gform{padding:34px 26px 30px}}
 .gdemo{display:block;text-align:center;margin:0 0 12px;color:#9A4710;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .gpat{display:block;text-align:center;margin-top:12px;background:#fff;color:#2F4A1E;text-decoration:none;font-weight:700;border:2px solid #2F4A1E;border-radius:999px;padding:13px 20px}.gpat:hover{background:#F1F5EA}
-.gincl{display:table;margin:16px auto -2px;background:#E9F0DE;color:#44572F;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 12px}.gfoot{display:block;margin-top:8px;text-align:center;font-size:11.5px;color:#6F7A63}.gpat small{display:block;font-weight:500;font-size:11.5px;margin-top:2px;opacity:.85}</style><style id="dashlook">
+.gincl{display:table;margin:16px auto -2px;background:#E9F0DE;color:#44572F;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 12px}.gfoot{display:block;margin-top:8px;text-align:center;font-size:11.5px;color:#6F7A63}.gpat small{display:block;font-weight:500;font-size:11.5px;margin-top:2px;opacity:.85}
+/* write-a-note card: dashboard card, green accents, compact */
+#note.c{border:0;background:var(--card);box-shadow:var(--sh);padding:18px 20px}
+#note .ch h3{font-size:16px}#note .ch .sub{font-size:12.5px}
+#note label{font-size:12.5px;margin:12px 0 4px}#note label .sub{font-weight:500}
+#note input[type=text],#note textarea{font-size:13.5px;padding:8px 11px;border-radius:10px;background:#FCFAF6;border:1px solid #E2DACB}
+#note input[type=text]:focus,#note textarea:focus{outline:0;border-color:#7A9654;box-shadow:0 0 0 3px rgba(122,150,84,.18)}
+#note textarea#nBody{min-height:120px}
+#note .pkr{gap:6px;margin-top:4px}
+#note .pk{padding:5px 11px;font-size:12px;border:1px solid #E2DACB;background:#fff;color:#4F5048;box-shadow:none}
+#note .pk:hover{background:#F3F8EA}
+#note .pk.on{border-color:transparent;background:linear-gradient(135deg,#7A9654,#44572F);color:#fff;box-shadow:0 3px 8px rgba(68,87,47,.25)}
+#note .pk:focus-visible,#note .addb:focus-visible,#note .btn:focus-visible{outline:2px solid #A9C27F;outline-offset:2px}
+#note .nsec{margin-top:14px}
+#note .nsec label{margin-top:0}
+#note .addb{padding:6px 12px;font-size:12.5px;border:1px dashed #8FA66F;background:#fff;color:var(--gd);border-radius:10px;margin-top:6px}#note .addb:hover{background:var(--gt)}
+#note .fine{font-size:12px;margin-top:2px}
+#note .nfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}#note .nfoot .fine{margin:0}
+#note .btn{background:linear-gradient(135deg,#7A9654,#44572F);box-shadow:0 4px 10px rgba(68,87,47,.28);border-radius:11px;padding:8px 18px;font-size:13.5px}#note .btn:hover{background:linear-gradient(135deg,#6C8848,#3A4B28)}#note .btn:disabled{opacity:.6;box-shadow:none}
+.promo a.gGoogle,.pgl a.gGoogle{display:flex!important;align-items:center;justify-content:center;gap:8px;background:#fff!important;color:#3c4043!important;border:1.5px solid #dadce0;border-radius:12px!important;padding:10px 8px!important;font-size:13.5px;font-weight:700;text-decoration:none;margin-top:12px}.pgl .por{text-align:center;font-size:12px;opacity:.8;margin:10px 0 0}
+#note .mrow{grid-template-columns:1.7fr 1fr 1.1fr 1.1fr 30px;gap:6px;margin-top:6px}#note .mrow input,#note .rfrow input,#note .rfrow select,#note select#nCondSel{font-size:13px;padding:7px 10px;border-radius:10px;border:1px solid #E2DACB;background:#FCFAF6;width:100%}#note select#nCondSel{max-width:420px}#note select#nStatSel{max-width:420px;font-size:13px;padding:7px 10px;border-radius:10px;border:1px solid #E2DACB;background:#FCFAF6;width:100%}
+#note .x{height:34px;border-radius:9px}#note .rfrow{display:grid;grid-template-columns:2fr 1fr;gap:8px}#note .rfrow select{height:36px}
+#note .mrow input:focus,#note .rfrow input:focus,#note .rfrow select:focus,#note select#nCondSel:focus{outline:0;border-color:#7A9654;box-shadow:0 0 0 3px rgba(122,150,84,.18)}
+@media(max-width:700px){#note .mrow{grid-template-columns:1fr 1fr}#note .mrow>input:first-child{grid-column:span 2}#note .mrow .x{grid-column:span 2;height:32px}#note .rfrow{grid-template-columns:1fr}}
+</style><style id="dashlook">
 /* dashboard look: same sections and cards a Bridgette provider sees */
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:2px 4px}
 .hdr h1{font-size:32px;line-height:1.1}.hdr .hpl{display:flex;gap:8px;flex-wrap:wrap}
@@ -217,14 +241,14 @@ h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacin
     <nav id="nav"></nav>
     <div class="sidenote">View-only link. <span id="sideExp"></span></div>
     <div class="you" id="you"></div>
-    <div class="inv"><span id="invHead" style="display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px">Invited to Bridgette</span><b>Keep your patients close between visits</b><p>Create your free Bridgette provider account and get:</p><ul style="list-style:none;margin:0 0 12px;padding:0;font-size:12.5px;line-height:1.4;color:#383A33"><li style="display:flex;gap:7px;align-items:flex-start;margin:0 0 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C7340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Reminders that help your patient show up for their next appointment with you</span></li><li style="display:flex;gap:7px;align-items:flex-start;margin:0 0 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C7340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Track their progress between visits, from labs to daily logs</span></li><li style="display:flex;gap:7px;align-items:flex-start;margin:0 0 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C7340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>See their full health story from every doctor, coach, PT and other provider in one place, with their consent</span></li><li style="display:flex;gap:7px;align-items:flex-start;margin:0 0 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C7340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your name and credentials saved once. No form next time</span></li></ul><a class="gGoogle" href="https://bridgette.com.ph/providers"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2 1.4-4.7 2.2-8.5 2.2-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Sign up with Google</a></div>
+    <div class="inv"><span id="invHead" style="display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px">Invited to Bridgette</span><b>Keep your patients close between visits</b><p>Create your free Bridgette provider account and get:</p><ul style="list-style:none;margin:0 0 12px;padding:0;font-size:12.5px;line-height:1.4;color:#383A33"><li style="display:flex;gap:7px;align-items:flex-start;margin:0 0 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C7340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Reminders that help your patient show up for their next appointment with you</span></li><li style="display:flex;gap:7px;align-items:flex-start;margin:0 0 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C7340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Track their progress between visits, from labs to daily logs</span></li><li style="display:flex;gap:7px;align-items:flex-start;margin:0 0 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C7340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>See their full health story from every doctor, coach, PT and other provider in one place, with their consent</span></li><li style="display:flex;gap:7px;align-items:flex-start;margin:0 0 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C7340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your name and credentials saved once. No form next time</span></li></ul><a class="gGoogle" href="https://provider.bridgette.com.ph/"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2 1.4-4.7 2.2-8.5 2.2-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Sign up with Google</a></div>
   </aside>
   <div class="main" id="main"></div>
 </div>
 
 <script>
-var GOOGLE_SIGNUP_ENABLED=false;
-document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.gGoogle').forEach(function(g){if(GOOGLE_SIGNUP_ENABLED){g.href=URL_+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent('https://bridgette.com.ph/providers')}})});
+var GOOGLE_SIGNUP_ENABLED=true;var PROV_URL='https://provider.bridgette.com.ph/';function gUrl(){return URL_+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(PROV_URL)}function ggl(){var g=document.querySelector('.gGoogle');return g?g.outerHTML.replace(/href="[^"]*"/,'href="'+gUrl()+'"'):''}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.gGoogle').forEach(function(g){if(GOOGLE_SIGNUP_ENABLED){g.href=gUrl()}})});
 var URL_='https://rkyxxxmbrwvgrljiqzdp.supabase.co', KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJreXh4eG1icnd2Z3JsamlxemRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4ODIxOTcsImV4cCI6MjA5MjQ1ODE5N30.RqiFDBTf3eipWLmWZYrAjCS-tSZuiky4vOJDLmdNNmE';
 var token=decodeURIComponent(location.pathname.replace(/\/+$/,'').split('/').pop()||'');
 var TIP='Note added by a shared link. This means this doctor is not on Bridgette. The patient may have shared the link with their doctor to see their health story. Please verify this with the patient yourself and use your own judgment.';
@@ -232,11 +256,291 @@ var who={name:'',prof:'',prc:'',spec:'',sub:'',cred:''}, data=null;
 var LICENSED=['Physician','Nurse','Pharmacist','Nutritionist-Dietitian','Physical therapist','Psychologist'];
 function $(id){return document.getElementById(id)}
 var pickCond=null,pickStat='';
-function getDx(){if(pickCond==='o')return $('nDx')?$('nDx').value.trim():'';if(pickCond!==null&&window.__conds&&window.__conds[pickCond])return window.__conds[pickCond].name;return''}
+var MEDS_RAW=`Paracetamol|500 mg tablet;120 mg/5 mL syrup;250 mg/5 mL syrup;100 mg/mL drops|Biogesic,Tempra,Calpol,Panadol
+Ibuprofen|200 mg tablet;400 mg tablet;100 mg/5 mL suspension;200 mg/5 mL suspension|Medicol,Advil,Dolan,Midol
+Ibuprofen + Paracetamol|200 mg/325 mg tablet|Alaxan FR
+Mefenamic acid|500 mg tablet;250 mg capsule;50 mg/5 mL suspension|Ponstan,Dolfenal,Mefenamic
+Naproxen sodium|275 mg tablet;550 mg tablet|Flanax,Anaprox
+Diclofenac sodium|50 mg tablet;75 mg SR tablet;100 mg SR tablet;1% gel|Voltaren,Cataflam
+Celecoxib|200 mg capsule|Celebrex
+Etoricoxib|60 mg tablet;90 mg tablet;120 mg tablet|Arcoxia
+Meloxicam|7.5 mg tablet;15 mg tablet|Mobic
+Ketorolac|10 mg tablet;30 mg/mL injection|Toradol
+Etodolac|400 mg tablet|Lodine
+Colchicine|500 mcg tablet|Colcrys
+Allopurinol|100 mg tablet;300 mg tablet|Zyloric
+Febuxostat|40 mg tablet;80 mg tablet|Uloric
+Tizanidine|2 mg tablet;4 mg tablet|Sirdalud
+Eperisone|50 mg tablet|Myonal
+Methocarbamol|500 mg tablet|Robaxin
+Orphenadrine + Paracetamol|35 mg/450 mg tablet|Norgesic
+Alendronate|70 mg tablet|Fosamax
+Amoxicillin|250 mg capsule;500 mg capsule;250 mg/5 mL suspension;100 mg/mL drops|Amoxil,Moxclav
+Amoxicillin + Clavulanic acid|625 mg (500/125) tablet;1 g (875/125) tablet;457 mg/5 mL suspension;228 mg/5 mL suspension|Augmentin,Co-Amoxiclav
+Cefalexin|500 mg capsule;250 mg/5 mL suspension|Keflex
+Cefaclor|500 mg capsule;250 mg/5 mL suspension|Ceclor
+Cefuroxime|250 mg tablet;500 mg tablet;125 mg/5 mL suspension|Zinnat
+Cefixime|200 mg tablet;400 mg tablet;100 mg/5 mL suspension|Suprax
+Cefdinir|300 mg capsule;125 mg/5 mL suspension|Omnicef
+Cefpodoxime|100 mg tablet;200 mg tablet|Vantin
+Ceftriaxone|1 g injection;500 mg injection|Rocephin
+Azithromycin|500 mg tablet;250 mg tablet;200 mg/5 mL suspension|Zithromax
+Clarithromycin|250 mg tablet;500 mg tablet;125 mg/5 mL suspension|Klacid
+Erythromycin|500 mg tablet;200 mg/5 mL suspension|Erythrocin
+Clindamycin|150 mg capsule;300 mg capsule;300 mg/2 mL injection|Dalacin C
+Doxycycline|100 mg capsule;100 mg tablet|Vibramycin
+Ciprofloxacin|500 mg tablet;750 mg tablet|Ciprobay
+Levofloxacin|500 mg tablet;750 mg tablet|Cravit
+Moxifloxacin|400 mg tablet|Avelox
+Cotrimoxazole (Sulfamethoxazole + Trimethoprim)|800 mg/160 mg tablet;400 mg/80 mg tablet;200 mg/40 mg per 5 mL suspension|Bactrim,Septrin
+Metronidazole|500 mg tablet;250 mg tablet;125 mg/5 mL suspension|Flagyl
+Nitrofurantoin|100 mg capsule|Macrobid
+Fosfomycin|3 g sachet|Monurol
+Penicillin V|250 mg tablet;500 mg tablet|Pen-Vee
+Fluconazole|50 mg capsule;150 mg capsule;200 mg capsule|Diflucan
+Terbinafine|250 mg tablet;1% cream|Lamisil
+Ketoconazole|200 mg tablet;2% cream;2% shampoo|Nizoral
+Clotrimazole|1% cream;100 mg vaginal tablet;500 mg vaginal tablet|Canesten
+Griseofulvin|500 mg tablet|Grisovin
+Nystatin|100,000 units/mL oral suspension|Mycostatin
+Acyclovir|200 mg tablet;400 mg tablet;800 mg tablet;5% cream|Zovirax
+Valacyclovir|500 mg tablet;1 g tablet|Valtrex
+Oseltamivir|75 mg capsule;30 mg capsule|Tamiflu
+Ivermectin|3 mg tablet;6 mg tablet|Scabo,Stromectol
+Albendazole|400 mg tablet;200 mg/5 mL suspension|Zentel
+Mebendazole|500 mg tablet;100 mg tablet;100 mg/5 mL suspension|Vermox
+Permethrin|5% cream;1% lotion|Scabicid
+Cetirizine|10 mg tablet;5 mg/5 mL syrup;10 mg/mL drops|Virlix,Allerkid,Zyrtec
+Levocetirizine|5 mg tablet|Xyzal
+Loratadine|10 mg tablet;5 mg/5 mL syrup|Claritin
+Desloratadine|5 mg tablet;2.5 mg/5 mL syrup|Aerius
+Fexofenadine|60 mg tablet;120 mg tablet;180 mg tablet|Allegra
+Chlorphenamine|4 mg tablet;2 mg/5 mL syrup|Piriton
+Diphenhydramine|25 mg capsule;50 mg capsule|Benadryl
+Hydroxyzine|10 mg tablet;25 mg tablet|Iterax
+Montelukast|4 mg chewable tablet;5 mg chewable tablet;10 mg tablet|Singulair
+Salbutamol|2 mg tablet;2 mg/5 mL syrup;100 mcg/puff inhaler;2.5 mg/2.5 mL nebule|Ventolin,Asmasal
+Ipratropium + Salbutamol|0.5 mg/2.5 mg nebule|Combivent
+Budesonide|0.5 mg/2 mL nebule;200 mcg/dose inhaler;0.25 mg/mL nebule|Pulmicort
+Fluticasone|125 mcg/puff inhaler;250 mcg/puff inhaler;50 mcg/spray nasal spray|Flixotide,Flixonase
+Fluticasone + Salmeterol|250/25 mcg inhaler;125/25 mcg inhaler|Seretide
+Budesonide + Formoterol|160/4.5 mcg inhaler|Symbicort
+Mometasone|50 mcg/spray nasal spray;0.1% cream|Nasonex,Elocon
+Ambroxol|30 mg tablet;15 mg/5 mL syrup;6 mg/mL drops|Mucosolvan,Ambrolex
+Carbocisteine|500 mg capsule;250 mg/5 mL syrup;100 mg/5 mL syrup|Solmux,Mucodyne
+Acetylcysteine|600 mg effervescent tablet;200 mg capsule;100 mg/5 mL syrup|Fluimucil
+Guaifenesin|100 mg/5 mL syrup;200 mg tablet|Robitussin
+Dextromethorphan|15 mg tablet;15 mg/5 mL syrup|Robitussin DM
+Butamirate|50 mg tablet;7.5 mg/5 mL syrup|Sinecod
+Lagundi (Vitex negundo)|600 mg tablet;300 mg/5 mL syrup|Ascof,Lagundi
+Phenylephrine + Chlorphenamine + Paracetamol|10 mg/2 mg/500 mg tablet|Neozep,Bioflu
+Xylometazoline|0.1% nasal spray;0.05% nasal spray|Otrivin
+Sodium chloride|0.65% nasal spray;0.9% nebule|Sterimar,Salinase
+Prednisone|5 mg tablet;10 mg tablet;20 mg tablet|Deltasone
+Prednisolone|5 mg tablet;15 mg/5 mL syrup|Prelone
+Methylprednisolone|4 mg tablet;16 mg tablet|Medrol
+Dexamethasone|0.5 mg tablet;4 mg tablet;4 mg/mL injection|Decadron
+Hydrocortisone|1% cream;2.5% cream;100 mg injection|Cortizone
+Betamethasone|0.05% cream;0.05% ointment|Diprosone,Celestone
+Clobetasol|0.05% cream;0.05% ointment|Dermovate
+Fusidic acid|2% cream;2% ointment|Fucidin
+Mupirocin|2% ointment|Bactroban
+Silver sulfadiazine|1% cream|Flamazine
+Calamine|lotion|Calamine
+Tretinoin|0.025% cream;0.05% cream;0.1% cream|Retin-A
+Adapalene|0.1% gel;0.3% gel|Differin
+Benzoyl peroxide|2.5% gel;5% gel|Benzac
+Clindamycin phosphate|1% gel;1% lotion|Dalacin T
+Tacrolimus|0.03% ointment;0.1% ointment|Protopic
+Urea|10% cream;20% cream|Eucerin
+Omeprazole|20 mg capsule;40 mg capsule|Losec,Omepron
+Esomeprazole|20 mg tablet;40 mg tablet|Nexium
+Pantoprazole|20 mg tablet;40 mg tablet|Pantoloc
+Lansoprazole|30 mg capsule|Prevacid
+Rabeprazole|20 mg tablet|Pariet
+Famotidine|20 mg tablet;40 mg tablet|Pepcid
+Sucralfate|1 g tablet;1 g/5 mL suspension|Ulcar
+Aluminum hydroxide + Magnesium hydroxide + Simethicone|tablet;suspension|Kremil-S,Maalox
+Sodium alginate + Sodium bicarbonate|10 mL/sachet|Gaviscon
+Domperidone|10 mg tablet;5 mg/5 mL suspension|Motilium
+Metoclopramide|10 mg tablet;5 mg/5 mL syrup|Plasil
+Ondansetron|4 mg tablet;8 mg tablet;4 mg ODT|Zofran
+Hyoscine butylbromide|10 mg tablet;20 mg/mL injection|Buscopan
+Simethicone|40 mg tablet;40 mg/0.6 mL drops|Mylicon,Air-X
+Loperamide|2 mg capsule|Imodium
+Oral rehydration salts|sachet|Hydrite,Pedialyte
+Racecadotril|100 mg capsule;10 mg sachet;30 mg sachet|Hidrasec
+Lactulose|3.35 g/5 mL syrup|Duphalac
+Bisacodyl|5 mg tablet;10 mg suppository|Dulcolax
+Glycerin|suppository|Glycerin
+Ursodeoxycholic acid|250 mg tablet;300 mg capsule|Ursofalk
+Probiotics (Lactobacillus)|capsule;sachet|Erceflora,Bio-Lax
+Zinc sulfate|20 mg tablet;10 mg/5 mL syrup;10 mg/mL drops|Zincovit,Zinc
+Amlodipine|5 mg tablet;10 mg tablet|Norvasc
+Losartan|50 mg tablet;100 mg tablet|Cozaar
+Telmisartan|40 mg tablet;80 mg tablet|Micardis
+Valsartan|80 mg tablet;160 mg tablet|Diovan
+Irbesartan|150 mg tablet;300 mg tablet|Aprovel
+Olmesartan|20 mg tablet;40 mg tablet|Olmetec
+Losartan + Hydrochlorothiazide|50 mg/12.5 mg tablet;100 mg/12.5 mg tablet|Hyzaar
+Amlodipine + Valsartan|5 mg/80 mg tablet;10 mg/160 mg tablet|Exforge
+Lisinopril|5 mg tablet;10 mg tablet;20 mg tablet|Zestril
+Enalapril|5 mg tablet;10 mg tablet|Renitec
+Captopril|25 mg tablet;50 mg tablet|Capoten
+Perindopril|4 mg tablet;8 mg tablet|Coversyl
+Metoprolol|50 mg tablet;100 mg tablet|Betaloc
+Bisoprolol|2.5 mg tablet;5 mg tablet;10 mg tablet|Concor
+Atenolol|50 mg tablet;100 mg tablet|Tenormin
+Carvedilol|6.25 mg tablet;12.5 mg tablet;25 mg tablet|Dilatrend
+Nebivolol|5 mg tablet|Nebilet
+Propranolol|10 mg tablet;40 mg tablet|Inderal
+Hydrochlorothiazide|12.5 mg tablet;25 mg tablet|Hydrodiuril
+Chlorthalidone|25 mg tablet|Hygroton
+Indapamide|1.5 mg SR tablet|Natrilix
+Furosemide|40 mg tablet;20 mg/2 mL injection|Lasix
+Spironolactone|25 mg tablet;50 mg tablet;100 mg tablet|Aldactone
+Methyldopa|250 mg tablet|Aldomet
+Hydralazine|25 mg tablet|Apresoline
+Clonidine|75 mcg tablet;150 mcg tablet|Catapres
+Doxazosin|2 mg tablet;4 mg tablet|Cardura
+Nifedipine|10 mg capsule;30 mg GITS tablet;60 mg GITS tablet|Adalat
+Diltiazem|30 mg tablet;60 mg tablet;90 mg SR tablet|Herbesser
+Verapamil|80 mg tablet;120 mg SR tablet|Isoptin
+Isosorbide mononitrate|20 mg tablet;60 mg SR tablet|Imdur
+Isosorbide dinitrate|5 mg SL tablet;10 mg tablet|Isordil
+Nitroglycerin|0.4 mg SL tablet;2.5 mg SR capsule|Nitrostat
+Trimetazidine|35 mg MR tablet|Vastarel
+Digoxin|0.25 mg tablet|Lanoxin
+Amiodarone|200 mg tablet|Cordarone
+Sacubitril + Valsartan|50 mg (24/26) tablet;100 mg (49/51) tablet|Entresto
+Aspirin|80 mg tablet;100 mg tablet;300 mg tablet|Cardiprin,Aspilets
+Clopidogrel|75 mg tablet|Plavix
+Ticagrelor|90 mg tablet|Brilinta
+Warfarin|2 mg tablet;5 mg tablet|Coumadin
+Rivaroxaban|10 mg tablet;15 mg tablet;20 mg tablet|Xarelto
+Apixaban|2.5 mg tablet;5 mg tablet|Eliquis
+Dabigatran|110 mg capsule;150 mg capsule|Pradaxa
+Atorvastatin|10 mg tablet;20 mg tablet;40 mg tablet;80 mg tablet|Lipitor
+Rosuvastatin|5 mg tablet;10 mg tablet;20 mg tablet;40 mg tablet|Crestor
+Simvastatin|10 mg tablet;20 mg tablet;40 mg tablet|Zocor
+Pravastatin|20 mg tablet;40 mg tablet|Pravachol
+Ezetimibe|10 mg tablet|Ezetrol
+Fenofibrate|160 mg tablet;200 mg capsule;145 mg tablet|Lipanthyl,Tricor
+Gemfibrozil|600 mg tablet|Lopid
+Omega-3 fatty acids|1 g capsule|Omacor,Lovaza
+Metformin|500 mg tablet;850 mg tablet;1000 mg tablet;500 mg XR tablet;1000 mg XR tablet|Glucophage,Diabex
+Gliclazide|30 mg MR tablet;60 mg MR tablet;80 mg tablet|Diamicron
+Glimepiride|1 mg tablet;2 mg tablet;3 mg tablet;4 mg tablet|Amaryl
+Glibenclamide|5 mg tablet|Daonil
+Pioglitazone|15 mg tablet;30 mg tablet|Actos
+Sitagliptin|50 mg tablet;100 mg tablet|Januvia
+Sitagliptin + Metformin|50 mg/500 mg tablet;50 mg/1000 mg tablet|Janumet
+Vildagliptin|50 mg tablet|Galvus
+Vildagliptin + Metformin|50 mg/500 mg tablet;50 mg/850 mg tablet;50 mg/1000 mg tablet|Galvus Met
+Linagliptin|5 mg tablet|Trajenta
+Empagliflozin|10 mg tablet;25 mg tablet|Jardiance
+Dapagliflozin|5 mg tablet;10 mg tablet|Forxiga
+Acarbose|50 mg tablet;100 mg tablet|Glucobay
+Insulin glargine|100 units/mL pen;100 units/mL vial|Lantus,Basaglar
+Insulin aspart|100 units/mL pen;100 units/mL vial|NovoRapid
+Insulin human (regular)|100 units/mL vial|Actrapid,Humulin R
+Insulin human (NPH)|100 units/mL vial|Insulatard,Humulin N
+Levothyroxine|25 mcg tablet;50 mcg tablet;75 mcg tablet;88 mcg tablet;100 mcg tablet;125 mcg tablet|Euthyrox,Eltroxin
+Thiamazole (Methimazole)|5 mg tablet;10 mg tablet|Thyrozol,Tapazole
+Propylthiouracil|50 mg tablet|PTU
+Cabergoline|0.5 mg tablet|Dostinex
+Calcitriol|0.25 mcg capsule|Rocaltrol
+Vitamin D3 (Cholecalciferol)|1,000 IU tablet;2,000 IU tablet;5,000 IU capsule;50,000 IU capsule;400 IU/mL drops|Calciferol,D-Vit
+Calcium carbonate + Vitamin D3|500 mg/400 IU tablet;600 mg/400 IU tablet|Caltrate,Os-Cal
+Ascorbic acid (Vitamin C)|500 mg tablet;500 mg capsule;100 mg/mL drops;100 mg/5 mL syrup|Cebion,Ceelin,Poten-Cee
+Ferrous sulfate|325 mg tablet;75 mg/0.6 mL drops;200 mg/5 mL syrup|Fumaral,Iberet
+Ferrous fumarate + Folic acid + Vitamin B12|capsule|Sangobion,Hemarate
+Iron polymaltose|100 mg/5 mL syrup;50 mg/mL drops|Ferrum,Maltofer
+Folic acid|5 mg tablet;400 mcg tablet|Folic acid
+Vitamin B complex (B1 + B6 + B12)|tablet|Neurobion,Berocca
+Vitamin B12 (Cobalamin)|500 mcg tablet;1,000 mcg tablet;1,000 mcg/mL injection|Cobalamin
+Multivitamins + Minerals|tablet;capsule|Centrum,Enervon,Stresstabs
+Multivitamin drops|drops|Tiki-Tiki,Poly-Vi-Sol
+Cyproheptadine|4 mg tablet;2 mg/5 mL syrup|Periactin
+Sertraline|50 mg tablet;100 mg tablet|Zoloft
+Escitalopram|10 mg tablet;20 mg tablet|Lexapro
+Fluoxetine|20 mg capsule|Prozac
+Paroxetine|20 mg tablet|Seroxat
+Venlafaxine|75 mg XR capsule;150 mg XR capsule|Efexor
+Mirtazapine|15 mg tablet;30 mg tablet|Remeron
+Amitriptyline|10 mg tablet;25 mg tablet|Tryptanol
+Bupropion|150 mg XL tablet|Wellbutrin
+Quetiapine|25 mg tablet;100 mg tablet;200 mg tablet|Seroquel
+Risperidone|1 mg tablet;2 mg tablet|Risperdal
+Olanzapine|5 mg tablet;10 mg tablet|Zyprexa
+Aripiprazole|5 mg tablet;10 mg tablet|Abilify
+Lithium carbonate|300 mg tablet|Lithium
+Gabapentin|100 mg capsule;300 mg capsule|Neurontin
+Pregabalin|75 mg capsule;150 mg capsule|Lyrica
+Carbamazepine|200 mg tablet|Tegretol
+Valproic acid (Sodium valproate)|500 mg tablet;250 mg/5 mL syrup|Depakene,Epival
+Levetiracetam|500 mg tablet;1000 mg tablet|Keppra
+Lamotrigine|25 mg tablet;100 mg tablet|Lamictal
+Phenytoin|100 mg capsule|Dilantin
+Topiramate|25 mg tablet;50 mg tablet|Topamax
+Sumatriptan|50 mg tablet;100 mg tablet|Imitrex
+Betahistine|8 mg tablet;16 mg tablet|Serc
+Cinnarizine|25 mg tablet|Stugeron
+Flunarizine|5 mg capsule;10 mg capsule|Sibelium
+Donepezil|5 mg tablet;10 mg tablet|Aricept
+Citicoline|500 mg tablet;500 mg/4 mL injection|Somazina
+Piracetam|800 mg tablet|Nootropil
+Ginkgo biloba|60 mg tablet;120 mg tablet|Tebonin
+Pyridostigmine|60 mg tablet|Mestinon
+Tamsulosin|0.4 mg capsule|Flomax
+Finasteride|1 mg tablet;5 mg tablet|Proscar,Propecia
+Dutasteride|0.5 mg capsule|Avodart
+Oxybutynin|5 mg tablet|Ditropan
+Solifenacin|5 mg tablet;10 mg tablet|Vesicare
+Mirabegron|50 mg ER tablet|Betmiga
+Sildenafil|50 mg tablet;100 mg tablet|Viagra
+Tadalafil|5 mg tablet;20 mg tablet|Cialis
+Potassium citrate|1080 mg tablet|Urocit-K
+Flavoxate|200 mg tablet|Urispas
+Tranexamic acid|500 mg capsule;500 mg tablet;500 mg/5 mL injection|Cyklokapron,Hemostan
+Dydrogesterone|10 mg tablet|Duphaston
+Norethisterone|5 mg tablet|Primolut-N
+Progesterone (micronized)|100 mg capsule;200 mg capsule|Utrogestan
+Drospirenone + Ethinyl estradiol|3 mg/0.03 mg tablet;3 mg/0.02 mg tablet|Yaz,Yasmin
+Cyproterone + Ethinyl estradiol|2 mg/0.035 mg tablet|Diane-35
+Levonorgestrel + Ethinyl estradiol|0.15 mg/0.03 mg tablet|Lady,Althea
+Levonorgestrel|1.5 mg tablet|Postinor
+Clomiphene citrate|50 mg tablet|Clomid
+Letrozole|2.5 mg tablet|Femara
+Estradiol|1 mg tablet;2 mg tablet|Estrofem
+Metronidazole + Miconazole|500 mg/100 mg vaginal ovule|Flagystatin
+Tobramycin|0.3% eye drops;0.3% eye ointment|Tobrex
+Ciprofloxacin eye drops|0.3% eye drops|Ciloxan
+Ofloxacin|0.3% eye drops;0.3% ear drops|Floxin
+Moxifloxacin eye drops|0.5% eye drops|Vigamox
+Prednisolone acetate|1% eye drops|Pred Forte
+Fluorometholone|0.1% eye drops|FML
+Olopatadine|0.1% eye drops;0.2% eye drops|Patanol
+Ketotifen|0.025% eye drops|Zaditor
+Timolol|0.5% eye drops|Timoptic
+Latanoprost|0.005% eye drops|Xalatan
+Brimonidine|0.2% eye drops|Alphagan
+Carboxymethylcellulose|0.5% eye drops|Refresh,Optive
+Hypromellose|0.3% eye drops|Tears Naturale
+Cipro + Hydrocortisone|ear drops|Cipro HC
+Hydrocortisone + Neomycin + Polymyxin|ear drops|Otosporin
+Ofloxacin ear drops|0.3% ear drops|Floxin Otic`;
+var MEDS=MEDS_RAW.trim().split('\n').map(function(l){var p=l.split('|');return{g:p[0].trim(),v:(p[1]||'').split(';').map(function(x){return x.trim()}).filter(Boolean),b:(p[2]||'').split(',').map(function(x){return x.trim()}).filter(Boolean)}}).filter(function(m){return m.g});
+function medFind(n){n=String(n||'').trim().toLowerCase();if(!n)return null;return MEDS.filter(function(m){return m.g.toLowerCase()===n||m.b.some(function(b){return b.toLowerCase()===n})})[0]||null}
+function medOpts(n){var m=medFind(n);return m?m.v.map(function(x){return '<option value="'+esc(x)+'">'}).join(''):''}
+var FREQS=['Once daily','Twice daily','Three times a day','Four times a day','Every 8 hours','Every 12 hours','At bedtime','Before meals','After meals','As needed'],UNTIL=['Ongoing','Until next visit','Until finished','Until symptoms are gone'],SPECS_REF=['Cardiology','Endocrinology','Internal Medicine','Family Medicine','Pediatrics','OB-GYN','Ophthalmology','ENT','Dermatology','Neurology','Psychiatry','Orthopedics','Urology','Nephrology','Gastroenterology','Pulmonology','Oncology','Rheumatology','General Surgery','Nutrition and Dietetics','Physical Therapy'];
+function medDLs(){var seen={},names=[];MEDS.forEach(function(m){[m.g].concat(m.b).forEach(function(x){var k=x.toLowerCase();if(!seen[k]){seen[k]=1;names.push(x)}})});return '<datalist id="dlMeds">'+names.map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist><datalist id="dlF">'+FREQS.map(function(x){return '<option value="'+x+'">'}).join('')+'</datalist><datalist id="dlU">'+UNTIL.map(function(x){return '<option value="'+x+'">'}).join('')+'</datalist><datalist id="dlSp">'+SPECS_REF.map(function(x){return '<option value="'+x+'">'}).join('')+'</datalist>'}
+var COMMON_DX=['Hypertension','Type 2 diabetes','Type 1 diabetes','Gestational diabetes','Prediabetes','Dyslipidemia','Obesity','Polycystic ovary syndrome (PCOS)','Hypothyroidism','Hyperthyroidism','Iron deficiency anemia','Vitamin D deficiency','Asthma','COPD','Chronic kidney disease','GERD','Fatty liver disease','Coronary artery disease','Heart failure','Atrial fibrillation','Migraine','Depression','Anxiety','Osteoarthritis','Gout','Urinary tract infection'];
+function getDx(){var sel=$('nCondSel');if(!sel)return'';var v=sel.value;if(v==='o')return $('nDx')?$('nDx').value.trim():'';if(v.charAt(0)==='c')return window.__conds&&window.__conds[+v.slice(1)]?window.__conds[+v.slice(1)].name:'';if(v.charAt(0)==='g')return COMMON_DX[+v.slice(1)]||'';return''}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='nStatSel')pickStat=e.target.value;if(e.target&&e.target.id==='nCondSel'&&$('nDx')){$('nDx').classList.toggle('hide',e.target.value!=='o');if(e.target.value==='o')$('nDx').focus()}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pk');if(!b)return;
  var grp=b.parentNode;grp.querySelectorAll('.pk').forEach(function(x){x.classList.remove('on')});
- if(grp.id==='pkCond'){var i=b.getAttribute('data-i');if(String(pickCond)===i){pickCond=null}else{pickCond=i==='o'?'o':+i;b.classList.add('on')}if($('nDx'))$('nDx').classList.toggle('hide',pickCond!=='o')}
- else if(grp.id==='pkStat'){var v=b.getAttribute('data-s');if(pickStat===v){pickStat=''}else{pickStat=v;b.classList.add('on')}}});
+ if(grp.id==='pkStat'){var v=b.getAttribute('data-s');if(pickStat===v){pickStat=''}else{pickStat=v;b.classList.add('on')}}});
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function rpc(fn,body){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function pd(d){if(!d)return null;var x=new Date(String(d).length<=10&&/^\d{4}-/.test(d)?d+'T00:00:00':d);return isNaN(x)?null:x}
@@ -439,17 +743,18 @@ function render(){
   h+='<section class="c hsai" id="ai"><div class="ch"><h3>AI summary</h3><span class="pill po">For Bridgette providers</span></div>'
    +'<div class="aib"><i></i><i></i><i></i><i></i></div>'
    +'<p class="hsov" style="margin-top:14px">With a free Bridgette provider account, you get a short summary of '+esc(nm)+'\'s health story, written for you only. It is a draft for you to read and edit. Nothing reaches the patient unless you review it and choose to send it.</p>'
-   +'<a class="gbtn" style="display:inline-block;padding:11px 22px" href="/providers.html">See Bridgette for Providers</a></section>';
+   +'<a class="gbtn" style="display:inline-block;padding:11px 22px" href="https://provider.bridgette.com.ph/">See Bridgette for Providers</a></section>';
 
   h+='<div class="c oT" id="note"><div class="ch"><h3>Write a note to '+esc(nm)+'</h3><span class="sub">'+esc(nm)+' reviews it first. It joins their record only if they accept it.</span></div>'
    +'<form id="nForm"><div class="nrow"><div><label for="nTitle" style="margin-top:0">Title</label><input type="text" id="nTitle" maxlength="120" placeholder="Follow up visit">'
-   +(licensed?'<label>Condition you are treating <span class="sub">(optional)</span></label><div class="pkr" id="pkCond">'+conds.map(function(c,i){return '<button type="button" class="pk" data-i="'+i+'">'+esc(c.name)+'</button>'}).join('')+'<button type="button" class="pk" data-i="o">Another condition</button></div><input type="text" id="nDx" maxlength="200" placeholder="Condition name" class="hide" style="margin-top:8px"><label>Status <span class="sub">(optional)</span></label><div class="pkr" id="pkStat">'+['Managing','Improving','Stable','Worsening','Resolved'].map(function(x){return '<button type="button" class="pk" data-s="'+x+'">'+x+'</button>'}).join('')+'</div>':'<p class="fine" style="margin-top:10px">Diagnoses can only be added by a licensed provider with a PRC number.</p>')+'</div>'
+   +(licensed?'<label>Condition you are treating <span class="sub">(optional)</span></label><select id="nCondSel"><option value="">Choose a condition</option>'+(conds.length?'<optgroup label="From the patient\'s record">'+conds.map(function(c,i){return '<option value="c'+i+'">'+esc(c.name)+'</option>'}).join('')+'</optgroup>':'')+'<optgroup label="Common conditions">'+COMMON_DX.map(function(c,j){return conds.some(function(x){return String(x.name).toLowerCase()===c.toLowerCase()})?'':'<option value="g'+j+'">'+esc(c)+'</option>'}).join('')+'</optgroup><option value="o">Another condition...</option></select><input type="text" id="nDx" maxlength="200" placeholder="Condition name" class="hide" style="margin-top:8px"><label>Status <span class="sub">(optional)</span></label><select id="nStatSel"><option value="">Choose a status</option>'+['Managing','Improving','Stable','Worsening','Resolved'].map(function(x){return '<option value="'+x+'">'+x+'</option>'}).join('')+'</select>':'<p class="fine" style="margin-top:10px">Diagnoses can only be added by a licensed provider with a PRC number.</p>')+'</div>'
    +'<div><label for="nBody" style="margin-top:0">Note</label><textarea id="nBody" required maxlength="4000" placeholder="What you found and advised."></textarea></div></div>'
-   +'<label style="margin-top:18px">Medications advised (optional)</label><p class="fine" style="margin:2px 0 0">Medicine, dose, how often and until when. '+esc(nm)+' sees these as medications from you.</p><div id="medList"></div><button type="button" class="addb" id="medAdd">Add a medication</button>'
-   +'<label style="margin-top:18px">Attach files or photos (optional)</label><p class="fine" style="margin:2px 0 0">Photos of a prescription you gave in person, results, or documents. Name each file. If '+esc(nm)+' accepts, they are saved to their vault.</p><div id="fileList"></div>'
+   +'<div class="nsec"><label style="margin-top:0">Medications advised (optional)</label><p class="fine" style="margin:2px 0 0">Medicine, dose, how often and until when. '+esc(nm)+' sees these as medications from you.</p><div id="medList"></div><button type="button" class="addb" id="medAdd">Add a medication</button>'+medDLs()+'</div>'
+   +'<div class="nsec"><label style="margin-top:0">Referral (optional)</label><p class="fine" style="margin:2px 0 0">Add this to your note if you are sending '+esc(nm)+' to another doctor. It is a line in the note, not a referral form. If you are not on Bridgette, you still need to give your own referral form.</p><div class="rfrow"><div><label for="rfTo">Refer to</label><input type="text" id="rfTo" list="dlSp" maxlength="120" autocomplete="off" placeholder="Specialty or doctor"></div><div><label for="rfUrg">Urgency</label><select id="rfUrg"><option value="Routine">Routine</option><option value="Urgent">Urgent</option><option value="Emergency">Emergency</option></select></div></div><label for="rfWhy">Reason for referral</label><textarea id="rfWhy" maxlength="600" style="min-height:64px" placeholder="Why you are referring"></textarea></div>'
+   +'<div class="nsec"><label style="margin-top:0">Attach files or photos (optional)</label><p class="fine" style="margin:2px 0 0">Photos of a prescription you gave in person, results, or documents. Name each file. If '+esc(nm)+' accepts, they are saved to their vault.</p><div id="fileList"></div>'
    +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="addb" id="fileAdd">Choose files</button><button type="button" class="addb" id="camAdd">Take a photo</button></div>'
-   +'<input type="file" id="fileIn" class="hide" accept="image/*,application/pdf" multiple><input type="file" id="camIn" class="hide" accept="image/*" capture="environment"><div id="fileErr" class="err"></div>'
-   +'<button class="btn" id="nBtn" type="submit">Review note</button> <span class="fine">You will review your name, note and files before it is sent.</span><div id="nMsg" class="hide"></div></form><div id="sent">'+notesSent()+'</div></div>';
+   +'<input type="file" id="fileIn" class="hide" accept="image/*,application/pdf" multiple><input type="file" id="camIn" class="hide" accept="image/*" capture="environment"><div id="fileErr" class="err"></div></div>'
+   +'<div class="nfoot"><button class="btn" id="nBtn" type="submit">Review note</button><span class="fine">You will review your name, note and files before it is sent.</span></div><div id="nMsg" class="hide"></div></form><div id="sent">'+notesSent()+'</div></div>';
 
   if(team.length)h+='<section class="c hsfs" id="team"><div class="ch"><h3>Care team and notes</h3><span class="sub">'+team.length+' provider'+(team.length===1?'':'s')+', '+visits.length+' note'+(visits.length===1?'':'s')+'</span></div><div id="teamBody"></div></section>';
 
@@ -518,7 +823,7 @@ function render(){
       return '<details class="mvnt"><summary><b>'+esc(x.title||x.facility||'Medical record')+'</b><span class="pill '+(x.by_doctor?'po':'pn')+'">'+(x.by_doctor?'Entered by a doctor':'Self reported')+'</span><small>'+esc([x.by_doctor?(x.provider||x.facility):x.facility,fmt(x.date)].filter(Boolean).join(' | '))+'</small></summary><div class="mvbd"><p style="white-space:pre-wrap">'+esc(body)+'</p></div></details>'}).join('')+'</section>';
   }
 
-  h+='<div class="promo" id="join"><h3>This is what you see as a Bridgette provider</h3><p>'+esc(nm)+' keeps their health story on Bridgette. Providers on Bridgette see each patient\'s full story before the visit, see updates between visits, and write notes straight into the record. Founding provider spots are open.</p><a href="/providers.html">Join Bridgette for Providers</a></div>';
+  h+='<div class="promo" id="join"><h3>This is what you see as a Bridgette provider</h3><p>'+esc(nm)+' keeps their health story on Bridgette. Providers on Bridgette see each patient\'s full story before the visit, see updates between visits, and write notes straight into the record. Founding provider spots are open.</p>'+ggl()+'<a href="https://provider.bridgette.com.ph/">See Bridgette for Providers</a></div>';
   h+='<div class="foot">Shown by Bridgette from what '+esc(nm)+' shared. It lists entries as they were entered and is not a clinical assessment. <a href="/privacy.html" style="color:var(--td)">Privacy</a> | <a href="/terms.html" style="color:var(--td)">Terms</a></div>';
   $('main').innerHTML=h;
 
@@ -559,8 +864,8 @@ function render(){
 
   var files=[],meds=[],kinds=['Prescription given in person','Lab result','Other'];
   function drawMeds(){
-    $('medList').innerHTML=meds.map(function(m,i){return '<div class="mrow"><input type="text" data-i="'+i+'" data-k="name" placeholder="Medicine" maxlength="80" value="'+esc(m.name)+'"><input type="text" data-i="'+i+'" data-k="dose" placeholder="Dose" maxlength="40" value="'+esc(m.dose)+'"><input type="text" data-i="'+i+'" data-k="freq" placeholder="How often" maxlength="60" value="'+esc(m.freq)+'"><input type="text" data-i="'+i+'" data-k="until" placeholder="Until when" maxlength="60" value="'+esc(m.until)+'"><button type="button" class="x" data-rm="'+i+'" aria-label="Remove medication">&times;</button></div>'}).join('');
-    document.querySelectorAll('#medList input').forEach(function(el){el.oninput=function(){meds[+el.getAttribute('data-i')][el.getAttribute('data-k')]=el.value}});
+    $('medList').innerHTML=meds.map(function(m,i){return '<div class="mrow"><input type="text" list="dlMeds" data-i="'+i+'" data-k="name" placeholder="Medicine (generic or brand)" maxlength="80" autocomplete="off" value="'+esc(m.name)+'"><input type="text" list="dlD'+i+'" data-i="'+i+'" data-k="dose" placeholder="Dose" maxlength="40" autocomplete="off" value="'+esc(m.dose)+'"><datalist id="dlD'+i+'">'+medOpts(m.name)+'</datalist><input type="text" list="dlF" data-i="'+i+'" data-k="freq" placeholder="How often" maxlength="60" autocomplete="off" value="'+esc(m.freq)+'"><input type="text" list="dlU" data-i="'+i+'" data-k="until" placeholder="Until when" maxlength="60" autocomplete="off" value="'+esc(m.until)+'"><button type="button" class="x" data-rm="'+i+'" aria-label="Remove medication">&times;</button></div>'}).join('');
+    document.querySelectorAll('#medList input').forEach(function(el){el.oninput=function(){var i=+el.getAttribute('data-i'),k=el.getAttribute('data-k');meds[i][k]=el.value;if(k==='name'){var dl=$('dlD'+i);if(dl)dl.innerHTML=medOpts(el.value)}}});
     document.querySelectorAll('#medList .x').forEach(function(b){b.onclick=function(){meds.splice(+b.getAttribute('data-rm'),1);drawMeds()}});
   }
   function drawFiles(){
@@ -582,6 +887,7 @@ function render(){
   $('medAdd').onclick=function(){if(meds.length<20){meds.push({name:'',dose:'',freq:'',until:''});drawMeds()}};
   $('fileAdd').onclick=function(){$('fileIn').click()};$('camAdd').onclick=function(){$('camIn').click()};
   $('fileIn').onchange=function(){addFiles(this.files);this.value=''};$('camIn').onchange=function(){addFiles(this.files);this.value=''};
+  function refTxt(){var t=($('rfTo')&&$('rfTo').value||'').trim(),w=($('rfWhy')&&$('rfWhy').value||'').trim();if(!t&&!w)return '';return '\n\nReferral\nRefer to: '+(t||'Not specified')+'\nUrgency: '+$('rfUrg').value+(w?'\nReason: '+w:'')}
   function medsClean(){return meds.filter(function(m){return m.name.trim()}).map(function(m){return{name:m.name.trim(),dose:m.dose.trim(),frequency:m.freq.trim(),until:m.until.trim()}})}
   function closeRev(){$('rev').classList.add('hide')}
   function openReview(){
@@ -593,7 +899,7 @@ function render(){
      +(who.sub?'<div class="rl">Subspecialty</div><div class="rv">'+esc(who.sub)+'</div>':(ph?'<div class="rl">Do you have a subspecialty? (optional)</div><input type="text" id="rvSub" maxlength="80" placeholder="Leave blank if none">':''))
      +'<div class="rl">Title</div><div class="rv">'+esc($('nTitle').value||'Note')+'</div>'
      +(getDx()?'<div class="rl">Condition</div><div class="rv">'+esc(getDx())+(pickStat?', '+esc(pickStat):'')+'</div>':'')
-     +'<div class="rl">Note</div><div class="rv">'+esc($('nBody').value)+'</div>'
+     +'<div class="rl">Note</div><div class="rv" style="white-space:pre-wrap">'+esc($('nBody').value+refTxt())+'</div>'
      +(mc.length?'<div class="rl">Medications advised</div>'+mc.map(function(m){return '<div class="rv">'+esc([m.name,m.dose,m.frequency,m.until?'until '+m.until:''].filter(Boolean).join(', '))+'</div>'}).join(''):'')
      +(files.length?'<div class="rl">Files that will be saved to the patient\'s vault if accepted</div>'+files.map(function(f){return '<div class="rv">'+esc(f.label.trim())+'  <span class="sub">'+esc(f.kind)+'</span></div>'}).join(''):'')
      +'<div id="rvMsg" class="err hide"></div><div class="rr"><button class="btn2" id="rvBack" type="button">Back and edit</button><button class="btn" id="rvSend" type="button" style="margin-top:14px">Send to '+esc(nm)+'</button></div>';
@@ -612,10 +918,10 @@ function render(){
     var sb=$('rvSub');if(sb)who.sub=sb.value.trim();
     var title=$('nTitle').value;$('rvSend').disabled=true;$('rvBack').disabled=true;$('rvMsg').className='sub';$('rvMsg').textContent='Sending...';
     uploadAll().then(function(att){
-      return rpc('submit_share_note',{p_token:token,p_name:who.name,p_profession:who.prof,p_prc:who.prc||null,p_title:title,p_note:$('nBody').value,p_diagnosis:getDx()||null,p_condition_status:pickStat||null,p_specialty:who.spec||null,p_credentials:who.cred||null,p_subspecialty:who.sub||null,p_meds:medsClean(),p_attachments:att}).then(function(r){
+      return rpc('submit_share_note',{p_token:token,p_name:who.name,p_profession:who.prof,p_prc:who.prc||null,p_title:title,p_note:$('nBody').value+refTxt(),p_diagnosis:getDx()||null,p_condition_status:pickStat||null,p_specialty:who.spec||null,p_credentials:who.cred||null,p_subspecialty:who.sub||null,p_meds:medsClean(),p_attachments:att}).then(function(r){
         if(r&&r.ok){
           data.notes=(data.notes||[]);data.notes.unshift({title:title||'Note',status:'pending',created_at:new Date().toISOString()});$('sent').innerHTML=notesSent();
-          $('nBody').value='';$('nTitle').value='';if($('nDx'))$('nDx').value='';pickCond=null;pickStat='';document.querySelectorAll('.pk.on').forEach(function(x){x.classList.remove('on')});if($('nDx'))$('nDx').classList.add('hide');files=[];meds=[];drawFiles();drawMeds();drawYou(false);
+          $('nBody').value='';$('nTitle').value='';if($('rfTo')){$('rfTo').value='';$('rfWhy').value='';$('rfUrg').value='Routine'}if($('nDx'))$('nDx').value='';pickCond=null;if($('nCondSel'))$('nCondSel').value='';pickStat='';if($('nStatSel'))$('nStatSel').value='';document.querySelectorAll('.pk.on').forEach(function(x){x.classList.remove('on')});if($('nDx'))$('nDx').classList.add('hide');files=[];meds=[];drawFiles();drawMeds();drawYou(false);
           showPromo();
         }else failSend('We could not send the note. The link may have expired or been stopped, or a PRC number is missing.');
       });
@@ -625,7 +931,7 @@ function render(){
     $('rvBox').innerHTML='<h2>Sent</h2><p class="sub" style="margin:0">'+esc(nm)+' will review your note and decide whether to add it to their record.</p>'
      +'<div class="promo"><h3>'+esc(nm)+' shared this with you. Want every patient to share this way?</h3>'
      +'<ul><li>See your patients\' full health story in one place, with their consent</li><li>Turn your guidance into reminders they get between visits</li><li>See whether patients follow it, and keep them with you</li></ul>'
-     +'<p style="margin:12px 0 0"><a href="https://bridgette.com.ph/providers" target="_blank" rel="noopener" style="color:#fff!important;font-weight:700">See what Bridgette offers doctors</a></p>'
+     +'<div class="pgl">'+ggl()+'<div class="por">or get an invite by email</div></div>'+'<p style="margin:12px 0 0"><a href="https://provider.bridgette.com.ph/" target="_blank" rel="noopener" style="color:#fff!important;font-weight:700">See Bridgette for Providers</a></p>'
      +'<form id="lForm"><label for="lN">Full name</label><input type="text" id="lN" required maxlength="120" value="'+esc(fullName())+'"><label for="lE">Email</label><input type="email" id="lE" required maxlength="200" placeholder="you@clinic.com" style="width:100%;border:1px solid #E2DACB;border-radius:12px;padding:10px 13px;background:#FCFAF6"><label for="lP">PRC license number</label><input type="text" id="lP" maxlength="40" value="'+esc(who.prc||'')+'">'
      +'<label class="chk"><input type="checkbox" id="lC"><span>I agree that Bridgette may email me about joining Bridgette for Providers. I can unsubscribe anytime.</span></label>'
      +'<button class="btn" id="lB" type="submit" disabled>Send me the invite</button><div id="lM" class="hide"></div></form></div>'
