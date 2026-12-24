@@ -128,6 +128,12 @@ input[type=checkbox],input[type=radio]{width:auto;margin-right:8px;flex:none}.ck
 .mbox{max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.mrow{display:flex}.mrow.me{justify-content:flex-end}.mb{max-width:78%;background:#F4F1E8;border-radius:16px;padding:10px 14px}.mrow.me .mb{background:#E1EBD2}.mform{display:flex;gap:10px;align-items:flex-end;margin-top:12px}.mform textarea{min-height:48px;flex:1}
 .chp{all:unset;cursor:pointer;padding:8px 18px;border:1px solid #D9D2C2;border-radius:999px;background:#fff;font-weight:600;margin-right:8px}.chp.on{background:#4A6B2E;color:#fff;border-color:#4A6B2E}
 .pw{position:relative}.pw input{padding-right:50px}.pwt{all:unset;cursor:pointer;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#5B6650;border-radius:8px}.pwt:hover{background:#F1EEE4}.pwt:focus-visible{outline:2px solid #4A6B2E}
+.bpnav{display:flex;align-items:center;gap:4px}.bpa{all:unset;cursor:pointer;flex:none;width:32px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#2F4A1E}.bpa:hover{background:#EEF2E7}.bpa[disabled]{opacity:.3;cursor:default}.bpa:focus-visible{outline:2px solid #4A6B2E}
+.bpstrip{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;min-width:0}.bpstrip .bpc{min-width:0;padding:7px 0 6px;border-radius:12px}.bpstrip .bpc b{font-size:17px;line-height:1.2}.bpstrip .bpc small{font-size:11px;line-height:1.2}
+.bpd{display:flex;gap:3px;justify-content:center;margin-top:4px}.bpd i{width:7px;height:7px;border-radius:50%;border:1.5px solid #9BA68B;box-sizing:border-box}.bpd i.f{background:#4A6B2E;border-color:#4A6B2E}.bpc.on .bpd i{border-color:#fff}.bpc.on .bpd i.f{background:#fff}
+.bpsel{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.bpslots{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.bpslots .bpslot{margin:0;padding:12px}.bpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bpslot .bph{align-items:flex-start}.bpslot label{font-size:13px}.bpslot input{min-width:0}.bpslot .bpr{gap:8px}.bpslot .bpph,.bpslot .bpsv{flex:1 1 100%;justify-content:center;text-align:center}.bpslot .bpsv{padding:11px 12px}
+@media(max-width:420px){.bpslots{gap:8px}.bpslots .bpslot{padding:10px}.bpa{width:26px}.bpstrip{gap:3px}.bpstrip .bpc b{font-size:16px}}
 .bprg{display:flex;gap:6px}.bprc{all:unset;cursor:pointer;box-sizing:border-box;padding:6px 12px;border:1.5px solid #D9D2C2;border-radius:999px;font-size:13px;font-weight:600;color:#3F4A36;background:#fff}.bprc.on{background:#2F4A1E;border-color:#2F4A1E;color:#fff}.bprc:focus-visible{outline:2px solid #4A6B2E;outline-offset:2px}.bpg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 12px}
 .bps{border:1px solid #E4DECF;border-radius:14px;padding:12px 14px;background:#fff}.bps small{display:block;color:#5B6650;font-size:13px}.bps b{display:block;font-size:24px;margin:2px 0}
 .bpcs{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
@@ -710,9 +716,13 @@ function bpDays(n){var a=[],t=Date.now()+PH;for(var i=0;i<n;i++)a.push(new Date(
 function bpLogged(n){var ds=bpDays(n);return ds.filter(function(d){return !!(bpOf(d,'morning')||bpOf(d,'evening'))}).length}
 function bpAvg(per,n){var ds=bpDays(n),v=(D.bp||[]).filter(function(x){return x.period===per&&ds.indexOf(x.log_date)>=0});if(!v.length)return null;return {s:Math.round(v.reduce(function(a,x){return a+x.systolic},0)/v.length),d:Math.round(v.reduce(function(a,x){return a+x.diastolic},0)/v.length),n:v.length}}
 function bpRel(d){var ds=bpDays(2);return d===ds[0]?'Today':d===ds[1]?'Yesterday':pretty(d)}
-function bpChip(d){var m=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],x=new Date(d+'T00:00:00'),n=(bpOf(d,'morning')?1:0)+(bpOf(d,'evening')?1:0),ds=bpDays(2);
-  var l=d===ds[0]?'Today':d===ds[1]?'Yesterday':m[x.getDay()]+' '+x.getDate();
-  return '<button type="button" class="bpc'+((D.bpd||today())===d?' on':'')+'" data-a="bpday" data-dt="'+d+'"><b>'+l+'</b><small>'+n+' of 2</small></button>'}
+function bpCount(n){var ds=bpDays(n);return (D.bp||[]).filter(function(x){return ds.indexOf(x.log_date)>=0}).length}
+function bpOff(dt){var d=Math.round((Date.parse(today())-Date.parse(dt))/864e5);return Math.max(0,Math.min(51,Math.floor(d/7)))}
+function bpChip(d){var m=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],x=new Date(d+'T00:00:00'),mo=bpOf(d,'morning'),ev=bpOf(d,'evening'),t0=today();
+  return '<button type="button" class="bpc'+((D.bpd||t0)===d?' on':'')+'" data-a="bpday" data-dt="'+d+'" aria-label="'+E(bpRel(d)+', '+(mo?1:0)+(ev?1:0)+' logged')+'"><small>'+(d===t0?'Today':m[x.getDay()])+'</small><b>'+x.getDate()+'</b><span class="bpd" aria-hidden="true"><i'+(mo?' class="f"':'')+'></i><i'+(ev?' class="f"':'')+'></i></span></button>'}
+function bpStrip(){var off=D.bpo||0,t=Date.now()+PH,days=[];for(var i=6;i>=0;i--)days.push(new Date(t-(off*7+i)*864e5).toISOString().slice(0,10));
+  var chev=function(d){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'};
+  return '<div class="bpnav"><button type="button" class="bpa" data-a="bpw" data-d="1" aria-label="Earlier days"'+(off>=51?' disabled':'')+'>'+chev('M15 6l-6 6 6 6')+'</button><div class="bpstrip">'+days.map(bpChip).join('')+'</div><button type="button" class="bpa" data-a="bpw" data-d="-1" aria-label="Later days"'+(off<=0?' disabled':'')+'>'+chev('M9 6l6 6-6 6')+'</button></div>'}
 function bpPaint(path,url){document.querySelectorAll('[data-bpimg]').forEach(function(el){if(el.getAttribute('data-bpimg')===path&&url){el.href=url;el.innerHTML='<img src="'+E(url)+'" alt="Photo of the blood pressure monitor">'}})}
 function bpSign(){D.bpImg=D.bpImg||{};var need=(D.bp||[]).filter(function(x){return x.photo_path&&D.bpImg[x.photo_path]===undefined}).slice(0,24);
   need.reduce(function(p,x){return p.then(function(){return signed('medical-records',x.photo_path).then(function(u){D.bpImg[x.photo_path]=u;bpPaint(x.photo_path,u)}).catch(function(){D.bpImg[x.photo_path]=''})})},Promise.resolve())}
@@ -738,35 +748,35 @@ function bpChart(){
     return path+pts.map(function(p){return '<circle cx="'+X(p.i).toFixed(1)+'" cy="'+Y(p[k]).toFixed(1)+'" r="'+rr+'" fill="#fff" stroke="'+c+'" stroke-width="2"><title>'+E(pretty(p.d0)+': '+Math.round(p.s)+'/'+Math.round(p.d))+'</title></circle>'}).join('')}
   var lo=function(k){return Math.round(Math.min.apply(null,pts.map(function(p){return p[k]})))},hi=function(k){return Math.round(Math.max.apply(null,pts.map(function(p){return p[k]})))};
   var avg=function(k){return Math.round(pts.reduce(function(a,p){return a+p[k]},0)/pts.length)};
-  var sm='<div class="bpg" style="margin:12px 0 0"><div class="bps"><small>Average</small><b>'+avg('s')+'/'+avg('d')+'</b><span class="m">'+pts.length+' day'+(pts.length===1?'':'s')+' logged</span></div><div class="bps"><small>Top number range</small><b>'+lo('s')+' to '+hi('s')+'</b><span class="m">lowest to highest</span></div><div class="bps"><small>Bottom number range</small><b>'+lo('d')+' to '+hi('d')+'</b><span class="m">lowest to highest</span></div></div>';
+  var sm='<div class="bpg" style="margin:12px 0 0"><div class="bps"><small>Average</small><b>'+avg('s')+'/'+avg('d')+'</b><span class="m">'+bpCount(n)+' reading'+(bpCount(n)===1?'':'s')+' on '+pts.length+' day'+(pts.length===1?'':'s')+'</span></div><div class="bps"><small>Top number range</small><b>'+lo('s')+' to '+hi('s')+'</b><span class="m">lowest to highest</span></div><div class="bps"><small>Bottom number range</small><b>'+lo('d')+' to '+hi('d')+'</b><span class="m">lowest to highest</span></div></div>';
   return head+'<p class="m" style="margin:8px 0 6px">Each dot is the average of that day\'s readings. Days you did not log are skipped.</p><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px;display:block" role="img" aria-label="Blood pressure over the last '+n+' days">'+grid+line('s','#C4611A')+line('d','#4A6B2E')+lab+'</svg><div class="m" style="display:flex;gap:16px;margin-top:4px"><span><b style="color:#C4611A">Top number</b></span><span><b style="color:#4A6B2E">Bottom number</b></span></div>'+sm+'</div>'}
 function bpSlot(per,label,hint,dt){
-  var ex=bpOf(dt,per),f=(D.bpFiles||{})[per],v=function(k){return ex&&ex[k]!=null?E(String(ex[k])):''};
-  return '<div class="bpslot"><div class="bph"><div><b>'+label+'</b><span class="m"> '+hint+'</span></div>'+(ex?'<span class="pill p-ok">Saved</span>':'')+'</div>'
-   +'<div class="three"><div><label for="bs_'+per+'">Top number</label><input id="bs_'+per+'" type="number" inputmode="numeric" min="50" max="300" placeholder="e.g. 120" value="'+v('systolic')+'"></div>'
-   +'<div><label for="bd_'+per+'">Bottom number</label><input id="bd_'+per+'" type="number" inputmode="numeric" min="30" max="200" placeholder="e.g. 80" value="'+v('diastolic')+'"></div>'
-   +'<div><label for="bp_'+per+'">Pulse (optional)</label><input id="bp_'+per+'" type="number" inputmode="numeric" min="20" max="250" placeholder="e.g. 70" value="'+v('pulse')+'"></div></div>'
-   +'<label for="bn_'+per+'">Note (optional)</label><input id="bn_'+per+'" maxlength="200" placeholder="e.g. after coffee, felt dizzy" value="'+(ex&&ex.notes?E(ex.notes):'')+'">'
-   +'<div class="bpr"><label class="btn s bpph">'+(ex&&ex.photo_path?'Change photo':'Add photo of the monitor')+'<input type="file" accept="image/*" class="bpf" data-per="'+per+'" hidden></label><span class="m" id="bpn_'+per+'">'+(f?E(f.name):'')+'</span>'+(ex&&ex.photo_path?bpThumb(ex.photo_path):'')+'</div></div>'}
+  var ex=bpOf(dt,per),f=(D.bpFiles||{})[per],dr=(D.bpDraft&&D.bpDraftDt===dt&&D.bpDraft[per])||null,v=function(k){var x=dr?dr[k]:(ex&&ex[k]!=null?ex[k]:'');return E(String(x==null?'':x))};
+  return '<div class="bpslot"><div class="bph"><div><b>'+label+'</b><div class="m">'+hint+'</div></div>'+(ex?'<span class="pill p-ok">Saved</span>':'')+'</div>'
+   +'<div class="bpi"><div><label for="bs_'+per+'">Top</label><input id="bs_'+per+'" type="number" inputmode="numeric" min="50" max="300" placeholder="120" value="'+v('systolic')+'"></div>'
+   +'<div><label for="bd_'+per+'">Bottom</label><input id="bd_'+per+'" type="number" inputmode="numeric" min="30" max="200" placeholder="80" value="'+v('diastolic')+'"></div></div>'
+   +'<label for="bp_'+per+'">Pulse <small>(optional)</small></label><input id="bp_'+per+'" type="number" inputmode="numeric" min="20" max="250" placeholder="70" value="'+v('pulse')+'">'
+   +'<label for="bn_'+per+'">Note <small>(optional)</small></label><input id="bn_'+per+'" maxlength="200" placeholder="e.g. after coffee" value="'+(dr?E(dr.notes||''):(ex&&ex.notes?E(ex.notes):''))+'">'
+   +'<div class="bpr"><label class="btn s bpph">'+(ex&&ex.photo_path?'Change photo':'Add photo of the monitor')+'<input type="file" accept="image/*" class="bpf" data-per="'+per+'" hidden></label>'+(ex&&ex.photo_path?bpThumb(ex.photo_path):'')+'<button type="button" class="btn bpsv" data-a="bpsave" data-per="'+per+'">Save '+label.toLowerCase()+'</button></div><div class="m" id="bpn_'+per+'">'+(f?E(f.name):'')+'</div></div>'}
 function vBp(){
   if(D.bp===undefined)return '<div class="none">Loading...</div>';
   setTimeout(bpSign,30);
-  var dt=D.bpd||today(),a1=bpAvg('morning',7),a2=bpAvg('evening',7),days=bpDays(7),ord=[],by={};
+  var dt=D.bpd||today(),a1=bpAvg('morning',7),a2=bpAvg('evening',7),ord=[],by={},cnt=bpCount(7),dl=bpLogged(7);
   D.bp.forEach(function(x){if(!by[x.log_date]){by[x.log_date]=[];ord.push(x.log_date)}by[x.log_date].push(x)});
   var tile=function(t,a){return '<div class="bps"><small>'+t+'</small><b>'+(a?a.s+'/'+a.d:'Not logged')+'</b><span class="m">'+(a?'average of '+a.n+' reading'+(a.n===1?'':'s'):'in the last 7 days')+'</span></div>'};
   return '<h1>Blood pressure</h1><p class="intro">Log your readings when you wake up and before you sleep. Add a photo of the monitor if you like. Missed a day? Pick it below and fill it in.</p>'
-   +'<div class="bpg">'+tile('Morning, 7 days',a1)+tile('Evening, 7 days',a2)+'<div class="bps"><small>Days logged</small><b>'+bpLogged(7)+' of 7</b><span class="m">this week</span></div></div>'
-   +'<div class="card"><h3 style="margin:0 0 8px;font-size:18px">Log a reading</h3><div class="bpcs">'+days.slice().reverse().map(bpChip).join('')+'<label class="bpo">Other day <input id="bpdate" type="date" min="'+new Date(Date.now()+PH-364*864e5).toISOString().slice(0,10)+'" max="'+today()+'" value="'+dt+'"></label></div>'
-   +'<p class="m" style="margin:8px 0 12px"><b>'+E(bpRel(dt))+'</b>'+(bpRel(dt)===pretty(dt)?'':', '+E(pretty(dt)))+'</p>'
-   +'<form id="fBp">'+bpSlot('morning','Morning','When you wake up',dt)+bpSlot('evening','Evening','Before you sleep',dt)
-   +'<div class="bar"><button class="btn" type="submit">Save readings</button><span id="msg" role="status">'+E(MSG)+'</span></div></form>'
-   +'<p class="m" style="margin-top:8px">Bridgette shows your numbers as you logged them. It does not label them. Your doctor tells you what range is right for you. If you feel very unwell, call your local emergency number or go to the nearest emergency room.</p></div>'
+   +'<div class="bpg">'+tile('Morning, 7 days',a1)+tile('Evening, 7 days',a2)+'<div class="bps"><small>Readings logged</small><b>'+cnt+'</b><span class="m">on '+dl+' of 7 days this week</span></div></div>'
    +bpChart()
+   +'<div class="card"><h3 style="margin:0 0 10px;font-size:18px">Log a reading</h3>'+bpStrip()
+   +'<div class="bpsel"><p class="m" style="margin:0"><b>'+E(bpRel(dt))+'</b>'+(bpRel(dt)===pretty(dt)?'':', '+E(pretty(dt)))+'</p><label class="bpo">Other day <input id="bpdate" type="date" min="'+new Date(Date.now()+PH-364*864e5).toISOString().slice(0,10)+'" max="'+today()+'" value="'+dt+'"></label></div>'
+   +'<form id="fBp"><div class="bpslots">'+bpSlot('morning','Morning','When you wake up',dt)+bpSlot('evening','Evening','Before you sleep',dt)+'</div>'
+   +'<div class="bar"><button class="btn" type="submit">Save both</button><span id="msg" role="status">'+E(MSG)+'</span></div></form>'
+   +'<p class="m" style="margin-top:8px">Bridgette shows your numbers as you logged them. It does not label them. Your doctor tells you what range is right for you. If you feel very unwell, call your local emergency number or go to the nearest emergency room.</p></div>'
    +(ord.length?'<h2>History</h2>'+ord.map(function(d){return '<div class="card"><b>'+E(bpRel(d))+'</b><span class="m"> '+E(pretty(d))+'</span>'+['morning','evening'].map(function(p){var x=by[d].filter(function(y){return y.period===p})[0];if(!x)return '';return '<div class="row"><div class="g"><b>'+(p==='morning'?'Morning':'Evening')+'</b> '+E(x.systolic+'/'+x.diastolic)+' mmHg'+(x.pulse?'<span class="m">, pulse '+x.pulse+'</span>':'')+(x.notes?'<div class="m">'+E(x.notes)+'</div>':'')+'</div>'+bpThumb(x.photo_path)+'<button class="lnk" data-a="bpedit" data-dt="'+d+'">Edit</button><button class="dl" data-a="bpdel" data-id="'+E(x.id)+'">Remove</button></div>'}).join('')+'</div>'}).join(''):'<div class="card"><div class="none">No readings logged yet.</div></div>')
 }
-function bpSave(){
+function bpSave(only){
   var u=uid(),dt=D.bpd||today(),rows=[],err='';
-  ['morning','evening'].forEach(function(p){
+  ['morning','evening'].filter(function(p){return !only||p===only}).forEach(function(p){
     if(err)return;
     var s=($('bs_'+p).value||'').trim(),d=($('bd_'+p).value||'').trim(),pl=($('bp_'+p).value||'').trim(),nt=($('bn_'+p).value||'').trim(),ex=bpOf(dt,p),f=(D.bpFiles||{})[p],L=p==='morning'?'Morning':'Evening';
     if(!s&&!d&&!pl&&!f&&!(ex&&nt!==(ex.notes||'')))return;
@@ -778,13 +788,14 @@ function bpSave(){
     rows.push({p:p,ex:ex,s:S,d:Dd,pl:P,nt:nt||null,f:f});
   });
   if(err){say(err);return}
-  if(!rows.length){say('Enter at least one reading.');return}
+  if(!rows.length){say(only?'Enter the top and bottom number first.':'Enter at least one reading.');return}
+  if(only){var o2=only==='morning'?'evening':'morning';D.bpDraft={};D.bpDraftDt=dt;if($('bs_'+o2)&&($('bs_'+o2).value||$('bd_'+o2).value||$('bp_'+o2).value||$('bn_'+o2).value))D.bpDraft[o2]={systolic:$('bs_'+o2).value,diastolic:$('bd_'+o2).value,pulse:$('bp_'+o2).value,notes:$('bn_'+o2).value}}else D.bpDraft=null;
   say('Saving...');
   rows.reduce(function(pr,r){return pr.then(function(){
     var ph=r.f?bpShrink(r.f).then(function(b){var path=u+'/bp/'+dt+'-'+r.p+'-'+Date.now()+'.jpg';return upload(path,b).then(function(){return path})}):Promise.resolve(r.ex?r.ex.photo_path||null:null);
     return ph.then(function(path){var body={patient_id:u,log_date:dt,period:r.p,systolic:r.s,diastolic:r.d,pulse:r.pl,notes:r.nt,photo_path:path};
       return (r.ex?UPD('bp_logs',r.ex.id,body):INS('bp_logs',body)).then(function(){if(r.f&&r.ex&&r.ex.photo_path&&r.ex.photo_path!==path)bpUnlink(r.ex.photo_path)})})})},Promise.resolve())
-  .then(function(){D.bpFiles={};MSG='Saved.';return reload('bp',bpGet())})
+  .then(function(){if(only&&D.bpFiles)delete D.bpFiles[only];else D.bpFiles={};MSG=only?'Saved '+only+'.':'Saved.';return reload('bp',bpGet())})
   .catch(function(x){if(!fail(x))say('Could not save. Check your connection and try again.')});
 }
 
@@ -1153,11 +1164,13 @@ document.addEventListener('submit',function(e){if(e.target.id!=='fGate')return;e
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
   if(a==='hideearly'){try{localStorage.setItem('bg_early_hide','1')}catch(e){}draw();return}
   if(a==='bpr'){D.bpr=+b.getAttribute('data-n')||30;draw();return}
-  if(a==='bpday'){D.bpd=b.getAttribute('data-dt');D.bpFiles={};MSG='';draw()}
-  else if(a==='bpedit'){D.bpd=b.getAttribute('data-dt');D.bpFiles={};MSG='';draw();var f0=$('fBp');if(f0)f0.scrollIntoView({behavior:'smooth',block:'start'})}
+  if(a==='bpday'){D.bpd=b.getAttribute('data-dt');D.bpFiles={};D.bpDraft=null;MSG='';draw()}
+  else if(a==='bpw'){D.bpo=Math.max(0,Math.min(51,(D.bpo||0)+(+b.getAttribute('data-d'))));draw()}
+  else if(a==='bpsave'){bpSave(b.getAttribute('data-per'))}
+  else if(a==='bpedit'){D.bpd=b.getAttribute('data-dt');D.bpo=bpOff(D.bpd);D.bpFiles={};D.bpDraft=null;MSG='';draw();var f0=$('fBp');if(f0)f0.scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='bpdel'){var id=b.getAttribute('data-id'),x=(D.bp||[]).filter(function(y){return y.id===id})[0];if(!x||!confirm('Remove this reading?'))return;DEL('bp_logs',id).then(function(){bpUnlink(x.photo_path);return reload('bp',bpGet())}).catch(function(z){fail(z)})}});
 document.addEventListener('change',function(e){var t=e.target;
-  if(t.id==='bpdate'){var v=t.value;if(v&&v<=today()){D.bpd=v;D.bpFiles={};MSG='';draw()}return}
+  if(t.id==='bpdate'){var v=t.value;if(v&&v<=today()){D.bpd=v;D.bpo=bpOff(v);D.bpFiles={};D.bpDraft=null;MSG='';draw()}return}
   if(t.classList&&t.classList.contains('bpf')){var f=t.files&&t.files[0],p=t.getAttribute('data-per');if(!f)return;if(f.size>15*1024*1024){say('That photo is over 15 MB.');t.value='';return}D.bpFiles=D.bpFiles||{};D.bpFiles[p]=f;var n=$('bpn_'+p);if(n)n.textContent=f.name}});
 document.addEventListener('submit',function(e){if(e.target.id!=='fBp')return;e.preventDefault();bpSave()});
 document.addEventListener('change',function(e){var t=e.target;if(!t.classList||!t.classList.contains('scf')||!t.files||!t.files[0])return;var role=t.getAttribute('data-role'),f=t.files[0];if(f.size>25e6){D.sc=D.sc||{photos:{}};D.sc.err='That photo is too large. Use one under 25 MB.';draw();return}
