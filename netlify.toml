@@ -66,3 +66,14 @@
   to = "/my/index.html"
   status = 200
   force = true
+
+# Patient portal pages: /my/careteam and app.bridgette.com.ph/careteam
+[[redirects]]
+  from = "https://app.bridgette.com.ph/*"
+  to = "/my/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/my/*"
+  to = "/my/index.html"
+  status = 200
