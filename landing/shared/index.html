@@ -124,7 +124,67 @@ h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacin
 @media(max-width:900px){.gate{grid-template-columns:1fr;max-width:600px!important}.gcol,.gform{grid-column:1}.gcol{grid-row:2}.gform{padding:34px 26px 30px}}
 .gdemo{display:block;text-align:center;margin:0 0 12px;color:#9A4710;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .gpat{display:block;text-align:center;margin-top:12px;background:#fff;color:#2F4A1E;text-decoration:none;font-weight:700;border:2px solid #2F4A1E;border-radius:999px;padding:13px 20px}.gpat:hover{background:#F1F5EA}
-.gincl{display:table;margin:16px auto -2px;background:#E9F0DE;color:#44572F;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 12px}.gfoot{display:block;margin-top:8px;text-align:center;font-size:11.5px;color:#6F7A63}.gpat small{display:block;font-weight:500;font-size:11.5px;margin-top:2px;opacity:.85}</style></head><body>
+.gincl{display:table;margin:16px auto -2px;background:#E9F0DE;color:#44572F;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 12px}.gfoot{display:block;margin-top:8px;text-align:center;font-size:11.5px;color:#6F7A63}.gpat small{display:block;font-weight:500;font-size:11.5px;margin-top:2px;opacity:.85}</style><style id="dashlook">
+/* dashboard look: same sections and cards a Bridgette provider sees */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:2px 4px}
+.hdr h1{font-size:32px;line-height:1.1}.hdr .hpl{display:flex;gap:8px;flex-wrap:wrap}
+.hsfs,.hsai{scroll-margin-top:14px}
+.hsfs .ch,.hsai .ch{margin-bottom:14px}
+.hsov{font-size:15px;line-height:1.55;margin:4px 0 12px;max-width:70ch;color:#3b3c37}
+.aib{display:grid;gap:10px}.aib i{height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.1),rgba(0,0,0,.05));background-size:200% 100%;animation:hsshim 1.6s linear infinite}
+.aib i:nth-child(2){width:86%}.aib i:nth-child(3){width:64%}.aib i:nth-child(4){width:78%}
+@keyframes hsshim{to{background-position:-200% 0}}
+.mvhsb{padding:0}
+.mvsh{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin:2px 0 8px}
+.mvem{color:var(--mu);font-size:14px;padding:8px 0 12px}
+.mvfoot{padding:12px 0 0;font-size:12.5px;color:var(--mu)}
+.mvct{display:grid;gap:8px}
+.mvtbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.mvseg{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:rgba(0,0,0,.05)}
+.mvseg button{border:0;background:none;font:inherit;font-size:13px;padding:6px 13px;border-radius:999px;cursor:pointer;color:var(--mu)}
+.mvseg button.on{background:#fff;color:#1b1c18;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.mvb{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--td);cursor:pointer}.mvb:hover{background:#F7F2E9}
+.mvchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.mvchips button{border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.7);font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.mvchips button.on{background:#5C7340;color:#fff;border-color:#5C7340}
+.mvcw{border:1px solid rgba(0,0,0,.06);background:rgba(255,255,255,.7);border-radius:16px;overflow:hidden}
+.mvcw.on{border-color:rgba(92,115,64,.35);background:rgba(255,255,255,.9)}
+.mvcm{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:12px;align-items:center;text-align:left;border:0;background:none;width:100%;padding:10px 14px;cursor:pointer;font:inherit;transition:background .2s}
+.mvcm:hover{background:rgba(0,0,0,.025)}
+.mvkb{display:inline-flex;gap:6px;align-items:center}
+.mvav{width:38px;height:38px;border-radius:50%;background:rgba(92,115,64,.14);color:#4E6636;display:grid;place-items:center;font-weight:600;font-size:13px;overflow:hidden;flex:none}.mvav img{width:100%;height:100%;object-fit:cover;display:block}
+.mvcn b{display:block;font-size:14.5px}.mvcn small,.mvcs{color:var(--mu);font-size:12.5px}.mvcs{text-align:right;line-height:1.35}
+.mvchev{transition:transform .2s ease;color:var(--mu)}.mvcm.on .mvchev{transform:rotate(180deg)}
+.mvcnotes{padding:2px 14px 14px}.mvcnotes .mvnt{margin-top:8px}
+.mvnt{border:1px solid rgba(0,0,0,.06);background:rgba(255,255,255,.7);border-radius:16px;margin:0 0 8px;overflow:hidden}
+.mvnt summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.mvnt summary::-webkit-details-marker{display:none}
+.mvnt summary b{font-size:14.5px}.mvnt summary small{flex-basis:100%;color:var(--mu);font-size:12.5px}
+.mvnt[open] summary{border-bottom:1px solid rgba(0,0,0,.05)}
+.mvbd{padding:10px 14px 14px;font-size:14px;line-height:1.5}.mvbd p{margin:6px 0}
+.mvdxs{display:flex;gap:6px;flex-wrap:wrap}
+.mvdx{display:inline-block;font-size:12px;background:rgba(92,115,64,.12);color:#4E6636;border-radius:999px;padding:2px 10px}
+.mvrx,.mvfu{display:inline-block;font-size:12.5px;background:rgba(0,0,0,.045);border-radius:10px;padding:4px 10px;margin:4px 6px 0 0}
+.mvfu{background:rgba(196,97,26,.10);color:#8E4512}
+.mvm3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
+.mvkv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.mvkv dt{color:var(--mu)}.mvkv dd{margin:0}
+.mvmed{display:grid;gap:2px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:14px}.mvmed:last-child{border:0}.mvmed span{color:var(--mu)}.mvmed em{font-style:normal;font-size:12px;color:#5C7340}
+.mvlabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mvlab{background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.05);border-radius:16px;padding:12px 14px;display:grid;gap:4px;transition:transform .25s,box-shadow .25s}
+.mvlab:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.mvlh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mvlh small{font-size:13px;color:var(--mu)}
+.mvlt{font-size:11.5px;color:#5C7340;white-space:nowrap}.mvlt.x{color:#C4611A}
+.mvlv{display:flex;align-items:baseline;gap:6px}.mvlv b{font:500 28px "DM Sans",sans-serif}.mvlv em{font-style:normal;color:var(--mu);font-size:13px}
+.mvsp path{stroke-dasharray:1;stroke-dashoffset:1;animation:mvdraw 1.1s .15s ease-out forwards}
+@keyframes mvdraw{to{stroke-dashoffset:0}}
+.mvlf{font-size:12px;color:var(--mu)}
+.mvlgs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px}
+.mvlgs>div{background:rgba(0,0,0,.03);border-radius:14px;padding:10px 14px}.mvlgs small{display:block;color:var(--mu);font-size:12.5px}.mvlgs b{font-size:17px;font-weight:600}
+.mvday{padding:10px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:14px}.mvday b{margin-right:8px}
+@media(max-width:900px){.mvm3{grid-template-columns:1fr}.mvcm{grid-template-columns:auto 1fr auto}.mvcs{display:none}.mvlgs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mvsp path{animation:none;stroke-dashoffset:0}.aib i{animation:none}}
+</style>
+</head><body>
 <div id="rev" class="hide" role="dialog" aria-modal="true"><div class="box" id="rvBox"></div></div>
 <div id="ended" class="hide" role="alert"><div class="box"><h2 id="endedT">Access ended</h2><p id="endedM">The patient has stopped sharing this record. Everything on this page has been cleared.</p></div></div>
 
@@ -205,7 +265,7 @@ $('gateForm').addEventListener('submit',function(e){
     if(!r||r.error||r.message){
       var m={not_found:'This link does not exist. Please ask the patient to send it again.',revoked:'The patient has stopped sharing this link.',expired:'This link has expired. Please ask the patient for a new one.',identity:'Please enter your name and profession.',prc:'A PRC license number is required for licensed professions.'}[r&&r.error]||'We could not open this link. Please try again.';
       $('gErr').textContent=m;$('gErr').classList.remove('hide');$('gBtn').textContent='View the health story';check();return}
-    data=r;render();watch();
+    data=r;liveGet().then(function(){if(data){render();watch()}});
   }).catch(function(){$('gErr').textContent='We could not reach Bridgette. Check your connection and try again.';$('gErr').classList.remove('hide');$('gBtn').textContent='View the health story';check()});
 });
 
@@ -219,10 +279,26 @@ function endAccess(why){
   $('endedM').textContent=why==='expired'?'Please ask the patient for a new link. Everything on this page has been cleared.':'The patient has stopped sharing this record. Everything on this page has been cleared.';
   $('ended').classList.remove('hide');
 }
+var liveKey='',liveAt=0;
+function liveGet(){liveAt=Date.now();return rpc('share_live',{p_token:token}).then(function(r){
+  if(!r||r.message||r.code)return false;
+  if(r.error){if(r.error==='revoked'||r.error==='expired'||r.error==='not_found')endAccess(r.error==='expired'?'expired':'revoked');return false}
+  if(!data)return false;
+  var k=JSON.stringify(r),ch=k!==liveKey;liveKey=k;
+  ['labs','meds','records','food','sleep','bp'].forEach(function(f){if(r[f]!==undefined)data[f]=r[f]});
+  var sn=Object.assign({},data.snapshot||{});['surgeries','vaccines','conditions'].forEach(function(f){if(r[f]!==undefined)sn[f]=r[f]});data.snapshot=sn;
+  data.includes=Object.assign({},data.includes,{bp:!!(r.includes&&r.includes.bp)});
+  return ch}).catch(function(){return false})}
+function noteBusy(){var t=$('nTitle'),b=$('nBody');if(!t||!b)return false;if(t.value||b.value)return true;if(($('medList')||{}).children&&$('medList').children.length)return true;if(($('fileList')||{}).children&&$('fileList').children.length)return true;var a=document.activeElement;if(a&&a.closest&&a.closest('#nForm'))return true;var rs=$('rvSend');if(rs&&rs.offsetParent)return true;return false}
+function refreshLive(){
+  if(!data)return;
+  if(noteBusy()){var bn=$('liveBn');if(!bn){bn=document.createElement('div');bn.id='liveBn';bn.className='alert';bn.style.cssText='position:fixed;right:18px;bottom:18px;z-index:50;max-width:320px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.18)';bn.innerHTML='<b>New updates from the patient.</b> Tap here to show them. This clears the note you are writing.';bn.onclick=function(){bn.remove();render()};document.body.appendChild(bn)}return}
+  var y=window.scrollY;render();window.scrollTo(0,y)}
 function checkAccess(){
   if(!data)return;
   rpc('check_share',{p_token:token}).then(function(r){
-    if(r&&r.active===false)endAccess(r.reason||'revoked');
+    if(r&&r.active===false){endAccess(r.reason||'revoked');return}
+    if(Date.now()-liveAt>7000)liveGet().then(function(ch){if(ch)refreshLive()});
   }).catch(function(){});
 }
 function watch(){
@@ -327,25 +403,43 @@ function render(){
     lastHtml='<div class="lastn"><h4>'+esc(last.v.title)+'</h4><span class="meta">'+esc(last.d.name)+', '+esc(last.d.role)+'  '+esc(fmt(last.v.date))+'  '+esc(ago(last.v.date))+'</span> '+kb(last)+noteBody(last)+tipEl(last.d)+'</div>';
     if(prev)prevHtml='<button class="peek" id="peek" type="button"><div class="blur"><b>'+esc(prev.v.title)+'</b> <span class="sub">'+esc(prev.d.name)+', '+esc(prev.d.role)+'  '+esc(fmt(prev.v.date))+'</span><p>'+esc((prev.v.summary||prev.v.notes||'').slice(0,240))+'</p></div><span class="peekbtn">See all notes ('+visits.length+')</span></button>';
   }
-  var ft='all',sp='all',pv='';
-  function drawOv(){
-    var list=visits.filter(function(x){return !pv||x.d.name===pv}).filter(function(x){return ft==='all'||(ft==='md'?x.d.is_md:!x.d.is_md)}).filter(function(x){return ft!=='md'||sp==='all'||x.d.role===sp});
-    $('seg').innerHTML=[['all','All'],['md','MD'],['non','Non-MD']].map(function(s){return '<button type="button" data-f="'+s[0]+'" class="'+(ft===s[0]?'on':'')+'">'+s[1]+'</button>'}).join('');
-    var roles=[];visits.forEach(function(x){if(x.d.is_md&&roles.indexOf(x.d.role)<0)roles.push(x.d.role)});
-    $('specs').innerHTML=ft==='md'?'<div class="chp">'+['all'].concat(roles).map(function(r){return '<button type="button" data-s="'+esc(r)+'" class="'+(sp===r?'on':'')+'">'+(r==='all'?'All specialties':esc(r))+'</button>'}).join('')+'</div>':'';
-    $('ovl').innerHTML=list.length?list.map(function(x){return '<details class="nt"><summary><b>'+esc(x.v.title)+'</b> '+kb(x)+'<div class="sub">'+esc(x.d.name)+', '+esc(x.d.role)+'  |  '+esc(fmt(x.v.date))+'</div>'+tipEl(x.d)+'</summary><div class="bd">'+noteBody(x)+'</div></details>'}).join(''):'<div class="empty" style="margin-top:12px">No notes match.</div>';
-    document.querySelectorAll('#seg button').forEach(function(bn){bn.onclick=function(){ft=bn.getAttribute('data-f');sp='all';drawOv()}});
-    document.querySelectorAll('#specs button').forEach(function(bn){bn.onclick=function(){sp=bn.getAttribute('data-s');drawOv()}});
+  // ---- dashboard-style health story layout ----
+  function kbN(d){return '<span class="mvkb"><span class="pill '+(d.is_md?'po':'pn')+'">'+(d.is_md?'MD':'Non-MD')+'</span>'+(d.from_share?'<span class="pill pn" title="Added through a share link. This provider is not on Bridgette and has not been verified.">Unverified</span>':'')+'</span>'}
+  function avN(d){var i=ini(d.name);return d.photo?'<span class="mvav"><img src="'+esc(d.photo)+'" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+esc(i)+'\'"></span>':'<span class="mvav">'+esc(i)+'</span>'}
+  function nbN(x){var v=x.v;return ((v.diagnosis||[]).length?'<div class="mvdxs">'+v.diagnosis.map(function(y){return '<span class="mvdx">'+esc(y)+'</span>'}).join('')+'</div>':'')
+    +'<p>'+esc(v.notes||v.summary||'')+'</p>'+(v.summary&&v.notes?'<p class="sub">'+esc(v.summary)+'</p>':'')
+    +(v.prescriptions||[]).map(function(r){return '<span class="mvrx"><b>'+esc(r.name)+'</b> '+esc(r.dosage||'')+'. '+esc(r.instructions||'')+'</span>'}).join('')
+    +(v.next_steps||[]).map(function(y){return '<span class="mvfu">'+esc(y)+'</span>'}).join('')}
+  function sparkN(pts,lo,hi){
+    var v=pts.map(function(x){return Number(x.v)});if(v.length<2)return '';
+    var W=150,H=44,pad=6,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);
+    if(lo!=null)mn=Math.min(mn,Number(lo));if(hi!=null)mx=Math.max(mx,Number(hi));if(mx===mn){mx+=1;mn-=1}
+    function X(i){return pad+i*(W-2*pad)/(v.length-1)}function Y(y){return H-pad-(y-mn)*(H-2*pad)/(mx-mn)}
+    var band=(lo!=null&&hi!=null)?'<rect x="0" y="'+Y(Number(hi)).toFixed(1)+'" width="'+W+'" height="'+Math.max(2,Y(Number(lo))-Y(Number(hi))).toFixed(1)+'" fill="#5C7340" opacity=".13" rx="3"/>':'';
+    var d=v.map(function(y,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)}).join('');
+    var last=v[v.length-1],out=(hi!=null&&last>Number(hi))||(lo!=null&&last<Number(lo));
+    return '<svg class="mvsp" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true">'+band+'<path d="'+d+'" fill="none" stroke="#5C7340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>'+v.map(function(y,i){var l=i===v.length-1;return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(y).toFixed(1)+'" r="'+(l?3.8:2.3)+'" fill="'+(l?(out?'#C4611A':'#5C7340'):'#fff')+'" stroke="'+(l&&out?'#C4611A':'#5C7340')+'" stroke-width="1.4"/>'}).join('')+'</svg>';
   }
 
-  var sec=[['note','Write a note']];
-  if(inc.meds||team.length||conds.length||(snap.surgeries||[]).length||(snap.vaccines||[]).length)sec.push(['meds','Medications and history']);
-  if(team.length)sec.push(['team','Care team']);
-  if(inc.labs)sec.push(['labs','Lab results']);if(inc.lifestyle)sec.push(['life','Lifestyle']);if((data.records||[]).length)sec.push(['recs','Uploaded records']);
+  // sections, in the same order a Bridgette provider sees them
+  var hasHist=!!(inc.meds||team.length||conds.length||(snap.surgeries||[]).length||(snap.vaccines||[]).length);
+  var sec=[['ai','AI summary'],['note','Write a note']];
+  if(team.length)sec.push(['team','Care team and notes']);
+  if(hasHist)sec.push(['meds','Medications and history']);
+  if(inc.labs)sec.push(['labs','Lab results']);
+  if(inc.bp)sec.push(['bp','Home blood pressure']);
+  if(inc.lifestyle)sec.push(['life','Lifestyle']);
+  if((data.records||[]).length)sec.push(['recs','Uploaded records']);
   $('nav').innerHTML=sec.map(function(s,i){return '<a class="nv'+(i?'':' on')+'" data-s="'+s[0]+'" href="#'+s[0]+'">'+s[1]+'</a>'}).join('');
 
-  var h='<div class="head"><div><h1>'+esc(p.name||'Patient')+'</h1><div class="sub">'+esc([age!==''?age+' years old':'',p.sex].filter(Boolean).join(', '))+(data.expires_at?'  |  Link open until '+esc(fmt(data.expires_at)):'')+'</div></div></div>';
+  var h='<div class="hdr"><div><h1>'+esc(p.name||'Patient')+'</h1><div class="sub">'+esc([age!==''?age+' years old':'',p.sex].filter(Boolean).join(', '))+'</div></div><div class="hpl"><span class="pill pn">View-only link</span>'+(data.expires_at?'<span class="pill pn">Open until '+esc(fmt(data.expires_at))+'</span>':'')+'</div></div>';
   h+='<div class="alert"><b>Patient-controlled record.</b> '+esc(nm)+' entered or uploaded what you see here. Bridgette has not verified it. Please confirm conditions and history with '+esc(nm)+' before you rely on them.</div>';
+
+  // AI summary preview: no patient content, only what a Bridgette provider gets
+  h+='<section class="c hsai" id="ai"><div class="ch"><h3>AI summary</h3><span class="pill po">For Bridgette providers</span></div>'
+   +'<div class="aib"><i></i><i></i><i></i><i></i></div>'
+   +'<p class="hsov" style="margin-top:14px">With a free Bridgette provider account, you get a short summary of '+esc(nm)+'\'s health story, written for you only. It is a draft for you to read and edit. Nothing reaches the patient unless you review it and choose to send it.</p>'
+   +'<a class="gbtn" style="display:inline-block;padding:11px 22px" href="/providers.html">See Bridgette for Providers</a></section>';
 
   h+='<div class="c oT" id="note"><div class="ch"><h3>Write a note to '+esc(nm)+'</h3><span class="sub">'+esc(nm)+' reviews it first. It joins their record only if they accept it.</span></div>'
    +'<form id="nForm"><div class="nrow"><div><label for="nTitle" style="margin-top:0">Title</label><input type="text" id="nTitle" maxlength="120" placeholder="Follow up visit">'
@@ -357,45 +451,111 @@ function render(){
    +'<input type="file" id="fileIn" class="hide" accept="image/*,application/pdf" multiple><input type="file" id="camIn" class="hide" accept="image/*" capture="environment"><div id="fileErr" class="err"></div>'
    +'<button class="btn" id="nBtn" type="submit">Review note</button> <span class="fine">You will review your name, note and files before it is sent.</span><div id="nMsg" class="hide"></div></form><div id="sent">'+notesSent()+'</div></div>';
 
-  if(inc.meds||team.length||conds.length||(snap.surgeries||[]).length||(snap.vaccines||[]).length){
-    h+='<div class="c oT" id="meds"><div class="ch"><h3>Medications, history and care team</h3></div>'
-     +'<div class="m3"><div><div class="sh o">History</div>'+hist+'</div>'
-     +'<div><div class="sh g">Prescribed meds</div>'+(rx.length?rx.map(medRow).join(''):'<div class="empty">None shared.</div>')+'</div>'
-     +'<div><div class="sh y">Supplements</div>'+(supp.length?supp.map(function(m){return medRow({name:m.name,line:[m.dosage,m.frequency].filter(Boolean).join(', '),self:true})}).join(''):'<div class="empty">None shared.</div>')+'</div></div>'
-     +'<div class="m2" id="team"><div><div class="sh o">Care team</div>'+teamHtml+'</div><div id="noteCol"><div class="sh o">Latest provider note</div>'+lastHtml+prevHtml+'</div></div></div>';
+  if(team.length)h+='<section class="c hsfs" id="team"><div class="ch"><h3>Care team and notes</h3><span class="sub">'+team.length+' provider'+(team.length===1?'':'s')+', '+visits.length+' note'+(visits.length===1?'':'s')+'</span></div><div id="teamBody"></div></section>';
+
+  if(hasHist){
+    var rowN=function(r){return '<div class="mvmed"><b>'+esc(r.name)+'</b><span>'+esc(r.line)+'</span><em>'+(r.self?'Added by the patient':'Prescribed by '+esc(r.by)+', '+esc(fmt(r.date)))+'</em></div>'};
+    var none2='<span class="sub">None shared</span>';
+    h+='<section class="c hsfs" id="meds"><div class="ch"><h3>Medications and history</h3></div><div class="mvm3">'
+     +'<div><div class="mvsh">History</div><dl class="mvkv"><dt>Conditions</dt><dd>'+(cur.length?cur.map(function(c){return esc(c.name)+(c.year?' ('+esc(c.year)+')':'')}).join(', '):none2)+'</dd>'
+     +'<dt>Past</dt><dd>'+(past.length?past.map(function(c){return esc(c.name)+(c.year?' ('+esc(c.year)+')':'')}).join(', '):none2)+'</dd>'
+     +(snap.family_history?'<dt>Family history</dt><dd>'+esc(snap.family_history)+'</dd>':'')
+     +(snap.allergies?'<dt>Allergies</dt><dd>'+esc(snap.allergies)+'</dd>':'')
+     +'<dt>Surgeries</dt><dd>'+(sx.length?sx.map(sxLine).join(', '):none2)+'</dd>'
+     +'<dt>Vaccines</dt><dd>'+(vx.length?vx.map(vxLine).join(', '):none2)+'</dd></dl></div>'
+     +'<div><div class="mvsh">Prescribed medicines</div>'+(rx.length?rx.map(rowN).join(''):'<div class="mvem">None shared.</div>')+'</div>'
+     +'<div><div class="mvsh">Supplements</div>'+(supp.length?supp.map(function(m){return rowN({name:m.name,line:[m.dosage,m.frequency].filter(Boolean).join(', '),self:1})}).join(''):'<div class="mvem">None shared.</div>')+'</div></div></section>';
   }
-  if(inc.labs)h+='<div class="c oG" id="labs"><div class="ch"><h3>Labs and trends</h3></div>'+labsHtml()+'</div>';
-  if(inc.lifestyle)h+='<div class="c oB" id="life"><div class="ch"><h3>Lifestyle, last 30 days</h3></div>'+lifeHtml()+'</div>';
-  h+=recsHtml();
-  h+='<div class="promo" id="join"><h3>'+esc(nm)+' keeps their health story on Bridgette</h3><p>Patients bring their labs, medications and daily logs into one place and share them with their care team. Doctors on Bridgette see each patient\'s full story before the visit, see updates between visits, and write notes straight into the record. Founding provider spots are open.</p><a href="/providers.html">Join Bridgette for Providers</a></div>';
+
+  if(inc.labs){
+    var by2={};(data.labs||[]).forEach(function(r){var v=Number(r.value);if(!r.test||isNaN(v))return;(by2[r.test]=by2[r.test]||[]).push({v:v,d:r.date,unit:r.unit,lo:r.low,hi:r.high})});
+    var nm2=Object.keys(by2).sort(),lb='<div class="mvem">No lab results were shared.</div>';
+    if(nm2.length)lb='<div class="mvlabs">'+nm2.map(function(n){
+      var a=by2[n].sort(function(x,y){return String(x.d).localeCompare(String(y.d))}),L=a[a.length-1],lo=L.lo!=null?Number(L.lo):null,hi=L.hi!=null?Number(L.hi):null;
+      var out=hi!=null&&L.v>hi,low=lo!=null&&L.v<lo,tag=out?'Above the report range':low?'Below the report range':(lo!=null||hi!=null)?'Within the report range':'No range listed';
+      var rng=lo!=null&&hi!=null?'Report range '+lo+' to '+hi:hi!=null?'Report range under '+hi:lo!=null?'Report range above '+lo:'';
+      return '<div class="mvlab"><div class="mvlh"><small>'+esc(n)+'</small><span class="mvlt'+(out||low?' x':'')+'">'+tag+'</span></div><div class="mvlv"><b>'+esc(String(L.v))+'</b><em>'+esc(L.unit||'')+'</em></div>'+sparkN(a,lo,hi)+'<div class="mvlf">'+(a.length>1?esc(String(a[0].v))+' on '+esc(fmt(a[0].d))+' to '+esc(String(L.v))+' on '+esc(fmt(L.d)):'Reported '+esc(fmt(L.d)))+(rng?'. '+esc(rng):'')+'</div></div>'}).join('')+'</div><div class="mvfoot">The shaded band is the range printed on the lab report.</div>';
+    h+='<section class="c hsfs" id="labs"><div class="ch"><h3>Lab results</h3></div>'+lb+'</section>';
+  }
+
+  if(inc.bp){
+    var bl=(data.bp||[]).slice(),bd={};
+    bl.forEach(function(x){(bd[x.date]=bd[x.date]||{})[x.period]=x});
+    var bk=Object.keys(bd).sort().reverse(),bhtml='<div class="mvem">No readings in the last 30 days.</div>';
+    function bavg(per,n){var c=0,a=0,b=0,cut=new Date();cut.setDate(cut.getDate()-n);var cs=cut.toISOString().slice(0,10);bl.forEach(function(x){if(x.period===per&&String(x.date)>=cs){c++;a+=x.systolic;b+=x.diastolic}});return c?Math.round(a/c)+'/'+Math.round(b/c):'Not logged'}
+    function bpSvg(){
+      var days=bk.slice(0,14).reverse();if(days.length<2)return '';
+      var W=640,H=150,pd=26,pts=days.map(function(d){var r=[bd[d].morning,bd[d].evening].filter(Boolean);return{d:d,s:r.reduce(function(t,x){return t+x.systolic},0)/r.length,l:r.reduce(function(t,x){return t+x.diastolic},0)/r.length}});
+      var mn=Math.min.apply(null,pts.map(function(x){return x.l}))-8,mx=Math.max.apply(null,pts.map(function(x){return x.s}))+8;
+      function X(i){return pd+i*(W-2*pd)/(pts.length-1)}function Y(v){return H-pd-(v-mn)/(mx-mn)*(H-2*pd)}
+      function line(k,c){return '<path d="'+pts.map(function(a,i){return(i?'L':'M')+X(i).toFixed(1)+' '+Y(a[k]).toFixed(1)}).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(function(a,i){return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(a[k]).toFixed(1)+'" r="3.4" fill="#fff" stroke="'+c+'" stroke-width="1.8"/>'}).join('')}
+      return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Daily average blood pressure, last 14 days with readings">'+line('s','#C4611A')+line('l','#5C7340')+'<text x="'+pd+'" y="'+(H-4)+'" font-size="11" fill="#5B6650">'+esc(fmt(pts[0].d))+'</text><text x="'+(W-pd)+'" y="'+(H-4)+'" font-size="11" text-anchor="end" fill="#5B6650">'+esc(fmt(pts[pts.length-1].d))+'</text></svg><div class="sub" style="margin-top:4px"><span style="color:#C4611A">Top number</span> and <span style="color:#5C7340">bottom number</span>, daily average</div>'}
+    if(bk.length){
+      bhtml='<div class="mvlgs"><div><small>Morning, 7 day average</small><b>'+bavg('morning',7)+'</b></div><div><small>Evening, 7 day average</small><b>'+bavg('evening',7)+'</b></div><div><small>Days with readings</small><b>'+bk.length+'</b></div></div>'+bpSvg()
+       +bk.slice(0,30).map(function(d){var m=bd[d].morning,e=bd[d].evening;function cell(x,l){return x?'<div>'+l+': <b>'+x.systolic+'/'+x.diastolic+'</b>'+(x.pulse?' , pulse '+x.pulse:'')+(x.has_photo?' <span class="sub">(photo kept by the patient)</span>':'')+(x.notes?'<div class="sub">'+esc(x.notes)+'</div>':'')+'</div>':''}
+        return '<div class="mvday"><b>'+esc(fmt(d))+'</b><span class="mvdx">Self reported</span>'+cell(m,'Morning')+cell(e,'Evening')+'</div>'}).join('');
+    }
+    h+='<section class="c hsfs" id="bp"><div class="ch"><h3>Home blood pressure, last 30 days</h3></div>'+bhtml+'<p class="fine" style="margin:12px 0 0">Numbers as the patient entered them from a home monitor. Bridgette does not label them. You set what is in range.</p></section>';
+  }
+
+  if(inc.lifestyle){
+    var fd=data.food||[],sl=data.sleep||[],dys={};
+    fd.forEach(function(x){(dys[x.date]=dys[x.date]||{f:[],s:''}).f.push(x.what||x.meal)});
+    sl.forEach(function(x){(dys[x.date]=dys[x.date]||{f:[],s:''}).s=x.hours+' hours of sleep'});
+    var kd=Object.keys(dys).sort().reverse().slice(0,14),lf='<div class="mvem">No entries in the last 30 days.</div>';
+    if(kd.length){
+      var avg=sl.length?(sl.reduce(function(t,x){return t+Number(x.hours||0)},0)/sl.length).toFixed(1):'',dset={};fd.forEach(function(x){dset[x.date]=1});
+      lf='<div class="mvlgs"><div><small>Days with food logged</small><b>'+Object.keys(dset).length+'</b></div><div><small>Average sleep</small><b>'+(avg?esc(avg)+' hours':'Not shared')+'</b></div><div><small>Meals logged</small><b>'+fd.length+'</b></div></div>'
+        +kd.map(function(d){return '<div class="mvday"><b>'+esc(fmt(d))+'</b><span class="mvdx">Self reported</span><div>'+(dys[d].f.length?'Ate: '+esc(dys[d].f.join('; ')):'')+'</div><div class="sub">'+esc(dys[d].s)+'</div></div>'}).join('');
+    }
+    h+='<section class="c hsfs" id="life"><div class="ch"><h3>Lifestyle, last 30 days</h3></div>'+lf+'</section>';
+  }
+
+  if((data.records||[]).length){
+    h+='<section class="c hsfs" id="recs"><div class="ch"><h3>Uploaded records</h3></div>'+(data.records||[]).map(function(x){
+      var meds3=(x.medications||[]).map(function(m){return typeof m==='string'?m:[m.name,m.dosage].filter(Boolean).join(' ')}).filter(Boolean);
+      var body=[x.summary,meds3.length?'Medications: '+meds3.join(', '):''].filter(Boolean).join('\n\n');
+      return '<details class="mvnt"><summary><b>'+esc(x.title||x.facility||'Medical record')+'</b><span class="pill '+(x.by_doctor?'po':'pn')+'">'+(x.by_doctor?'Entered by a doctor':'Self reported')+'</span><small>'+esc([x.by_doctor?(x.provider||x.facility):x.facility,fmt(x.date)].filter(Boolean).join(' | '))+'</small></summary><div class="mvbd"><p style="white-space:pre-wrap">'+esc(body)+'</p></div></details>'}).join('')+'</section>';
+  }
+
+  h+='<div class="promo" id="join"><h3>This is what you see as a Bridgette provider</h3><p>'+esc(nm)+' keeps their health story on Bridgette. Providers on Bridgette see each patient\'s full story before the visit, see updates between visits, and write notes straight into the record. Founding provider spots are open.</p><a href="/providers.html">Join Bridgette for Providers</a></div>';
   h+='<div class="foot">Shown by Bridgette from what '+esc(nm)+' shared. It lists entries as they were entered and is not a clinical assessment. <a href="/privacy.html" style="color:var(--td)">Privacy</a> | <a href="/terms.html" style="color:var(--td)">Terms</a></div>';
   $('main').innerHTML=h;
 
-  var latestHtml=$('noteCol')?$('noteCol').innerHTML:'';
-  function openNotes(i){
-    pv=(i===''||i==null)?'':team[+i].name;ft='all';sp='all';
-    var n=visits.filter(function(x){return !pv||x.d.name===pv}).length;
-    $('noteCol').innerHTML='<div class="sh o" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>'+(pv?'Notes from '+esc(pv)+' ('+n+')':'All provider notes ('+visits.length+')')+'</span><button id="ovBack" type="button" class="btn2" style="margin:0;padding:6px 14px">Back to latest</button></div><div class="seg" id="seg"></div><div id="specs"></div><div id="ovl"></div>';
-    drawOv();
-    if(pv){$('seg').style.display='none';$('specs').style.display='none'}
-    $('ovBack').onclick=function(){pv='';$('noteCol').innerHTML=latestHtml;wirePeek()};
-    $('noteCol').scrollIntoView({behavior:'smooth',block:'start'});
+  // care team accordion
+  var tst={m:'all',s:'all',ex:team.length?[team[0].name]:[]};
+  function drawTeam(){
+    var box=$('teamBody');if(!box)return;
+    var roles=[];team.forEach(function(d){if(d.is_md&&roles.indexOf(d.role)<0)roles.push(d.role)});
+    var shown=team.filter(function(d){return tst.m==='all'||(tst.m==='md'?d.is_md:!d.is_md)}).filter(function(d){return tst.m!=='md'||tst.s==='all'||d.role===tst.s});
+    var allOpen=shown.length>0&&shown.every(function(d){return tst.ex.indexOf(d.name)>=0});
+    var seg=[['all','All'],['md','MDs'],['non','Non-MDs']].map(function(x){return '<button type="button" data-tm="'+x[0]+'" class="'+(tst.m===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
+    var chips=tst.m==='md'&&roles.length>1?'<div class="mvchips">'+['all'].concat(roles).map(function(r){return '<button type="button" data-ts="'+esc(r)+'" class="'+(tst.s===r?'on':'')+'">'+(r==='all'?'All specialties':esc(r))+'</button>'}).join('')+'</div>':'';
+    var chev='<svg class="mvchev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var cards=shown.map(function(d){
+      var open=tst.ex.indexOf(d.name)>=0,ns=visits.filter(function(x){return x.d.name===d.name});
+      var notes=ns.length?ns.map(function(x,i){return '<details class="mvnt"'+(i===0?' open':'')+'><summary><b>'+esc(x.v.title)+'</b><small>'+esc(fmt(x.v.date))+'</small></summary><div class="mvbd">'+nbN(x)+'</div></details>'}).join(''):'<div class="mvem">No notes shared by this provider.</div>';
+      return '<div class="mvcw'+(open?' on':'')+'"><button type="button" class="mvcm'+(open?' on':'')+'" data-tx="'+esc(d.name)+'" aria-expanded="'+(open?'true':'false')+'">'+avN(d)+'<span class="mvcn"><b>'+esc(d.name)+(d.creds?', '+esc(d.creds):'')+'</b><small>'+esc(d.role)+(d.is_md?'':', non-MD')+'</small></span><span class="mvcs">Last seen '+esc(fmt(d.last_seen))+'<br>'+ns.length+' note'+(ns.length===1?'':'s')+(d.follow_up?'. Follow up '+esc(fmt(d.follow_up)):'')+'</span>'+kbN(d)+chev+'</button>'+(open?'<div class="mvcnotes">'+notes+'</div>':'')+'</div>';
+    }).join('');
+    box.innerHTML='<div class="mvtbar"><div class="mvseg">'+seg+'</div><span style="flex:1"></span><button type="button" class="mvb" data-tall="'+(allOpen?'0':'1')+'">'+(allOpen?'Collapse all':'Expand all')+'</button></div>'+chips+'<div class="mvct">'+(cards||'<div class="mvem">No providers match.</div>')+'</div>';
+    box.querySelectorAll('[data-tm]').forEach(function(b){b.onclick=function(){tst.m=b.getAttribute('data-tm');tst.s='all';drawTeam()}});
+    box.querySelectorAll('[data-ts]').forEach(function(b){b.onclick=function(){tst.s=b.getAttribute('data-ts');drawTeam()}});
+    box.querySelectorAll('[data-tx]').forEach(function(b){b.onclick=function(){var n=b.getAttribute('data-tx'),i=tst.ex.indexOf(n);if(i>=0)tst.ex.splice(i,1);else tst.ex.push(n);drawTeam()}});
+    box.querySelectorAll('[data-tall]').forEach(function(b){b.onclick=function(){if(b.getAttribute('data-tall')==='1'){shown.forEach(function(d){if(tst.ex.indexOf(d.name)<0)tst.ex.push(d.name)})}else{tst.ex=tst.ex.filter(function(n){return !shown.some(function(d){return d.name===n})})}drawTeam()}});
   }
-  function wirePeek(){var pk=$('peek');if(pk)pk.addEventListener('click',function(){openNotes('')})}
-  wirePeek();
-  document.querySelectorAll('[data-nt]').forEach(function(bn){bn.onclick=function(){openNotes(bn.getAttribute('data-nt'))}});
-  document.querySelectorAll('[data-pv]').forEach(function(bn){bn.onclick=function(){var p=$('pf'+bn.getAttribute('data-pv'));p.classList.toggle('hide');bn.textContent=p.classList.contains('hide')?'View provider':'Hide provider'}});
+  drawTeam();
   // highlight the section being read
   var links=document.querySelectorAll('#nav .nv');
   function setOn(id){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('data-s')===id)})}
   links.forEach(function(l){l.addEventListener('click',function(){setOn(l.getAttribute('data-s'))})});
   var ids=sec.map(function(s){return s[0]}),els=ids.map(function(i){return $(i)});
-  window.addEventListener('scroll',function(){
+  if(window.__spy)window.removeEventListener('scroll',window.__spy);
+  window.__spy=function(){
     var cur=ids[0],y=window.innerHeight*.35;
     els.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<=y)cur=ids[i]});
     if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur=ids[ids.length-1];
     setOn(cur)
-  },{passive:true});
+  };window.addEventListener('scroll',window.__spy,{passive:true});
 
   var files=[],meds=[],kinds=['Prescription given in person','Lab result','Other'];
   function drawMeds(){
