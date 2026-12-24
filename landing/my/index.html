@@ -20,7 +20,7 @@ button{font:inherit}
 .main{padding:26px 36px 110px;max-width:1000px;width:100%}.hero{padding:6px 0 0}.hero h1{margin:0 0 4px}.hero .intro{margin:0}
 .early{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.7);border:1px solid #E0D9C4;border-radius:14px;padding:15px 18px;margin-bottom:26px;color:#2B3425}
 .early b{display:block;font-size:15.5px}.early span{font-size:14.5px;color:#4A5440}
-.early svg{flex:none;margin-top:2px}
+.early>svg{flex:none;margin-top:2px}.early>div{flex:1;min-width:0}.early .ex{all:unset;cursor:pointer;flex:none;width:30px;height:30px;margin:-4px -6px 0 0;display:flex;align-items:center;justify-content:center;border-radius:15px;color:#5B6650}.early .ex:hover{background:#EEF2E7}.early .ex:focus-visible{outline:2px solid #4A6B2E}
 h1{font-size:36px;line-height:1.1;margin:0 0 6px;color:#2F4A1E}.intro{color:#37422F;margin:0 0 22px;max-width:640px}
 h2{font-size:23px;margin:28px 0 8px;color:#2F4A1E}
 .card{border:1px solid #E4DECF;border-radius:14px;padding:16px 18px;margin-bottom:12px;background:#fff;}
@@ -128,7 +128,7 @@ input[type=checkbox],input[type=radio]{width:auto;margin-right:8px;flex:none}.ck
 .mbox{max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.mrow{display:flex}.mrow.me{justify-content:flex-end}.mb{max-width:78%;background:#F4F1E8;border-radius:16px;padding:10px 14px}.mrow.me .mb{background:#E1EBD2}.mform{display:flex;gap:10px;align-items:flex-end;margin-top:12px}.mform textarea{min-height:48px;flex:1}
 .chp{all:unset;cursor:pointer;padding:8px 18px;border:1px solid #D9D2C2;border-radius:999px;background:#fff;font-weight:600;margin-right:8px}.chp.on{background:#4A6B2E;color:#fff;border-color:#4A6B2E}
 .pw{position:relative}.pw input{padding-right:50px}.pwt{all:unset;cursor:pointer;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#5B6650;border-radius:8px}.pwt:hover{background:#F1EEE4}.pwt:focus-visible{outline:2px solid #4A6B2E}
-.bpg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 12px}
+.bprg{display:flex;gap:6px}.bprc{all:unset;cursor:pointer;box-sizing:border-box;padding:6px 12px;border:1.5px solid #D9D2C2;border-radius:999px;font-size:13px;font-weight:600;color:#3F4A36;background:#fff}.bprc.on{background:#2F4A1E;border-color:#2F4A1E;color:#fff}.bprc:focus-visible{outline:2px solid #4A6B2E;outline-offset:2px}.bpg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 12px}
 .bps{border:1px solid #E4DECF;border-radius:14px;padding:12px 14px;background:#fff}.bps small{display:block;color:#5B6650;font-size:13px}.bps b{display:block;font-size:24px;margin:2px 0}
 .bpcs{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
 .bpc{all:unset;cursor:pointer;box-sizing:border-box;border:1.5px solid #D9D2C2;border-radius:12px;padding:8px 12px;background:#fff;text-align:center;min-width:76px}.bpc b{display:block;font-size:14px}.bpc small{display:block;font-size:12px;color:#5B6650}
@@ -254,7 +254,8 @@ function recovery(err){
     token().then(function(t){return auth('user',{_m:'PUT',_b:{password:v}},t)}).then(function(r){if(!r.ok){$('er').textContent='Could not save. Open the reset link again.';return}start()})}}
 
 /* ---------- views ---------- */
-function early(){return '<div class="early"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F5229" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><b>Early access perk</b><span>Bridgette is waiting for Apple App Store and Google Play approval. Until the app launches, you can already manage your appointments and health records here on the web. What you add stays in your Bridgette account.</span></div></div>'}
+function earlyHidden(){try{return localStorage.getItem('bg_early_hide')==='1'}catch(e){return false}}
+function early(){if(SEC!=='home'||earlyHidden())return '';return '<div class="early"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F5229" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><b>Early access perk</b><span>Bridgette is waiting for Apple App Store and Google Play approval. Until the app launches, you can already manage your appointments and health records here on the web. What you add stays in your Bridgette account.</span></div><button type="button" class="ex" data-a="hideearly" aria-label="Hide this message" title="Hide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'}
 function status(a){var past=new Date(a.end_at).getTime()<Date.now();
   if(a.status==='declined')return ['p-no','Not available. Please pick another time.'];
   if(a.status==='pending')return past?['p-no','No reply from your doctor']:['p-pending','Waiting for your doctor'];
@@ -703,7 +704,7 @@ function vSymp(){
    '<div class="bar"><button class="btn" type="submit">Add symptom</button><span id="msg" role="status">'+E(MSG)+'</span></div></form><p class="m" style="margin-top:8px">If you have chest pain, trouble breathing or feel very unwell, call your local emergency number or go to the nearest emergency room.</p></div>'+
   (ord.length?ord.map(function(d){return '<h2>'+E(pretty(d))+'</h2><div class="card">'+by[d].map(function(x){var s2=sv[x.severity];return '<div class="row"><div class="g"><b>'+E(x.symptom)+'</b>'+(s2?' <span class="pill '+s2[0]+'">'+s2[1]+'</span>':'')+(x.notes?'<div class="m">'+E(x.notes)+'</div>':'')+'</div><button class="dl" data-a="sydel" data-id="'+E(x.id)+'">Remove</button></div>'}).join('')+'</div>'}).join(''):'<div class="card"><div class="none">No symptoms logged in the last 60 days.</div></div>')}
 /* blood pressure */
-function bpGet(){return GET('bp_logs?select=*&patient_id=eq.'+uid()+'&log_date=gte.'+new Date(Date.now()+PH-60*864e5).toISOString().slice(0,10)+'&order=log_date.desc,created_at.desc')}
+function bpGet(){return GET('bp_logs?select=*&patient_id=eq.'+uid()+'&log_date=gte.'+new Date(Date.now()+PH-92*864e5).toISOString().slice(0,10)+'&order=log_date.desc,created_at.desc')}
 function bpOf(date,per){return (D.bp||[]).filter(function(x){return x.log_date===date&&x.period===per})[0]}
 function bpDays(n){var a=[],t=Date.now()+PH;for(var i=0;i<n;i++)a.push(new Date(t-i*864e5).toISOString().slice(0,10));return a}
 function bpLogged(n){var ds=bpDays(n);return ds.filter(function(d){return !!(bpOf(d,'morning')||bpOf(d,'evening'))}).length}
@@ -721,15 +722,24 @@ function bpShrink(f){return new Promise(function(res){if(!/^image\/(jpeg|png|web
   im.onload=function(){var m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);res(b?new File([b],'bp.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.82)};
   im.onerror=function(){URL.revokeObjectURL(u);res(f)};im.src=u})}
 function bpChart(){
-  var ds=bpDays(14).reverse(),pts=ds.map(function(d,i){var r=[bpOf(d,'morning'),bpOf(d,'evening')].filter(Boolean);if(!r.length)return null;return {i:i,s:r.reduce(function(a,x){return a+x.systolic},0)/r.length,d:r.reduce(function(a,x){return a+x.diastolic},0)/r.length}}).filter(Boolean);
-  if(pts.length<2)return '';
-  var W=560,H=200,pl=38,pr=12,pt=12,pb=26,all=[];pts.forEach(function(p){all.push(p.s,p.d)});
+  var n=D.bpr||30,ds=bpDays(n).reverse(),M3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var chips='<div class="bprg" role="group" aria-label="Trend range">'+[7,30,90].map(function(k){return '<button type="button" class="bprc'+(k===n?' on':'')+'" data-a="bpr" data-n="'+k+'" aria-pressed="'+(k===n)+'">'+k+' days</button>'}).join('')+'</div>';
+  var pts=ds.map(function(d,i){var r=[bpOf(d,'morning'),bpOf(d,'evening')].filter(Boolean);if(!r.length)return null;return {i:i,d0:d,s:r.reduce(function(a,x){return a+x.systolic},0)/r.length,d:r.reduce(function(a,x){return a+x.diastolic},0)/r.length}}).filter(Boolean);
+  var head='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0;font-size:18px">Your trend</h3>'+chips+'</div>';
+  if(!pts.length)return head+'<p class="m" style="margin:12px 0 0">Your trend will show here after you log your first reading.</p></div>';
+  var W=560,H=220,pl=38,pr=12,pt=12,pb=28,all=[];pts.forEach(function(p){all.push(p.s,p.d)});
   var mn=Math.min.apply(null,all)-10,mx=Math.max.apply(null,all)+10;
-  function X(i){return pl+i*(W-pl-pr)/(ds.length-1)}function Y(v){return pt+(mx-v)/(mx-mn)*(H-pt-pb)}
+  function X(i){return pl+i*(W-pl-pr)/Math.max(1,ds.length-1)}function Y(v){return pt+(mx-v)/(mx-mn)*(H-pt-pb)}
   var grid=[mn+10,(mn+mx)/2,mx-10].map(function(v){return '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="#EEE9DC"/><text x="4" y="'+(Y(v)+4).toFixed(1)+'" font-size="11" fill="#6B6456">'+Math.round(v)+'</text>'}).join('');
-  var lab=ds.map(function(d,i){return i%2===0?'<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#6B6456">'+(+d.slice(8))+'</text>':''}).join('');
-  function line(k,c){return '<path d="'+pts.map(function(p,j){return (j?'L':'M')+X(p.i).toFixed(1)+' '+Y(p[k]).toFixed(1)}).join('')+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'+pts.map(function(p){return '<circle cx="'+X(p.i).toFixed(1)+'" cy="'+Y(p[k]).toFixed(1)+'" r="3.6" fill="#fff" stroke="'+c+'" stroke-width="2"/>'}).join('')}
-  return '<div class="card"><h3 style="margin:0 0 2px;font-size:18px">Last 14 days</h3><p class="m" style="margin:0 0 6px">Each dot is the average of that day\'s readings.</p><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px;display:block" role="img" aria-label="Blood pressure over the last 14 days">'+grid+line('s','#C4611A')+line('d','#4A6B2E')+lab+'</svg><div class="m" style="display:flex;gap:16px;margin-top:4px"><span><b style="color:#C4611A">Top number</b></span><span><b style="color:#4A6B2E">Bottom number</b></span></div></div>'}
+  var step=n<=7?1:n<=30?5:15;
+  var lab=ds.map(function(d,i){var last=ds.length-1-i;return (last%step===0)?'<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':'middle')+'" font-size="11" fill="#6B6456">'+(n<=7?(+d.slice(8)):M3[+d.slice(5,7)-1]+' '+(+d.slice(8)))+'</text>':''}).join('');
+  var rr=n<=7?3.8:n<=30?3:2.2;
+  function line(k,c){var path=pts.length>1?'<path d="'+pts.map(function(p,j){return (j?'L':'M')+X(p.i).toFixed(1)+' '+Y(p[k]).toFixed(1)}).join('')+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>':'';
+    return path+pts.map(function(p){return '<circle cx="'+X(p.i).toFixed(1)+'" cy="'+Y(p[k]).toFixed(1)+'" r="'+rr+'" fill="#fff" stroke="'+c+'" stroke-width="2"><title>'+E(pretty(p.d0)+': '+Math.round(p.s)+'/'+Math.round(p.d))+'</title></circle>'}).join('')}
+  var lo=function(k){return Math.round(Math.min.apply(null,pts.map(function(p){return p[k]})))},hi=function(k){return Math.round(Math.max.apply(null,pts.map(function(p){return p[k]})))};
+  var avg=function(k){return Math.round(pts.reduce(function(a,p){return a+p[k]},0)/pts.length)};
+  var sm='<div class="bpg" style="margin:12px 0 0"><div class="bps"><small>Average</small><b>'+avg('s')+'/'+avg('d')+'</b><span class="m">'+pts.length+' day'+(pts.length===1?'':'s')+' logged</span></div><div class="bps"><small>Top number range</small><b>'+lo('s')+' to '+hi('s')+'</b><span class="m">lowest to highest</span></div><div class="bps"><small>Bottom number range</small><b>'+lo('d')+' to '+hi('d')+'</b><span class="m">lowest to highest</span></div></div>';
+  return head+'<p class="m" style="margin:8px 0 6px">Each dot is the average of that day\'s readings. Days you did not log are skipped.</p><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px;display:block" role="img" aria-label="Blood pressure over the last '+n+' days">'+grid+line('s','#C4611A')+line('d','#4A6B2E')+lab+'</svg><div class="m" style="display:flex;gap:16px;margin-top:4px"><span><b style="color:#C4611A">Top number</b></span><span><b style="color:#4A6B2E">Bottom number</b></span></div>'+sm+'</div>'}
 function bpSlot(per,label,hint,dt){
   var ex=bpOf(dt,per),f=(D.bpFiles||{})[per],v=function(k){return ex&&ex[k]!=null?E(String(ex[k])):''};
   return '<div class="bpslot"><div class="bph"><div><b>'+label+'</b><span class="m"> '+hint+'</span></div>'+(ex?'<span class="pill p-ok">Saved</span>':'')+'</div>'
@@ -887,7 +897,7 @@ function shell(){
 }
 var TITLES={appts:'Appointments',records:'Medical Records',trends:'Lab Trends',life:'Lifestyle Log',allergy:'Allergies',meds:'Supplements',vax:'Vaccines',share:'Care Team',notes:'Notifications',kids:'Bridgette for Kids',family:'Bridgette for Family',pets:'Bridgette for Pets',prof:'Profile',care:'Care reminders',symp:'Symptoms',cycle:'Women\'s health',bp:'Blood pressure',msgs:'Messages',scan:'Scan',hist:'All History',surg:'Past Surgery',groc:'Grocery List',cgs:'Caregivers',cared:'People I care for',community:'Community'};
 function topbar(){var pend=npend(),f=(D.intake&&D.intake.full_name||EMAIL||'B'),home=SEC==='home';
-  return '<header class="topbar">'+(home?'<button class="tbtn" data-a="dopen" aria-label="Menu">'+ico('menu')+'</button>':'<button class="tbtn" data-a="back" aria-label="Back">'+ico('back')+'</button>')+'<a class="tlogo" href="'+BASE+'/" aria-label="Bridgette">'+LOGO+'</a>'+(home?'':'<span class="ttl">'+E(TITLES[SEC]||'')+'</span>')+'<span class="tsp"></span><button class="tbtn" data-go="cgs" aria-label="Caregivers" title="Caregivers">'+ico('family')+((D.cginv||[]).length?'<span class="bd">'+(D.cginv||[]).length+'</span>':'')+'</button><button class="tbtn bell2" data-go="notes" aria-label="Notifications">'+ico('bell')+(pend?'<span class="bd">'+pend+'</span>':'')+'</button><button class="tbtn avb" data-go="prof" aria-label="Profile">'+E(String(f).replace(/^(dr\.?|doc)\s+/i,'').trim().charAt(0).toUpperCase())+'</button></header>'}
+  return '<header class="topbar">'+(home?'<button class="tbtn" data-a="dopen" aria-label="Menu">'+ico('menu')+'</button>':'<button class="tbtn" data-a="back" aria-label="Back">'+ico('back')+'</button>')+(home?'<a class="tlogo" href="'+BASE+'/" aria-label="Bridgette">'+LOGO+'</a>':'')+(home?'':'<span class="ttl">'+E(TITLES[SEC]||'')+'</span>')+'<span class="tsp"></span>'+(home?'<button class="tbtn" data-go="cgs" aria-label="Caregivers" title="Caregivers">'+ico('family')+((D.cginv||[]).length?'<span class="bd">'+(D.cginv||[]).length+'</span>':'')+'</button>':'')+'<button class="tbtn bell2" data-go="notes" aria-label="Notifications">'+ico('bell')+(pend?'<span class="bd">'+pend+'</span>':'')+'</button><button class="tbtn avb" data-go="prof" aria-label="Profile">'+E(String(f).replace(/^(dr\.?|doc)\s+/i,'').trim().charAt(0).toUpperCase())+'</button></header>'}
 var DG=[['mhist','records','Medical History',[['hist','All History'],['surg','Past Surgery'],['records','Medical Records']]],['health','notes','My Health',[['vax','Vaccines'],['allergy','Allergies'],['trends','Lab Trends'],['bp','Blood Pressure'],['symp','Symptoms'],['cycle','Women\'s Health']]],['log','life','Daily Log',[['life','Logged Foods'],['scan','Label Reader'],['groc','Grocery List'],['meds','Supplements & Medicine']]],['care','careteam','Care',[['share','Care Team'],['appts','Appointments'],['msgs','Messages'],['share','Share with Doctor'],['share','External Link']]],['fam','family','Family',[['cgs','Caregivers'],['cared','People I care for']]]];
 var DSOON={community:1};
 function drawerHtml(){var pend=npend(),og=D.grp||[];
@@ -1141,6 +1151,8 @@ document.addEventListener('submit',function(e){if(e.target.id!=='fGate')return;e
   if(a<18){D.gate='minor';draw();return}
   rest('PATCH','profiles?id=eq.'+uid(),{date_of_birth:d},'return=minimal').then(function(){D.pdob=d;D.gate=null;draw()}).catch(function(x){if(!fail(x))er.textContent='Could not save. Try again.'})});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
+  if(a==='hideearly'){try{localStorage.setItem('bg_early_hide','1')}catch(e){}draw();return}
+  if(a==='bpr'){D.bpr=+b.getAttribute('data-n')||30;draw();return}
   if(a==='bpday'){D.bpd=b.getAttribute('data-dt');D.bpFiles={};MSG='';draw()}
   else if(a==='bpedit'){D.bpd=b.getAttribute('data-dt');D.bpFiles={};MSG='';draw();var f0=$('fBp');if(f0)f0.scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='bpdel'){var id=b.getAttribute('data-id'),x=(D.bp||[]).filter(function(y){return y.id===id})[0];if(!x||!confirm('Remove this reading?'))return;DEL('bp_logs',id).then(function(){bpUnlink(x.photo_path);return reload('bp',bpGet())}).catch(function(z){fail(z)})}});
