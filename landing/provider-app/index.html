@@ -3730,6 +3730,8 @@ function overviewX(){
   const kp=(lab,val,unit,foot,go)=>`<button type="button" class="kp ovk" ${go?`data-ovgo="${go}"`:''}><div class="kh"><span>${lab}</span></div><div class="in"><div><b>${val}<small>${unit}</small></b></div></div><div class="ft">${foot}</div></button>`;
   const attn=A.length?A.slice(0,9).map(a=>`<button type="button" class="ovr" ${a.k?`data-ovk="${E(a.k)}"`:''}><i class="ovav" style="background:${a.c}">${E(ovInit(a.n))}</i><span class="ovm"><b>${E(a.n||'Patient')}</b><small>${E(a.t)}${a.d?' | '+E(a.d):''}</small></span></button>`).join('')+(A.length>9?`<div class="sub" style="padding:8px 4px">And ${A.length-9} more</div>`:''):`<div class="lockb">Nothing needs you right now.</div>`;
   const cal=ovCal(acc,key);
+  const upRow=b=>`<button type="button" class="ovr" ${key(b)?`data-ovk="${E(key(b))}"`:''}><i class="ovav" style="background:#5C7340">${E(ovInit(b.patient_name))}</i><span class="ovm"><b>${E(b.patient_name||'Patient')}</b><small>${E(phT(b.start_at))} | ${E(bkWhere(b))}</small></span>${phDay(b.start_at)===phDay(now)?'<span class="pill pg">Today</span>':''}</button>`;
+  const upc=acc.length?acc.slice(0,5).map(upRow).join('')+(acc.length>5?`<div class="sub" style="padding:8px 4px">And ${acc.length-5} more</div>`:''):`<div class="lockb">No upcoming appointments yet.</div>`;
   const cnt={};L.forEach(e=>{cnt[e.stage]=(cnt[e.stage]||0)+1;});
   const stages=(PL.stages||[]).map(s=>{const c=STC[s.id]||['#EFEAE0','#3b3c38','#DDD6C6'];return `<button type="button" class="ovr" data-ovst="${E(s.id)}"><i class="ovdot" style="background:${c[2]}"></i><span class="ovm"><b>${E(s.name)}</b></span><span class="ovn">${cnt[s.id]||0}</span></button>`;}).join('');
   const mvRow=e=>{const lt=e.kind==='l'?e.top:(e.rows&&e.rows[0]);return `<button type="button" class="ovr mvpr" data-ovk="${E(e.key)}"><i class="ovav" style="background:#5C7340">${E(ovInit(e.name))}</i><span class="ovm"><b>${E(e.name||'Patient')}</b><small>${e.kind==='a'?'Bridgette app':'Booking link'}${lt?' | '+E(phT(lt.start_at)):''}</small></span>${stPill(e.stage)}</button>`;};
@@ -3738,7 +3740,7 @@ function overviewX(){
   <div class="k4">${kp('Patients',L.length,'patients',nApp+' from the app | '+nLink+' from your booking link','patients')}${kp('Needs your reply',pend.length,'requests','Booking requests waiting','requests')}${kp('Visits this week',wk.length,'visits',today.length+' today','calendar')}${kp('Waiting for payment',wait.length,'patients','Payment arranged with you','patients')}</div>
   <div class="ovg mvov"><div style="display:grid;gap:16px;align-content:start;min-width:0"><div class="c"><div class="ch"><h3>Your patients</h3><button type="button" class="btn o sm" data-ovgo="patients">All patients</button></div>${mvPat}</div>
   <div class="c"><div class="ch"><h3>Patients by stage</h3></div>${stages||''}</div></div>
-  <div style="display:grid;gap:16px;align-content:start;min-width:0"><div class="c ovcal" id="ovcal">${cal}</div><div class="c"><div class="ch"><h3>Needs your attention</h3></div>${attn}</div></div></div>`;}
+  <div style="display:grid;gap:16px;align-content:start;min-width:0"><div class="c ovcal" id="ovcal">${cal}</div><div class="c"><div class="ch"><h3>Upcoming appointments</h3><button type="button" class="btn o sm" data-ovgo="calendar">Calendar</button></div>${upc}</div><div class="c"><div class="ch"><h3>Needs your attention</h3></div>${attn}</div></div></div>`;}
 function ovRedraw(){const el=document.getElementById('ovcal');if(!el)return;const now=Date.now(),em=ovEnt();const key=b=>{const e=em[String(b.patient_email||'').toLowerCase()];return e?e.key:'';};const acc=BK.rows.filter(b=>b.status==='accepted'&&new Date(b.end_at)>now-864e5).sort((a,b)=>new Date(a.start_at)-new Date(b.start_at));el.innerHTML=ovCal(acc,key);ovBind();}
 function ovBind(){
   const g=(s,f)=>document.querySelectorAll(s).forEach(f);
@@ -3748,9 +3750,129 @@ function ovBind(){
   g('[data-ovw]',b=>b.onclick=()=>{OV.sel=ovAdd(OV.sel,Number(b.dataset.ovw));ovRedraw();});
   g('[data-ovst]',b=>b.onclick=()=>{PL.fs=b.dataset.ovst;PL.mode='list';S.v='patients';render();});}
 
+/* ===== Care Between Visits: doctor-written reminders the patient accepts ===== */
+const CB={sets:[],rems:[],logs:[],loaded:false,loading:false,err:'',form:null};
+const CBT=[
+ {id:'dm',t:'Diabetes starter plan',items:[{b:'Take your medicines as your doctor prescribed.',k:'daily',t:'08:00'},{b:'Walk for 30 minutes after dinner.',k:'daily',t:'19:30'},{b:'Log your fasting sugar before breakfast.',k:'daily',t:'07:00'}]},
+ {id:'ht',t:'Hypertension basics',items:[{b:'Take your blood pressure medicine as prescribed.',k:'daily',t:'08:00'},{b:'Check and log your blood pressure.',k:'weekly',d:[1,3,5],t:'07:30'},{b:'Go easy on salty food today.',k:'daily',t:'12:00'}]},
+ {id:'post',t:'After your visit',items:[{b:'Take your medicines as your doctor prescribed.',k:'daily',t:'08:00'},{b:'Book your follow up with the clinic.',k:'once',t:'09:00',plus:14}]},
+ {id:'lab',t:'Lab and follow up',items:[{b:'Get your lab test done before your next visit.',k:'once',t:'09:00',plus:7},{b:'Bring your logs and medicines to your next visit.',k:'once',t:'09:00',plus:13}]}
+];
+const cbDay=(o)=>new Date(Date.now()+8*36e5+(o||0)*864e5).toISOString().slice(0,10);
+const cbDow=d=>new Date(d+'T00:00:00Z').getUTCDay();
+const CBDN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function cbNewRow(x){x=x||{};return {b:x.b||'',k:x.k||'daily',d:(x.d||[1,2,3,4,5]).slice(),t:x.t||'08:00',due:x.plus?cbDay(x.plus):(x.due||'')};}
+async function cbLoad(){
+  CB.loading=true;
+  try{
+    const a=await sb.from('care_reminder_sets').select('*').eq('provider_id',ME.id).order('created_at',{ascending:false});
+    if(a.error){CB.err=a.error.message;CB.sets=[];CB.rems=[];CB.logs=[];}
+    else{CB.err='';CB.sets=a.data||[];const ids=CB.sets.map(x=>x.id);
+      if(ids.length){const r=await sb.from('care_reminders').select('*').in('set_id',ids);CB.rems=r.data||[];const rid=CB.rems.map(x=>x.id);
+        if(rid.length){const l=await sb.from('care_reminder_log').select('*').in('reminder_id',rid).gte('day',cbDay(-14));CB.logs=l.data||[];}else CB.logs=[];}
+      else{CB.rems=[];CB.logs=[];}}
+  }catch(e){CB.err=String(e&&e.message||e);}
+  CB.loaded=true;CB.loading=false;if(S.v==='cbv')hsKeep(render);
+}
+function cbAdh(set){
+  const rs=CB.rems.filter(x=>x.set_id===set.id),today=cbDay(0);let exp=0,done=0;
+  const days=[];for(let i=6;i>=0;i--)days.push(cbDay(-i));
+  rs.forEach(r=>{
+    const lg=CB.logs.filter(l=>l.reminder_id===r.id&&l.status==='done');
+    if(r.kind==='once'){if(r.due_on&&r.due_on<=today){exp++;if(lg.length)done++;}return;}
+    days.forEach(d=>{if(d<String(set.responded_at||set.created_at).slice(0,10))return;const ok=r.freq==='daily'||(r.days||[]).includes(cbDow(d));if(!ok)return;exp++;if(lg.some(l=>l.day===d))done++;});
+  });
+  return {exp,done};
+}
+function cbWhen(r){
+  if(r.kind==='once')return 'One time, '+(r.due_on||'')+(r.at_time?' at '+r.at_time:'');
+  if(r.freq==='weekly')return (r.days||[]).map(i=>CBDN[i]).join(', ')+(r.at_time?' at '+r.at_time:'');
+  return 'Every day'+(r.at_time?' at '+r.at_time:'');
+}
+function cbFormH(){
+  const f=CB.form;const pats=(typeof P!=='undefined'?P:[]).filter(p=>p.uid);
+  const rows=f.rows.map((r,i)=>`<div class="cbrow"><div class="cbr1"><input class="in2" data-cbf="b" data-cbi="${i}" value="${E(r.b)}" maxlength="200" placeholder="What should the patient be reminded of" aria-label="Reminder"><button type="button" class="btn o sm" data-cbrm="${i}" aria-label="Remove">x</button></div>
+    <div class="cbr2"><select class="in2" data-cbf="k" data-cbi="${i}" aria-label="How often"><option value="daily" ${r.k==='daily'?'selected':''}>Every day</option><option value="weekly" ${r.k==='weekly'?'selected':''}>Certain days</option><option value="once" ${r.k==='once'?'selected':''}>One time</option></select>
+    ${r.k==='once'?`<input class="in2" type="date" data-cbf="due" data-cbi="${i}" value="${E(r.due)}" aria-label="Date">`:''}
+    <input class="in2" type="time" data-cbf="t" data-cbi="${i}" value="${E(r.t)}" aria-label="Time">
+    ${r.k==='weekly'?`<span class="cbdays">${CBDN.map((n,di)=>`<button type="button" class="cbd ${r.d.includes(di)?'on':''}" data-cbday="${i}:${di}">${n}</button>`).join('')}</span>`:''}</div></div>`).join('');
+  return `<div class="c"><div class="ch"><h3>New reminder set</h3></div><div class="cbf">
+   <label>Patient</label><select class="in2" data-cbf="pid">${pats.length?'<option value="">Choose a patient</option>':'<option value="">No connected patients yet</option>'}${pats.map(p=>`<option value="${E(p.uid)}" ${f.pid===p.uid?'selected':''}>${E(p.n)}</option>`).join('')}</select>
+   <label>Name of this set</label><input class="in2" data-cbf="title" value="${E(f.title)}" maxlength="80" placeholder="e.g. Diabetes starter plan">
+   <label>Start from a template</label><div class="cbts">${CBT.map(t=>`<button type="button" class="btn o sm" data-cbtpl="${t.id}">${E(t.t)}</button>`).join('')}</div>
+   <label>Reminders</label>${rows||'<div class="sub">Pick a template or add your own.</div>'}
+   <div><button type="button" class="btn o sm" data-cbadd="1">${ic('plus')}Add a reminder</button></div>
+   ${f.err?`<div class="wnerr" style="display:block">${E(f.err)}</div>`:''}
+   <div class="sub">These are your words, not AI. The patient reads the set first and accepts or declines it. They can stop it any time, and you only see whether they marked each reminder done.</div>
+   <div class="cbact"><button type="button" class="btn o" data-cbcancel="1">Cancel</button><button type="button" class="btn" data-cbsave="1" ${f.busy?'disabled':''}>${f.busy?'Sending':'Send to patient'}</button></div></div></div>`;
+}
+function cbvView(){
+  if(!CB.loaded&&!CB.loading)cbLoad();
+  const head=hdr('Care Between Visits','Turn your visit guidance into reminders your patients see in the Bridgette app. The patient accepts each set first.',CB.form?'':`<button class="btn" data-cbnew="1">${ic('plus')}New reminder set</button>`);
+  if(CB.err)return head+`<div class="c"><div class="lockb">${/relation|schema cache|does not exist|care_reminder/i.test(CB.err)?'Care Between Visits is not set up in the database yet. Run care_between_visits.sql in Supabase, then reload.':E(CB.err)}</div></div>`;
+  let body='';
+  if(CB.form)body+=cbFormH();
+  if(!CB.loaded)body+='<div class="c"><div class="lockb">Loading</div></div>';
+  else if(!CB.sets.length&&!CB.form)body+=`<div class="c"><div class="lockb">No reminder sets yet. Press New reminder set to write one for a connected patient. They accept it in the Bridgette app before anything reaches them.</div></div>`;
+  else body+=CB.sets.map(s=>{
+    const rs=CB.rems.filter(x=>x.set_id===s.id),fn=String(s.patient_name||'Patient').split(' ')[0];
+    const st=s.status==='pending'?['po','Waiting for '+fn]:s.status==='accepted'?['pg','Active']:s.status==='declined'?['pn','Declined']:['pn','Stopped by '+fn];
+    const a=cbAdh(s);
+    const replies=CB.logs.filter(l=>l.reply&&rs.some(r=>r.id===l.reminder_id)).sort((x,y)=>String(y.created_at).localeCompare(String(x.created_at))).slice(0,3);
+    return `<div class="c"><div class="ch"><h3>${E(s.title)}</h3><span class="pill ${st[0]}">${E(st[1])}</span><span style="flex:1"></span><button type="button" class="btn o sm" data-cbdel="${E(s.id)}">Delete</button></div>
+     <div class="sub" style="padding:0 18px 8px">For ${E(s.patient_name||'patient')}. Sent ${E(String(s.created_at).slice(0,10))}.${s.status==='accepted'?' This week: '+a.done+' of '+a.exp+' marked done.':''}</div>
+     ${rs.map(r=>`<div class="row"><div class="g"><b>${E(r.body)}</b><br><span class="sub">${E(cbWhen(r))}</span></div></div>`).join('')}
+     ${replies.length?`<div style="padding:10px 18px"><div class="mvsh">Replies from ${E(fn)}</div>${replies.map(l=>`<div class="sub" style="margin-top:4px">${E(l.day)}: ${E(l.reply)}</div>`).join('')}</div>`:''}</div>`;}).join('');
+  return head+body;
+}
+function cbSyncField(el){
+  const f=CB.form;if(!f)return false;const n=el.dataset.cbf,i=el.dataset.cbi;
+  if(n==='pid'){f.pid=el.value;return false;}
+  if(n==='title'){f.title=el.value;return false;}
+  const r=f.rows[Number(i)];if(!r)return false;
+  if(n==='b'){r.b=el.value;return false;}
+  if(n==='t'){r.t=el.value;return false;}
+  if(n==='due'){r.due=el.value;return false;}
+  if(n==='k'){r.k=el.value;return true;}
+  return false;
+}
+async function cbSave(){
+  const f=CB.form;if(!f)return;f.err='';
+  const p=P.find(x=>x.uid===f.pid);
+  if(!p){f.err='Choose a patient.';hsKeep(render);return;}
+  if(!f.title.trim()){f.err='Give this set a name.';hsKeep(render);return;}
+  const rows=f.rows.filter(r=>r.b.trim());
+  if(!rows.length){f.err='Add at least one reminder.';hsKeep(render);return;}
+  for(const r of rows){if(r.k==='once'&&!r.due){f.err='Pick a date for each one-time reminder.';hsKeep(render);return;}if(r.k==='weekly'&&!r.d.length){f.err='Pick at least one day for each weekly reminder.';hsKeep(render);return;}}
+  f.busy=true;hsKeep(render);
+  const a=await sb.from('care_reminder_sets').insert({provider_id:ME.id,patient_id:p.uid,patient_name:p.n,provider_name:wnName(),title:f.title.trim().slice(0,80),status:'pending'}).select('id').single();
+  if(a.error||!a.data){f.busy=false;f.err=/row-level|policy|permission/i.test((a.error&&a.error.message)||'')?'Reminders can only be sent to patients who are connected to you.':((a.error&&a.error.message)||'Could not save.');hsKeep(render);return;}
+  const ins=rows.map(r=>({set_id:a.data.id,body:r.b.trim().slice(0,200),kind:r.k==='once'?'once':'repeat',freq:r.k==='once'?null:r.k,days:r.k==='weekly'?r.d:null,at_time:r.t||null,due_on:r.k==='once'?r.due:null}));
+  const b=await sb.from('care_reminders').insert(ins);
+  if(b.error){await sb.from('care_reminder_sets').delete().eq('id',a.data.id);f.busy=false;f.err=b.error.message;hsKeep(render);return;}
+  CB.form=null;CB.loaded=false;await cbLoad();wnToast('Sent. '+String(p.n).split(' ')[0]+' accepts it in the Bridgette app first.');
+}
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.cbf!==undefined){cbSyncField(t);}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.cbf!==undefined){if(cbSyncField(t))hsKeep(render);}});
+document.addEventListener('click',async e=>{
+  const c=e.target.closest&&e.target.closest('[data-cbnew],[data-cbtpl],[data-cbadd],[data-cbrm],[data-cbday],[data-cbsave],[data-cbcancel],[data-cbdel]');if(!c)return;
+  const d=c.dataset;
+  if(d.cbnew){CB.form={pid:'',title:'',rows:[],err:'',busy:false};hsKeep(render);return;}
+  if(d.cbcancel){CB.form=null;hsKeep(render);return;}
+  if(!CB.form&&!d.cbdel)return;
+  if(d.cbtpl){const t=CBT.find(x=>x.id===d.cbtpl);if(t){CB.form.rows=t.items.map(cbNewRow);if(!CB.form.title)CB.form.title=t.t;hsKeep(render);}return;}
+  if(d.cbadd){CB.form.rows.push(cbNewRow());hsKeep(render);return;}
+  if(d.cbrm!==undefined){CB.form.rows.splice(Number(d.cbrm),1);hsKeep(render);return;}
+  if(d.cbday){const [i,di]=d.cbday.split(':').map(Number);const r=CB.form.rows[i];if(r){const x=r.d.indexOf(di);if(x<0)r.d.push(di);else r.d.splice(x,1);hsKeep(render);}return;}
+  if(d.cbsave){cbSave();return;}
+  if(d.cbdel){const s=CB.sets.find(x=>x.id===d.cbdel);if(!s)return;if(c.dataset.sure!=='1'){c.dataset.sure='1';c.textContent='Press again to delete';setTimeout(()=>{if(c.isConnected){c.dataset.sure='';c.textContent='Delete';}},3500);return;}
+    const r=await sb.from('care_reminder_sets').delete().eq('id',s.id);if(r.error){wnToast('Could not delete: '+r.error.message);return;}
+    CB.loaded=false;await cbLoad();wnToast('Deleted.');return;}
+});
+
 const V2={overview:overviewX,patients:patientsHub,patient:wsView,ws:wsView,requests:requestsView,calendar:calendarView,
   messages:messagesView,
-  cbv:()=>soon('Care Between Visits','Turning visit guidance into reminders is coming to the web app.'),
+  cbv:cbvView,
   triggers:()=>soon('Care Triggers','Care Triggers are coming to the web app.'),
   scribe:()=>soon('Scribe Hub','Scribe Hub is not in the web app yet.'),
   practice:practiceView,
@@ -3766,7 +3888,7 @@ function install(){
   try{GRP3.doc[0][1]=['overview','patients','messages','calendar','vault'];}catch(_){}
   if(!NAVD.some(x=>x[0]==='requests')){const i=NAVD.findIndex(x=>x[0]==='messages');NAVD.splice(i+1,0,['requests','Requests','list','']);}if(!NAVD.some(x=>x[0]==='calendar')){const i=NAVD.findIndex(x=>x[0]==='messages');NAVD.splice(i+1,0,['calendar','Calendar','cal','']);}TT.requests='Appointment requests';TT.calendar='Calendar';SH.Requests='Requests';SH.Calendar='Calendar';
   if(!NAVD.some(x=>x[0]==='vault'))NAVD.push(['vault','Vault','folder','']);
-  NAVD.forEach(x=>{if(x[0]==='messages')x[3]='';if(['cbv','triggers','scribe'].includes(x[0]))x[3]='Soon';});
+  NAVD.forEach(x=>{if(x[0]==='messages')x[3]='';if(['triggers','scribe'].includes(x[0]))x[3]='Soon';if(x[0]==='cbv')x[3]='';});
   const _nav=window.nav;window.nav=function(){_nav();navSub();const nm=ME.name||'Provider';const ini=nm.split(' ').filter(w=>!/^dr\.?$/i.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'DR';
     const me_=$('#meav');if(me_){const u=picUrl(ME.pic);if(u){me_.textContent='';me_.style.cssText+=';background:url('+u+') center/cover;color:transparent';}else{me_.style.background='';me_.style.color='';me_.textContent=ini;}}$('#men').textContent=dispName();$('#mer').textContent=ME.specialty||'Physician';};
   const _r=window.render;window.render=function(){plPre();_r();plBind();try{hsqSync();}catch(_){}focusFx();const s=document.getElementById('sgo');if(s)s.onclick=signOut;if(S.v==='messages')mgBind();if(S.v==='practice'){if(!PR.loaded&&!PR.loading)loadPractice().then(()=>{if(S.v==='practice'){document.getElementById('main').innerHTML=practiceView();practiceBind();}});else practiceBind();}if(S.v==='schedule'){document.querySelectorAll('[data-sch-save]').forEach(e=>e.onclick=saveSched);schBind();gcBind();}if(S.v==='requests')bkBind();if(S.v==='calendar')calBind();if(S.v==='settings')pfBind();else Object.keys(PFD).forEach(k=>delete PFD[k]);};try{render=window.render;}catch(_){}
@@ -4064,6 +4186,12 @@ html body:not(.focus) main.main{max-width:none!important;width:100%}
 .mvalg{display:flex;gap:8px;align-items:baseline;justify-content:center;flex-wrap:wrap;margin:10px 16px 0;padding:8px 12px;border-radius:12px;background:#F4F2EC;color:#6b6a62;font-size:13.5px}.mvalg b{font-weight:700}
 .mvalg.on{background:#FDECEA;color:#A3261C;border:1px solid #F0B8B2}.mvalg.on span{font-weight:700}
 [data-chart]{background:linear-gradient(180deg,#6B8650,#4E6636)!important;color:#fff!important;border:1px solid #4E6636!important;box-shadow:0 6px 14px rgba(78,102,54,.28),inset 0 1px 0 rgba(255,255,255,.28)!important}
+
+.cbf{padding:4px 18px 18px;display:flex;flex-direction:column;gap:8px}.cbf label{font-weight:700;font-size:13.5px;margin-top:6px}
+.cbts{display:flex;gap:8px;flex-wrap:wrap}.cbrow{border:1px solid var(--ln,#E6DFD0);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.cbr1{display:flex;gap:8px}.cbr1 .in2{flex:1}.cbr2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cbdays{display:flex;gap:4px;flex-wrap:wrap}.cbd{border:1px solid #D9D2C0;background:#fff;border-radius:999px;padding:5px 10px;font:600 12.5px inherit;font-family:inherit;cursor:pointer}.cbd.on{background:#5C7340;border-color:#5C7340;color:#fff}
+.cbact{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 </style>
 <script id="mv-theme-js">
 (function(){
