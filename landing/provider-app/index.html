@@ -1570,7 +1570,7 @@ async function loadData(){
       const lastDates=[F[0]&&F[0].log_date,A[0]&&A[0].log_date,Sl[0]&&Sl[0].log_date,L.length&&L[L.length-1].record_date,N[0]&&N[0].visit_date].filter(Boolean).sort().reverse();
       const lk=links.find(l=>l.patient_id===pr.id)||{};
       P.push({id:i+1,uid:pr.id,email:pr.email||'',code:pr.user_code?('#'+pr.user_code):('#'+String(pr.id).slice(0,4).toUpperCase()),n:pr.full_name||'Unnamed patient',a:age(pr.date_of_birth),
-        dob:pr.date_of_birth?new Date(pr.date_of_birth+'T00:00:00').toLocaleDateString('en-US'):'Not given',c:'live',doc:ME.name||'You',adh:0,last:ago(lastDates[0]),lastRaw:lastDates[0]||'',
+        dob:pr.date_of_birth?new Date(pr.date_of_birth+'T00:00:00').toLocaleDateString('en-US'):'Not given',c:'live',doc:ME.name||'You',adh:0,last:ago(lastDates[0]),lastRaw:lastDates[0]||'',lvRaw:(N.map(n=>String(n.visit_date||'').slice(0,10)).filter(Boolean).sort().pop()||''),
         flag:flagged.length?flagged.slice(0,2).map(t=>t.k+' '+t.last.value+(t.last.unit?' '+t.last.unit:'')).join(', ')+', outside the range on the report':'',
         flagN:flagged.length,cond:Array.from(new Set(N.map(n=>n.diagnosis).filter(Boolean))).join(', '),
         lab:tests.slice(0,12).map(t=>[t.k,String(t.last.value),t.last.unit||'',t.last.reference_low,t.last.reference_high,Number(t.last.value),t.last.record_date]),hb:trend,
@@ -1651,7 +1651,11 @@ function mgThreads(){
   if(MG.sel&&!out.some(t=>t.k===MG.sel)){const pid=MG.sel.split('|')[0];const p=P.find(x=>x.uid===pid);if(p)out.push({k:MG.sel,pid,kid:null,kidName:'',msgs:[],name:p.n,last:{created_at:'',body:'',sender_id:''},unread:0});}
   out.sort((a,b)=>String(b.last.created_at).localeCompare(String(a.last.created_at)));return out;
 }
-function mgBadge(){const u=mgThreads().reduce((a,t)=>a+t.unread,0)+((MG.reqs||[]).length);NAVD.forEach(x=>{if(x[0]==='messages')x[3]=u?String(u):'';});const el=document.querySelector('[data-v="messages"] .bd,[data-v2="messages"] .bd');}
+function mgFabSync(){let b=document.getElementById('mgFab');if(!b){b=document.createElement('button');b.id='mgFab';b.type='button';b.onclick=()=>{S.v='messages';window.render();};document.body.appendChild(b);}
+  let u=0;try{u=mgThreads().reduce((a,t)=>a+t.unread,0)+((MG.reqs||[]).length);}catch(_){}
+  b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Messages'+(u?'<span class="n">'+u+'</span>':'');
+  b.classList.toggle('on',!!(MG.loaded&&S.v!=='messages'&&S.role==='doc'&&document.getElementById('main')));}
+function mgBadge(){const u=mgThreads().reduce((a,t)=>a+t.unread,0)+((MG.reqs||[]).length);NAVD.forEach(x=>{if(x[0]==='messages')x[3]=u?String(u):'';});const el=document.querySelector('[data-v="messages"] .bd,[data-v2="messages"] .bd');try{mgFabSync();}catch(_){}}
 function mgPreview(r){return r.body||(r.attachments&&r.attachments.length?'Attachment':'');}
 function mgReqH(){
   const R=MG.reqs||[];if(!R.length)return '';
@@ -1663,12 +1667,24 @@ async function mgRespond(id,ok,btn){
   if(r.error||r.data!=='ok'){if(btn)btn.disabled=false;alert('Could not update this request. Try again.');return;}
   await loadMsgs();mgDraw();
 }
+const MGIC={all:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',unr:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg>',need:'<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>',req:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>',pat:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>',cg:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 14.5c3 0 6 1.5 6 4.5"/></svg>'};
+function mgIsCg(t){return t.msgs.some(m=>m.sender_role==='caregiver');}
+function mgCounts(){const T=mgThreads();return {all:T.length,unr:T.filter(t=>t.unread).length,req:(MG.reqs||[]).length,pat:T.filter(t=>!mgIsCg(t)).length,cg:T.filter(mgIsCg).length,need:0};}
+function mgRailH(){const c=mgCounts(),f=MG.f||'all';
+  const B=(k,l,i)=>'<button type="button" data-mgf="'+k+'" class="'+(f===k?'on':'')+'">'+MGIC[i]+l+'<span class="n">'+c[k]+'</span></button>';
+  return '<div class="mgrail"><h5>Conversations</h5>'+B('all','All','all')+B('unr','Unread','unr')+B('req','Follow-up requests','req')+'<h6>From</h6>'+B('pat','Patients','pat')+B('cg','Caregivers','cg')+'<h6>For your secretary</h6>'+B('need','Needs the doctor','need')+'</div>';}
+function mgWin(t){const p=P.find(x=>x.uid===t.pid);if(!p)return '';const live=p.c==='live';
+  if(p.lvRaw){const d=Math.floor((Date.now()-new Date(p.lvRaw+'T00:00:00').getTime())/864e5),left=7-d;if(left>=0)return '<span class="pill pg">'+(left===0?'Last day of window':left+' day'+(left===1?'':'s')+' left')+'</span>';return live?'<span class="pill pg">Ongoing</span>':'<span class="pill pn">Closed</span>';}
+  return live?'<span class="pill pg">Ongoing</span>':'';}
 function mgListH(){
-  const q=(MG.q||'').toLowerCase();const T=mgThreads().filter(t=>!q||(t.name+' '+t.kidName).toLowerCase().includes(q));
-  const RQ=mgReqH();
-  if(!MG.rows.length)return RQ+'<div class="mgx" style="padding:24px">No conversations yet. When a patient or caregiver messages you from the Bridgette app, it shows here.</div>';
-  if(!T.length)return RQ+'<div class="sub" style="padding:18px">No match.</div>';
-  return RQ+T.map(t=>`<button class="mgr ${MG.sel===t.k?'on':''}" data-mg="${E(t.k)}">${av(t.name,40)}<div class="g"><div class="nm"><span>${E(t.name)}${t.kid?' <span class="pill pn">'+E(t.kidName||'Child')+'</span>':''}</span><small>${mgTime(t.last.created_at)}</small></div><span class="pv">${t.last.sender_id===ME.id?'You: ':''}${E(mgPreview(t.last))}</span></div>${t.unread?'<span class="un">'+t.unread+'</span>':''}</button>`).join('');
+  const q=(MG.q||'').toLowerCase(),f=MG.f||'all';
+  if(f==='req'){const RQ=mgReqH();return RQ||'<div class="mgx" style="padding:24px">No follow-up requests. When a patient writes outside the 7-day window after a visit, it shows here and waits for you.</div>';}
+  if(f==='need')return '<div class="mgx" style="padding:24px">Messages your secretary passes to you will show here. This comes with the secretary role.</div>';
+  let T=mgThreads().filter(t=>!q||(t.name+' '+t.kidName).toLowerCase().includes(q));
+  if(f==='unr')T=T.filter(t=>t.unread);if(f==='pat')T=T.filter(t=>!mgIsCg(t));if(f==='cg')T=T.filter(mgIsCg);
+  if(!MG.rows.length)return '<div class="mgx" style="padding:24px">No conversations yet. When a patient or caregiver messages you from the Bridgette app, it shows here.</div>';
+  if(!T.length)return '<div class="sub" style="padding:18px">'+(q?'No match.':'Nothing here.')+'</div>';
+  return T.map(t=>{const w=mgWin(t),cg=mgIsCg(t);return `<button class="mgr ${MG.sel===t.k?'on':''}" data-mg="${E(t.k)}">${av(t.name,40)}<div class="g"><div class="nm"><span>${E(t.name)}${t.kid?' <span class="pill pn">'+E(t.kidName||'Child')+'</span>':''}</span><small>${mgTime(t.last.created_at)}</small></div><span class="pv">${t.last.sender_id===ME.id?'You: ':''}${E(mgPreview(t.last))}</span>${cg||w?'<div class="tg">'+(cg?'<span class="pill pn">Caregiver</span>':'')+w+'</div>':''}</div>${t.unread?'<span class="un">'+t.unread+'</span>':''}</button>`;}).join('');
 }
 function mgAtt(a){if(!Array.isArray(a))return '';return a.map(x=>{if(!x)return '';if(x.type==='share')return '<span class="att">Shared: '+E(x.label||'record')+'</span>';if(x.type==='live_request')return '<span class="att">Live connection request</span>';if(x.type==='doc')return '<span class="att">'+E(x.label||'Document')+'</span>';const nm={photo:'Photo',video:'Video',file:'File'}[x.type];if(!nm)return '';return x.path?'<button type="button" class="att lk" data-mgatt="'+E(x.path)+'" data-b="'+E(x.bucket||'chat-files')+'">'+nm+': '+E(x.name||nm.toLowerCase())+'</button>':'<span class="att">'+nm+(x.type==='file'?': '+E(x.name||'file'):'')+'</span>';}).join('');}
 function mgLive(t){if(t.kid)return '';const live=P.some(x=>x.uid===t.pid&&x.c==='live'),rows=(MG.lr||[]).filter(x=>x.patient_id===t.pid),pend=rows.find(x=>x.status==='pending'),dec=rows.find(x=>x.status==='declined'&&x.responded_at&&Date.now()-new Date(x.responded_at).getTime()<7*864e5);
@@ -1706,12 +1722,12 @@ function mgThreadH(){
   <form class="mgf" id="mgForm"><textarea id="mgTxt" rows="1" maxlength="4000" placeholder="Write to ${E(t.name)}" aria-label="Message"></textarea><div class="mgtb"><button type="button" class="mgic" data-mgpick="media" aria-label="Photo or video" title="Photo or video"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button><button type="button" class="mgic" data-mgpick="cam" aria-label="Camera" title="Camera"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button type="button" class="mgic" data-mgpick="file" aria-label="Attach a file" title="Attach a file"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg></button><button type="button" class="mgic" data-mgshare aria-label="Share from profile" title="Share from profile"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></button><span style="flex:1"></span><button class="mgsd" id="mgSend" type="submit" aria-label="Send"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></div><input type="file" id="mgMedia" class="hide" accept="image/*,video/*" multiple><input type="file" id="mgCam" class="hide" accept="image/*,video/*" capture="environment"><input type="file" id="mgFile" class="hide" accept="application/pdf,image/*,.doc,.docx,.xls,.xlsx" multiple></form>`;
 }
 function messagesView(){
-  return `<div class="c" style="margin-bottom:14px"><h1 style="font-size:24px">Messages</h1><div class="sub">Patient and caregiver messages. Caregiver messages are labeled.</div></div><div class="mgw ${MG.sel?'sel':''}" id="mgw"><div class="mgl"><input class="mgs" id="mgQ" placeholder="Search conversations" aria-label="Search conversations" value="${E(MG.q||'')}"><div class="mgi" id="mgList">${mgListH()}</div></div><div class="mgt" id="mgThread">${mgThreadH()}</div></div>`;
+  return `<div class="c" style="margin-bottom:14px"><h1 style="font-size:24px">Messages</h1><div class="sub">Patient and caregiver messages. Caregiver messages are labeled.</div></div><div class="mgw ${MG.sel?'sel':''}" id="mgw"><div id="mgRail" style="display:contents">${mgRailH()}</div><div class="mgl"><input class="mgs" id="mgQ" placeholder="Search conversations" aria-label="Search conversations" value="${E(MG.q||'')}"><div class="mgi" id="mgList">${mgListH()}</div></div><div class="mgt" id="mgThread">${mgThreadH()}</div></div>`;
 }
 function mgMarkSeen(){const t=mgThreads().find(x=>x.k===MG.sel);if(t){MG.seen[t.k]=t.last.created_at;mgSeenSave();mgBadge();}}
 function mgDraw(keepInput){
   const L=document.getElementById('mgList'),T=document.getElementById('mgThread'),W=document.getElementById('mgw');if(!L||!T)return;
-  L.innerHTML=mgListH();mgBindList();W.classList.toggle('sel',!!MG.sel);
+  L.innerHTML=mgListH();mgBindList();const RL=document.getElementById('mgRail');if(RL){RL.innerHTML=mgRailH();mgBindRail();}W.classList.toggle('sel',!!MG.sel);
   const tx=document.getElementById('mgTxt'),v=tx?tx.value:'',had=document.activeElement===tx;
   const b=document.getElementById('mgBody'),atEnd=!b||b.scrollHeight-b.scrollTop-b.clientHeight<80;
   T.innerHTML=mgThreadH();mgBindThread();
@@ -1721,7 +1737,7 @@ function mgDraw(keepInput){
 }
 function mgBindThread(){
   document.querySelectorAll('[data-mgback]').forEach(e=>e.onclick=()=>{MG.sel=null;mgDraw();});
-  document.querySelectorAll('[data-open-uid]').forEach(e=>e.onclick=()=>{const p=P.find(x=>x.uid===e.dataset.openUid);if(p){S.v='patient';S.pid=p.id;if(!S.open.includes(p.id))S.open.push(p.id);S.pt='overview';window.render();}});
+  document.querySelectorAll('[data-open-uid]').forEach(e=>e.onclick=()=>{const p=P.find(x=>x.uid===e.dataset.openUid);if(p){S.v='patient';S.pid=p.id;if(!S.open.includes(p.id))S.open.push(p.id);S.pt='overview';window.render();}else{wnToast('No record to open yet. This patient has not shared one with you. Ask for a live connection, or ask them for a share link.');}});
   const f=document.getElementById('mgForm');if(!f)return;const tx=document.getElementById('mgTxt');
   tx.addEventListener('input',()=>{tx.style.height='auto';tx.style.height=Math.min(120,tx.scrollHeight)+'px';});
   tx.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit();}});
@@ -1753,10 +1769,13 @@ function mgBindThread(){
 }
 function mgBind(){
   const q=document.getElementById('mgQ');if(q)q.oninput=()=>{MG.q=q.value;const L=document.getElementById('mgList');L.innerHTML=mgListH();mgBindList();};
-  mgBindList();mgBindThread();
+  mgBindList();mgBindRail();mgBindThread();mgFit();
   const b=document.getElementById('mgBody');if(b)b.scrollTop=b.scrollHeight;
   clearInterval(MG.timer);MG.timer=setInterval(async()=>{if(S.v!=='messages'){clearInterval(MG.timer);return;}const n=MG.rows.length;await loadMsgs();if(MG.rows.length!==n){if(MG.sel)mgMarkSeen();mgDraw(true);}},5000);
 }
+function mgBindRail(){document.querySelectorAll('[data-mgf]').forEach(e=>e.onclick=()=>{MG.f=e.dataset.mgf;MG.sel=MG.f==='req'||MG.f==='need'?null:MG.sel;mgDraw();});}
+function mgFit(){const w=document.getElementById('mgw');if(!w||window.innerWidth<=900){if(w)w.style.height='';return;}w.style.height='';const r=w.getBoundingClientRect(),z=(w.offsetHeight&&r.height/w.offsetHeight)||1;w.style.height=Math.max(480,(window.innerHeight-r.top-36)/z)+'px';}
+window.addEventListener('resize',()=>{try{mgFit();}catch(_){}});
 function mgBindList(){document.querySelectorAll('[data-mgacc]').forEach(e=>e.onclick=()=>mgRespond(e.dataset.mgacc,true,e));document.querySelectorAll('[data-mgdec]').forEach(e=>e.onclick=()=>mgRespond(e.dataset.mgdec,false,e));document.querySelectorAll('[data-mg]').forEach(e=>e.onclick=()=>{MG.sel=e.dataset.mg;mgMarkSeen();mgDraw();});}
 function mgOpenFor(uid){const t=mgThreads().find(x=>x.pid===uid&&!x.kid);MG.sel=t?t.k:(uid+'|');}
 window.openChat=function(id){const p=P.find(x=>x.id===id);if(!p)return;mgOpenFor(p.uid);S.v='messages';window.render();};
@@ -3938,7 +3957,7 @@ function install(){
   NAVD.forEach(x=>{if(x[0]==='messages')x[3]='';if(['triggers','scribe'].includes(x[0]))x[3]='Soon';if(x[0]==='cbv')x[3]='';});
   const _nav=window.nav;window.nav=function(){_nav();navSub();const nm=ME.name||'Provider';const ini=nm.split(' ').filter(w=>!/^dr\.?$/i.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'DR';
     const me_=$('#meav');if(me_){const u=picUrl(ME.pic);if(u){me_.textContent='';me_.style.cssText+=';background:url('+u+') center/cover;color:transparent';}else{me_.style.background='';me_.style.color='';me_.textContent=ini;}}$('#men').textContent=dispName();$('#mer').textContent=ME.specialty||'Physician';};
-  const _r=window.render;window.render=function(){plPre();_r();plBind();try{hsqSync();}catch(_){}focusFx();const s=document.getElementById('sgo');if(s)s.onclick=signOut;if(S.v==='messages')mgBind();if(S.v==='practice'){if(!PR.loaded&&!PR.loading)loadPractice().then(()=>{if(S.v==='practice'){document.getElementById('main').innerHTML=practiceView();practiceBind();}});else practiceBind();}if(S.v==='schedule'){document.querySelectorAll('[data-sch-save]').forEach(e=>e.onclick=saveSched);schBind();gcBind();}if(S.v==='requests')bkBind();if(S.v==='calendar')calBind();if(S.v==='settings')pfBind();else Object.keys(PFD).forEach(k=>delete PFD[k]);};try{render=window.render;}catch(_){}
+  const _r=window.render;window.render=function(){plPre();_r();plBind();try{hsqSync();}catch(_){}try{mgFabSync();}catch(_){}focusFx();const s=document.getElementById('sgo');if(s)s.onclick=signOut;if(S.v==='messages')mgBind();if(S.v==='practice'){if(!PR.loaded&&!PR.loading)loadPractice().then(()=>{if(S.v==='practice'){document.getElementById('main').innerHTML=practiceView();practiceBind();}});else practiceBind();}if(S.v==='schedule'){document.querySelectorAll('[data-sch-save]').forEach(e=>e.onclick=saveSched);schBind();gcBind();}if(S.v==='requests')bkBind();if(S.v==='calendar')calBind();if(S.v==='settings')pfBind();else Object.keys(PFD).forEach(k=>delete PFD[k]);};try{render=window.render;}catch(_){}
   document.title='Bridgette for providers';
 }
 async function ensureProv(sb,u){
@@ -4346,6 +4365,20 @@ html body .mgpend{padding:0 14px}
 .mgpvc{background:#F3EFE6;border-radius:16px;max-width:900px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
 .mgpvh{display:flex;gap:8px;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #E3DCCB}
 .mgpvb{overflow:auto;padding:16px;display:flex;justify-content:center}
+
+.mgw{grid-template-columns:210px 330px minmax(0,1fr)!important;height:calc(100vh - 205px);min-height:480px}
+.mgw .mgrail{border-right:1px solid #EFEAE0}
+.mgr .tg{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap}
+#mgFab{position:fixed;right:28px;bottom:26px;z-index:60;display:none;align-items:center;gap:9px;border:2px solid #2F4A1E;background:#2F4A1E;color:#fff;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(30,40,20,.22)}
+#mgFab.on{display:inline-flex}
+#mgFab .n{background:#fff;color:#2F4A1E;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12.5px;padding:0 6px}
+@media(max-width:900px){.mgw{grid-template-columns:1fr!important;height:auto!important}.mgw .mgrail{display:flex;gap:6px;overflow:auto;border-right:0;border-bottom:1px solid #EFEAE0;padding:10px}.mgw .mgrail h5,.mgw .mgrail h6{display:none}.mgw .mgrail button{width:auto;white-space:nowrap}.mgw.sel .mgrail,.mgw.sel .mgl{display:none}.mgw:not(.sel) .mgt{display:none}#mgFab{bottom:78px;right:16px}}
+.mgrail{padding:16px 12px;overflow:auto;background:#FCFAF5;min-width:0}
+.mgrail h5{margin:0 8px 8px;font-size:15px;font-weight:700}.mgrail h6{margin:18px 8px 6px;font-size:13px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between}
+.mgrail button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:9px 10px;border-radius:10px;font:inherit;font-size:14px;color:#4a4a44;text-align:left;cursor:pointer;box-shadow:none}
+.mgrail button .n{margin-left:auto;font-size:13px;color:var(--mu);font-weight:600}
+.mgrail button:hover{background:#F4EFE6}.mgrail button.on{background:#EFE8DA;color:var(--ink);font-weight:700}.mgrail button.on .n{color:var(--ink)}
+.mgrail button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 html body .lvq{}
 </style>
 </body></html>
