@@ -2563,7 +2563,7 @@ function hsPfPersist(k,v){const r=HS.rows.find(x=>x.patient_key===k);if(!r)retur
 function hsMinePersist(k,v){const r=HS.rows.find(x=>x.patient_key===k);if(!r)return Promise.resolve({});(window.HSMINE=window.HSMINE||{})[k]=v;const base=Object.assign({},r.ai_summary&&r.ai_summary.shared===r.shared_at?r.ai_summary:{},{shared:r.shared_at});if(v)base.mine=v;else delete base.mine;r.ai_summary=base;return sb.from('provider_health_snapshots').update({ai_summary:base}).eq('id',r.id);}
 window.hsMineSave=function(k){const t=document.querySelector('[data-hsmt]');if(!t)return;const v=t.value.trim();(window.HSEDIT=window.HSEDIT||{})[k]=false;hsMinePersist(k,v).then(u=>{if(u&&u.error)wnToast('Could not save: '+u.error.message);});hsKeep(render);};
 function hsEntFor(k){try{return ENT().find(e=>nkey(e)===k)||null;}catch(_){return null;}}
-function hsGoEnt(e,tab){if(!e)return false;S.focus=false;S.wk=e.key;S.wt=tab||'note';S.v='ws';try{history.replaceState(null,'','#/patient/'+encodeURIComponent(e.key));}catch(_){}render();return true;}
+function hsGoEnt(e,tab){if(!e)return false;S.focus=false;S.wk=e.key;S.wt=tab||'note';S.mt='visit';S.v='ws';try{history.replaceState(null,'','#/patient/'+encodeURIComponent(e.key));}catch(_){}render();return true;}
 window.hsAddToPractice=async function(k){
   const tx0=document.querySelector('[data-hsmt]');const mine=tx0?tx0.value.trim():((window.HSMINE||{})[k]||'').trim();const a=HSAI[k];
   if(!mine&&!(a&&a.st==='ok')){wnToast('Write a summary or generate one with AI first.');return;}
@@ -2657,7 +2657,7 @@ function wsView(){
   ${wsCard('src','Lead source','#C4611A',`<b>${e.kind==='a'?'Bridgette app':'Your booking link'}</b><div class="sub">${e.kind==='a'?'Connected with you from the patient app':'Requested a time on your booking page'}</div>${e.rows.length?`<div class="sub" style="margin-top:6px">First request ${E(fdayS(e.rows[e.rows.length-1].created_at))}</div>`:''}`)}</div>`;
   let body='';
   if(S.wt==='intake')body=latest?mvIntake(latest):'<div class="lockb">No booking intake for this patient. Their health record is in the Health record tab.</div>';
-  if(S.wt==='note')body=`<div class="dstart"><div><b>Chart this visit</b><div class="sub">Note, prescription, referral and certificates, with a live preview. It saves as you go.</div></div><button type="button" class="btn" data-chart="1">Start visit chart</button></div><div class="sub" style="margin:0 0 6px">Or write a quick private note:</div><textarea id="wnote" class="in2" placeholder="Write a note about this patient..." style="width:100%;min-height:130px;border-radius:14px;resize:vertical">${E(S.wnd||'')}</textarea>${tplRef()}<div class="sub" style="margin:8px 0 10px">Notes are visible to you only.${WN.err&&/relation|does not exist|schema cache|404/i.test(WN.err)?' Notes will not save until the Bridgette team finishes setup.':''}</div><div style="text-align:right"><button class="btn" data-wnote="1">Save note</button></div>${chNotes(e)}`;
+  if(S.wt==='note')body=`<div class="dstart"><div><b>Chart this visit</b><div class="sub">Note, prescription, referral and certificates, with a live preview. It saves as you go.</div></div><button type="button" class="btn" data-chart="1">${chLbl(e)}</button></div><div class="sub" style="margin:0 0 6px">Or write a quick private note:</div><textarea id="wnote" class="in2" placeholder="Write a note about this patient..." style="width:100%;min-height:130px;border-radius:14px;resize:vertical">${E(S.wnd||'')}</textarea>${tplRef()}<div class="sub" style="margin:8px 0 10px">Notes are visible to you only.${WN.err&&/relation|does not exist|schema cache|404/i.test(WN.err)?' Notes will not save until the Bridgette team finishes setup.':''}</div><div style="text-align:right"><button class="btn" data-wnote="1">Save note</button></div>${chNotes(e)}`;
   if(S.wt==='visits')body=e.rows.length?e.rows.map(bkRow).join(''):'<div class="lockb">No visits booked through your link.</div>';
   if(S.wt==='record')body=patient();
   if(S.wt==='docs')body=docsTab(e);
@@ -2670,25 +2670,49 @@ function wsView(){
   const mvSteps=mvSt.map((x,i)=>`<div class="mvst ${i<mvCi?'dn':i===mvCi?'cur':''}" style="--i:${i}"><i></i><b>${E(x.name)}</b><small>${i<mvCi?'Done':i===mvCi?'Current':'Next'}</small></div>`).join('');
   const mvLive=mvHsRow&&mvHsRow.mode==='live';
   const mvNProv=mvPl?((mvSnap.care_team||[]).length):0;
-  const mvLink=`<div class="mvlink ${mvPl?'on':''}"><i></i><div><b>${mvPl?'Health story linked':'Health story not linked'}</b><span>${mvPl?(mvLive?'Live connection is on. You see '+E(mvFn)+"'s updates as they log.":'Snapshot shared '+E(mvDay(mvHsRow.shared_at))+'. Live connection is off, so you see what '+E(mvFn)+' last shared.')+(mvNProv?' Includes notes from '+mvNProv+' provider'+(mvNProv>1?'s':'')+'.':''):'When '+E(mvFn)+' shares their Bridgette link with you, their health story shows here.'}</span></div>${mvPl?`<em class="pill ${mvLive?'po':'pn'}">${mvLive?'Live':'Snapshot'}</em>`:''}</div>`;
+  const mvUid=e.kind==='a'?(e.p&&e.p.uid):((P.find(p=>(p.email||'').toLowerCase()===nkey(e))||{}).uid);
+  const mvLink=`<div class="mvlink ${mvPl?'on':''}"><i></i><div><b>${mvPl?'Health story linked':'Health story not linked'}</b><span>${mvPl?(mvLive?'Live connection is on. You see '+E(mvFn)+"'s updates as they log.":'Snapshot shared '+E(mvDay(mvHsRow.shared_at))+'. Live connection is off, so you see what '+E(mvFn)+' last shared.')+(mvNProv?' Includes notes from '+mvNProv+' provider'+(mvNProv>1?'s':'')+'.':''):'When '+E(mvFn)+' shares their Bridgette link with you, their health story shows here.'}</span></div>${mvPl?(mvLive?`<em class="pill po">Live</em>`:(mvUid?`<button type="button" class="btn o sm" data-pqlive="${E(mvUid)}">Request live connection</button>`:`<em class="pill pn">Snapshot</em>`)):''}</div>`;
   const mvHsTabs=mvPl?[['team','Care team and notes']].concat([['meds','Medications and history']],(mvPl.includes&&mvPl.includes.labs===false)?[]:[['labs','Labs and trends']],(mvPl.includes&&mvPl.includes.lifestyle)?[['life','Lifestyle']]:[],(mvPl.records||[]).length?[['recs','Uploaded records']]:[]):[];
   const mvHsT=mvHsTabs.some(t=>t[0]===S.hst)?S.hst:'team';
-  const mvHsCard=mvPl?`<div class="c mvhs"><div class="ch"><h3>Shared health story</h3><span style="flex:1"></span><span class="pill pn">${mvLive?'Live':'Snapshot '+E(mvDay(mvHsRow.shared_at))}</span><button type="button" class="btn sm" data-chart="1">Start visit chart</button><button type="button" class="btn o sm" data-hsfull="${E(mvHsRow.patient_key)}">View in full screen</button></div><div class="mvhst">${mvHsTabs.map(t=>`<button type="button" data-hst="${t[0]}" class="${mvHsT===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div class="mvhsb">${mvHsBody(mvPl,mvHsT,mvFn)}</div><div class="mvfoot">Entered by ${E(mvFn)} and their providers. Bridgette has not verified it. Confirm with ${E(mvFn)} before you rely on it. ${E(mvFn)} can stop sharing any time.</div></div>`:'';
+  const mvHsCard=mvPl?`<div class="c mvhs"><div class="ch"><h3>Shared health story</h3><span style="flex:1"></span><span class="pill pn">${mvLive?'Live':'Snapshot '+E(mvDay(mvHsRow.shared_at))}</span><button type="button" class="btn sm" data-chart="1">${chLbl(e)}</button><button type="button" class="btn o sm" data-hsfull="${E(mvHsRow.patient_key)}">View in full screen</button></div><div class="mvhst">${mvHsTabs.map(t=>`<button type="button" data-hst="${t[0]}" class="${mvHsT===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div class="mvhsb">${mvHsBody(mvPl,mvHsT,mvFn)}</div><div class="mvfoot">Entered by ${E(mvFn)} and their providers. Bridgette has not verified it. Confirm with ${E(mvFn)} before you rely on it. ${E(mvFn)} can stop sharing any time.</div></div>`:'';
   const mvOv=`<div class="c mvovc"><div class="ch"><h3>Visit overview</h3><span class="pill po">${E((mvSt[mvCi]&&mvSt[mvCi].name)||'Patient')}</span></div><div class="mvsteps" style="--n:${mvSt.length||1}">${mvSteps}</div>${mvLink}<div class="mvtiles"><div class="mvtile"><small>Next or last visit</small><b>${latest?E(phT(latest.start_at)):'None yet'}</b><em>${latest?E(bkWhere(latest)):''}</em></div><div class="mvtile"><small>Visits booked</small><b>${e.rows.length}</b><em>${e.kind==='a'?'Bridgette app':'Booking link'}</em></div><div class="mvtile"><small>Your notes</small><b>${mvNotes}</b><em>Visible to you only</em></div></div></div>`;
   const mvNl=WN.rows.filter(n=>n.patient_key===nkey(e)).slice(0,5);
   const mvCtN=(typeof PR!=='undefined'&&PR&&PR.shared?PR.shared:[]).filter(x=>x.patient_key===nkey(e)).flatMap(x=>(x.notes||[]).map(n=>({who:x.owner_name||'Colleague',body:n.body,t:n.created_at})));
   const mvPtN=mvPl?mvVisitsOf(mvPl).map(x=>({who:x.d.name+', '+x.d.role,body:(x.v.title?x.v.title+'. ':'')+(x.v.notes||x.v.summary||''),t:x.v.date,shared:1})):[];
   const mvAllN=mvNl.map(n=>({who:'You',body:n.body,t:n.created_at,mine:1})).concat(mvCtN,mvPtN).sort((a,b)=>new Date(b.t)-new Date(a.t)).slice(0,6);
   const mvNotesCard=`<div class="wcol mvnotes"><div class="mvnh"><h3>Care team notes</h3><button type="button" class="btn o sm" data-mvnote="1">Add note</button></div><div class="sub" style="padding:0 18px 8px">${mvPl?'Notes from every provider '+E(mvFn)+' has seen, as '+E(mvFn)+' shared them, plus yours.':'Your notes. When '+E(mvFn)+' shares their Bridgette link, notes from their other providers show here.'}</div>${mvAllN.length?mvAllN.map(n=>`<div class="mvn"><small>${E(n.who)} <i>&middot;</i> ${E(mvDay(n.t))}${n.mine?' <span class="mvonly">Only you</span>':''}${n.shared?' <span class="mvonly">Shared by '+E(mvFn)+'</span>':''}</small><div>${E(String(n.body||'').slice(0,220))}</div></div>`).join(''):'<div class="sub" style="padding:6px 18px 16px">No notes yet.</div>'}${mvPl?`<div style="padding:8px 18px 16px"><button type="button" class="btn o sm" data-hst="team">See all notes</button></div>`:''}</div>`;
-  const mvCrumb=S.focus?'':`<div class="mvcrumb"><button type="button" class="mvback" data-mvgo="patients" aria-label="Back to patients"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="mvbc">Patients <i>/</i> <b>${E(e.name)}</b></span><span style="flex:1"></span><button type="button" class="btn o" data-mvgo="messages">Message</button><button type="button" class="btn o" data-mvnote="1">Add note</button><button type="button" class="btn" data-chart="1">Start visit chart</button></div>`;
+  const mvCrumb=S.focus?'':`<div class="mvcrumb"><button type="button" class="mvback" data-mvgo="patients" aria-label="Back to patients"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="mvbc">Patients <i>/</i> <b>${E(e.name)}</b></span><span style="flex:1"></span><button type="button" class="btn o" data-mvgo="messages">Message</button><button type="button" class="btn o" data-mvnote="1">Add note</button><button type="button" class="btn" data-chart="1">${chLbl(e)}</button></div>`;
   const right=`<div class="wcol2"><div class="wsw"><button data-wnav="-1" ${idx<=0?'disabled':''} aria-label="Previous patient">&#8249;</button><select data-wsel="1" aria-label="Switch patient">${L.map(x=>`<option value="${E(x.key)}" ${x.key===e.key?'selected':''}>${E(x.name)}</option>`).join('')}</select><button data-wnav="1" ${idx>=L.length-1?'disabled':''} aria-label="Next patient">&#8250;</button></div>
   <div class="wcol">${wsCard('stg','Pipeline stage','#5C7340',stSel(e)+`<div class="sub" style="margin-top:8px">Consultation fills in on the day of the visit.</div>`)}
   ${wsCard('pay','Payment','#C4611A',`<div class="sub">Consultation fee</div><b>${E(fee)}</b>${(e.stage==='accepted'||e.stage==='waiting')?'<div style="margin-top:10px"><button class="btn o sm" data-wpaid="1">Mark as paid</button></div>':''}`)}
-  ${wsCard('doc','Documents','#C4611A',`<div class="dqk"><button type="button" class="btn sm" data-chart="1">Start visit chart</button></div>`)}
+  ${wsCard('doc','Documents','#C4611A',`<div class="dqk"><button type="button" class="btn sm" data-chart="1">${chLbl(e)}</button></div>`)}
   ${wsCard('act','Visit actions','#5C7340',latest?bkActs(latest)||'<div class="sub">No actions for this visit.</div>':'<div class="sub">No booked visit.</div>')}
   ${S.focus?'':`<div style="padding:10px 14px"><button class="btn o sm" data-wfocus="1">Open full page</button></div>`}</div>${mvNotesCard}</div>`;
   const bar=S.focus?focusBar():'';
-  return bar+mvCrumb+`<div class="wsg3"><div class="mvleft" style="min-width:0;display:grid;gap:16px;align-content:start">${brief}${act}</div><div style="min-width:0;display:grid;gap:16px;align-content:start">${mvOv}${mvHsCard}${centerTop}</div>${right}</div>`;
+  const mvTabsL=[['ov','Overview']].concat(mvHsTabs.map(t=>[t[0],({team:'Care team',meds:'Medications',labs:'Labs',life:'Lifestyle',recs:'Records'})[t[0]]||t[1]]),[['visit','Visit']]);
+  const mvT=mvTabsL.some(t=>t[0]===S.mt)?S.mt:'ov';
+  if(mvHsTabs.some(t=>t[0]===mvT))S.hst=mvT;
+  const mvTabsH=`<div class="mvtabs2" role="tablist">${mvTabsL.map(t=>`<button type="button" role="tab" data-mt="${t[0]}" class="${mvT===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
+  const mvSw=`<div class="wsw"><button data-wnav="-1" ${idx<=0?'disabled':''} aria-label="Previous patient">&#8249;</button><select data-wsel="1" aria-label="Switch patient">${L.map(x=>`<option value="${E(x.key)}" ${x.key===e.key?'selected':''}>${E(x.name)}</option>`).join('')}</select><button data-wnav="1" ${idx>=L.length-1?'disabled':''} aria-label="Next patient">&#8250;</button></div>`;
+  const mvPaidI=mvSt.findIndex(x=>x.id==='paid'),mvIsPaid=mvPaidI>=0&&mvCi>=mvPaidI&&S.sch&&S.sch.fee;
+  const mvCls=(()=>{let a=[];if(mvPl)a=(mvSnap.conditions||[]).filter(c=>c.status!=='past').map(c=>c.name);else if(e.kind==='a'&&e.p&&e.p.cond)a=String(e.p.cond).split(/[,;]/);else if(latest&&latest.chronic_conditions)a=String(latest.chronic_conditions).split(/[,;]/);return a.map(x=>String(x).trim()).filter(Boolean);})();
+  const mvAl=(()=>{let al=(e.kind==='a'&&e.p&&e.p.allergies?(Array.isArray(e.p.allergies)?e.p.allergies.join(', '):String(e.p.allergies)):'')||(latest&&latest.allergies)||(mvSnap&&mvSnap.allergies)||'';al=String(al).trim();return /^(not given|none|n\/a|no known.*|nka|nkda|-)$/i.test(al)?'':al;})();
+  const mvMd=mvMeds||(latest&&latest.medications)||'';
+  const mvLeft=`<div class="wcol mvprof"><div class="mvpc"><div class="mvring"><span>${E(mvIni)}</span></div><div class="mvnm">${E(e.name)}</div><div class="mvsub">${[mvAge?E(mvAge)+' yrs':'',E(mvSex)].filter(Boolean).join(', ')||'Patient'}</div><div class="mvchips">${stPill(e.stage)}<span class="pill pn">${e.kind==='a'?'Bridgette app':'Booking link'}</span></div><div class="mvlk"><i>${mvLock}</i><span>${e.kind==='a'?'Shared by '+E(mvFirst)+' through the app. They can revoke access any time.':'Entered by '+E(mvFirst)+' on your booking page. Only you can see this.'}</span></div></div></div>
+  <div class="wcol mvac"><h3>Allergies and conditions</h3><div class="mvk">Allergies</div><div class="mvv">${mvAl?E(mvAl):'Not given'}</div><div class="mvk">Conditions</div>${mvCls.length?`<div class="mvcc">${mvCls.map(x=>`<span>${E(x)}</span>`).join('')}</div>`:'<div class="mvv">Not given</div>'}<div class="mvk">Medicines</div><div class="mvv">${mvMd?E(mvMd):'Not given'}</div></div>
+  ${wsCard('det','Contact','#C4611A',fld('Email',e.email)+fld('Phone',e.phone)+(e.kind==='a'?fld('Birthdate',e.p.dob):fld('Birthdate',latest&&latest.patient_dob))+fld('Where',latest?bkWhere(latest):''))}`;
+  const mvLastSeen=d=>{const v=(d.visits||[]).map(x=>new Date(x.date).getTime()).filter(Boolean).sort((a,b)=>b-a)[0];return v?mvDay(new Date(v).toISOString()):'';};
+  const mvTeam=mvPl&&(mvSnap.care_team||[]).length?`<div class="c mvtm"><div class="ch"><h3>Care team</h3><span style="flex:1"></span><button type="button" class="mvva" data-mt="team">View all ${mvSnap.care_team.length}</button></div>${mvSnap.care_team.slice(0,3).map(d=>`<div class="mvtr">${mvAvT(d)}<div><b>${E(d.name)}</b><small>${E(d.role||'')}${mvLastSeen(d)?'. Last seen '+E(mvLastSeen(d)):''}, ${(d.visits||[]).length} note${(d.visits||[]).length===1?'':'s'}</small></div><span class="pill ${d.is_md?'po':'pn'}">${d.is_md?'MD':'Non-MD'}</span></div>`).join('')}</div>`:'';
+  const mvOvFoot=mvPl?`<div class="mvfoot">Entered by ${E(mvFn)} and their providers. Bridgette has not verified it. Confirm with ${E(mvFn)} before you rely on it.</div>`:'';
+  const mvCtl=`<div class="mvctl"><span class="mvchip mvst1"><span>Stage:</span>${stSel(e)}</span><b class="mvfee">${mvIsPaid?'Paid, '+E(fee):E(fee)}</b>${(e.stage==='accepted'||e.stage==='waiting')?'<button class="btn o sm" data-wpaid="1">Mark as paid</button>':''}</div>`;
+  const mvCtlOld=`<div class="mvctl"><span class="mvcl">Stage</span>${stSel(e)}<span class="mvcl">Fee</span><b class="mvfee">${E(fee)}</b>${(e.stage==='accepted'||e.stage==='waiting')?'<button class="btn o sm" data-wpaid="1">Mark as paid</button>':''}</div>`;
+  const mvSlim=`<div class="mvslim">${mvSt.map((x,i)=>`<div class="${i<mvCi?'dn':i===mvCi?'cur':''}"><i></i><span>${E(x.name)}</span></div>`).join('')}</div>`;
+  const mvT3=`<div class="mvt3"><div class="mvt3a"><small>Next or last visit</small><b>${latest?E(phT(latest.start_at)):'None yet'}</b><em>${latest?E(bkWhere(latest)):''}</em></div><div class="mvt3b"><small>Visits booked</small><b>${e.rows.length}</b><em>${e.kind==='a'?'Bridgette app':'Booking link'}</em></div><div class="mvt3c"><small>Your notes</small><b>${mvNotes}</b><em>Only you</em></div></div>`;
+  let mvBody='';
+  if(mvT==='ov')mvBody=mvT3+mvSlim+mvLink+mvTeam+mvNotesCard+mvOvFoot;
+  else if(mvT==='visit')mvBody=centerTop+`<div class="wcol">${wsCard('doc','Documents','#C4611A',`<div class="dqk"><button type="button" class="btn sm" data-chart="1">${chLbl(e)}</button></div>`)}${wsCard('act','Visit actions','#5C7340',latest?bkActs(latest)||'<div class="sub">No actions for this visit.</div>':'<div class="sub">No booked visit.</div>')}${S.focus?'':`<div style="padding:10px 14px"><button class="btn o sm" data-wfocus="1">Open full page</button></div>`}</div>`+act;
+  else mvBody=`<div class="c mvhs"><div class="ch"><span class="pill pn">${mvLive?'Live':'Snapshot '+E(mvDay(mvHsRow.shared_at))}</span><span style="flex:1"></span><button type="button" class="btn o sm" data-hsfull="${E(mvHsRow.patient_key)}">View in full screen</button></div><div class="mvhsb">${mvHsBody(mvPl,mvT,mvFn)}</div><div class="mvfoot">Entered by ${E(mvFn)} and their providers. Bridgette has not verified it. Confirm with ${E(mvFn)} before you rely on it. ${E(mvFn)} can stop sharing any time.</div></div>`;
+  return bar+mvCrumb+`<div class="wsg2"><div class="mvleft" style="min-width:0;display:grid;gap:16px;align-content:start">${mvLeft}</div><div class="mvmain" style="min-width:0;display:grid;gap:14px;align-content:start"><div class="mvmh">${mvTabsH}${mvSw}</div>${mvCtl}${mvBody}</div></div>`;
 }
 const GROUPS=[{v:['patients','patient','ws','requests','messages'],tabs:[['patients','Patients'],['requests','Requests'],['messages','Messages']]},{v:['calendar','schedule'],tabs:[['calendar','Calendar'],['schedule','Schedule']]}];
 function subBar(){
@@ -3256,7 +3280,8 @@ function docSplit(m){const bd=m.querySelector('.dbody'),pv=m.querySelector('.dpr
     const up=()=>{sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);bd.classList.remove('dsplitting');try{localStorage.setItem('bg_split',String(parseInt(getComputedStyle(bd).getPropertyValue('--fw'))||0));}catch(_){}};
     sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up);};
   sp.ondblclick=()=>{bd.style.removeProperty('--fw');try{localStorage.removeItem('bg_split');}catch(_){}docFit();};}
-function docClose(){const m=document.getElementById('dmod');const was=!!m;if(m)m.remove();document.removeEventListener('keydown',docKey);DOCD=null;window.removeEventListener('resize',docFit);if(was&&S.v==='ws')render();}
+function docClose(){try{chMark();}catch(_){}return docClose0.apply(this,arguments);}
+function docClose0(){const m=document.getElementById('dmod');const was=!!m;if(m)m.remove();document.removeEventListener('keydown',docKey);DOCD=null;window.removeEventListener('resize',docFit);if(was&&S.v==='ws')render();}
 function docKey(ev){if(CH)return;if(ev.key==='Escape'&&document.getElementById('dmod')&&!ev.target.closest('.dsl'))docClose();}
 function docOpen(kind,e,D0){
   if(!e)return;docClose();DOCD=D0||docNew(kind,e);
@@ -3576,6 +3601,9 @@ function focusFx(){
 const CHS=[['note','Visit note'],['rx','Medications'],['ref','Referral'],['cert','Certificates'],['send','Send to patient']];
 function chCur(){return CH.step==='ref'?CH.docs.ref:CH.step==='cert'?CH.docs[CH.cert]:CH.docs.rx;}
 function chMake(k){const D=docNew(k,CH.e);D.pt=CH.pt;D.lh=CH.lh;CH.docs[k]=D;}
+const chKey=e=>'bg_chart_'+((e&&(e.email||e.key))||'').toLowerCase();
+function chLbl(e){try{return localStorage.getItem(chKey(e))?'Continue visit chart':'Start visit chart';}catch(_){return 'Start visit chart';}}
+function chMark(){try{if(typeof CH==='undefined'||!CH||!CH.e)return;const st=['note','rx','ref','cert'].some(k=>chDone(k))&&!chDone('send');if(st)localStorage.setItem(chKey(CH.e),'1');else localStorage.removeItem(chKey(CH.e));}catch(_){}}
 function chOpen(e){
   if(!e)return;docClose();
   const p=e.kind==='a'?e.p:null,t=e.kind==='l'?(e.rows.filter(r=>r.status!=='declined')[0]||e.top):null;
@@ -4296,6 +4324,7 @@ document.addEventListener('click',function(e){
  var q9=e.target.closest&&e.target.closest('[data-hscr]');if(q9){try{if(/^#\/health-story\//.test(location.hash))history.replaceState(null,'',location.pathname+location.search);if(q9.getAttribute('data-hscr')==='patient'&&window.hsOpenPatient(S.hsk)){render()}else if(q9.getAttribute('data-hscr')==='patient'){var bk2=S.hsb||{v:'patients'};S.v=bk2.v;render();if(S.v==='requests'&&typeof window.bkBind==='function'){try{window.bkBind()}catch(_){}}}else{S.focus=false;S.v='patients';render()}window.scrollTo(0,0)}catch(x){}return}
  var q7=e.target.closest&&e.target.closest('[data-hsai]');if(q7){try{hsAiRun(q7.getAttribute('data-hsai'))}catch(x){}return}
  var q8=e.target.closest&&e.target.closest('[data-hsgo]');if(q8){try{var tg=document.getElementById(q8.getAttribute('data-hsgo'));if(tg)tg.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}return}
+ var ql=e.target.closest&&e.target.closest('[data-pqlive]');if(ql){(async()=>{ql.disabled=true;try{const r=await sb.rpc('request_live_connection',{p_patient:ql.getAttribute('data-pqlive')});const m={ok:'Live connection request sent.',exists:'You already sent a request.',connected:'Already connected live.',wait:'This patient declined recently. You can ask again after 7 days.',forbidden:'Open the chat first, then request a live connection.'};if(r.error){ql.disabled=false;wnToast('Could not send the request: '+r.error.message);return;}wnToast(m[r.data]||'Could not send the request.');try{await loadMsgs();}catch(_){}}catch(x){ql.disabled=false;wnToast('Could not send the request.');}})();return}
  var hb=e.target.closest&&e.target.closest('[data-hst]');if(hb){try{S.hst=hb.getAttribute('data-hst');hsKeep(render)}catch(x){}return}
  var hf=e.target.closest&&e.target.closest('[data-hsf]');if(hf){try{S.hsf=hf.getAttribute('data-hsf');render()}catch(x){}return}
  var nb=e.target.closest&&e.target.closest('[data-mvnote]');if(nb){try{S.wt='note';render();setTimeout(function(){var t=document.getElementById('wnote');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.focus()}},60)}catch(x){}return}
@@ -4379,6 +4408,50 @@ html body .mgpend{padding:0 14px}
 .mgrail button .n{margin-left:auto;font-size:13px;color:var(--mu);font-weight:600}
 .mgrail button:hover{background:#F4EFE6}.mgrail button.on{background:#EFE8DA;color:var(--ink);font-weight:700}.mgrail button.on .n{color:var(--ink)}
 .mgrail button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wsg2{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:1100px){.wsg2{grid-template-columns:1fr}}
+.mvmh{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid #E3DCCB}
+.mvtabs2{display:flex;gap:22px;flex:1;min-width:0;overflow-x:auto}
+.mvtabs2 button{border:0;background:none;padding:10px 0;font:inherit;font-size:14.5px;color:#6b6c64;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;box-shadow:none;border-radius:0}
+.mvtabs2 button.on{color:#2F4A1E;font-weight:700;border-bottom-color:#5C7340}
+.mvmh .wsw{margin:0 0 6px}
+.mvctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mvcl{color:#6b6c64;font-size:13px}
+.mvfee{font-size:14px;background:#EEF2E6;color:#2F4A1E;border-radius:999px;padding:4px 12px;font-weight:700}
+.mvt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mvt3>div{border-radius:14px;padding:12px 14px;min-width:0}
+.mvt3 small{display:block;font-size:12.5px;color:#6b6c64}.mvt3 b{display:block;font-size:15px;font-weight:700;margin:3px 0}.mvt3 em{font-style:normal;font-size:12.5px;font-weight:600}
+.mvt3a{background:#EEF2E6}.mvt3a em{color:#3F5A28}
+.mvt3b{background:#FBEBDD}.mvt3b em{color:#8A3F0E}
+.mvt3c{background:#F4EFE4}.mvt3c em{color:#6b6450}
+.mvslim{display:flex;padding:6px 4px 2px}
+.mvslim>div{flex:1;display:flex;flex-direction:column;align-items:flex-start;position:relative;font-size:12px;color:#6b6c64;min-width:0}
+.mvslim i{width:11px;height:11px;border-radius:50%;background:#D8D2C2;display:block;margin-bottom:6px;position:relative;z-index:1}
+.mvslim>div:not(:last-child)::after{content:"";position:absolute;top:5px;left:11px;right:0;height:2px;background:#D8D2C2}
+.mvslim .dn i{background:#5C7340}.mvslim .dn::after{background:#5C7340!important}
+.mvslim .cur i{background:#C4611A;box-shadow:0 0 0 4px #FBEBDD}.mvslim .cur span{color:#8A3F0E;font-weight:700}
+html body .mvmh .wsw{margin:0 0 4px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;max-width:240px}
+.mvctl .stw{width:auto}.mvctl .stw select{width:auto;min-width:190px}
+html body .mvcrumb .btn:not(.o):not(.w),html body .wsg2 .btn:not(.o):not(.w){background:#2F4A1E!important;background-image:none!important;border:2px solid #2F4A1E!important;color:#fff!important;box-shadow:none!important}
+html body .mvcrumb .btn.o,html body .wsg2 .btn.o{background:#fff!important;background-image:none!important;border:2px solid #DDD5C2!important;color:#2C2C2A!important;box-shadow:none!important}
+.mvmain .dqk .btn{width:auto}
+html body .mvmain .wcol .btn{width:auto!important;display:inline-flex!important}
+html body .mvmain .dqk{display:flex!important;flex-wrap:wrap;gap:8px}html body .mvmain .dqk .btn{width:auto!important;flex:0 0 auto!important}
+.mvac{background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(60,50,30,.05)}
+.mvac h3{margin:0 0 10px;font-size:17px}.mvac .mvk{font-size:12px;color:#8B8574;margin-top:10px}.mvac .mvv{font-size:14px;color:#2C2C2A;margin-top:2px}
+.mvcc{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.mvcc span{background:#EEF2E6;color:#2F4A1E;border-radius:999px;padding:4px 11px;font-size:12.5px}
+.mvchip{display:inline-flex;align-items:center;gap:6px;background:#FBEBDD;color:#8A4310;border-radius:999px;padding:3px 4px 3px 12px;font-size:13px}.mvchip .stw{width:auto}.mvchip .stw select{min-width:140px;border:0!important;background:transparent!important;box-shadow:none!important;color:#8A4310;font-weight:600}
+.mvtm{padding:6px 0}.mvtm .ch{padding:12px 18px 6px}.mvva{background:none;border:0;color:#2F4A1E;font-weight:600;font-size:13px;cursor:pointer}
+.mvtr{display:flex;align-items:center;gap:12px;padding:10px 18px;border-top:1px solid #EFE9DA}.mvtr>div{flex:1;min-width:0}.mvtr b{display:block;font-size:14px}.mvtr small{color:#8B8574;font-size:12.5px}
+html body .mvcrumb .btn,html body .mvcrumb .btn.o,html body .mvcrumb .btn:not(.o):not(.w){background:#fff!important;background-image:none!important;border:1px solid #DDD5C2!important;border-radius:12px!important;color:#2C2C2A!important;box-shadow:none!important;font-weight:500!important;padding:9px 18px!important;height:auto!important;white-space:nowrap}
+html body div.mvcrumb button.btn.btn.btn.btn.btn.btn.btn.btn[type=button]{background:#fff!important;background-image:none!important;border:1px solid #DDD5C2!important;border-radius:12px!important;color:#2C2C2A!important;box-shadow:none!important;font-weight:500!important;padding:9px 18px!important;text-shadow:none!important}
+html body div.mvcrumb button.btn.btn.btn.btn.btn.btn.btn.btn[type=button][data-chart]{background:#2F4A1E!important;border:1px solid #2F4A1E!important;color:#fff!important}
 html body .lvq{}
 </style>
+<script>
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-mt],[data-hst],[data-mvnote]');if(!t)return;
+ if(t.hasAttribute('data-mt')){e.stopPropagation();e.preventDefault();var k=t.getAttribute('data-mt');S.mt=k;if(['team','meds','labs','life','recs'].indexOf(k)>-1)S.hst=k;window.render();return;}
+ if(t.hasAttribute('data-hst'))S.mt=t.getAttribute('data-hst');
+ if(t.hasAttribute('data-mvnote'))S.mt='visit';},true);
+</script>
 </body></html>
