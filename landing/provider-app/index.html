@@ -2534,7 +2534,7 @@ function mvAiCard(key,fn,sharedAt){
   let a=HSAI[key];if(a&&a.st==='ok'&&a.shared!==sharedAt)a=null;
   const busy=a&&a.st==='load',has=a&&a.st==='ok';
   const mine=((window.HSMINE||{})[key]||''),ed=!!(window.HSEDIT||{})[key];
-  const gbtn=`<button type="button" class="btn hsgen" style="background:linear-gradient(180deg,#6B8650,#4E6636)!important;color:#fff!important;border:1px solid #4E6636!important" data-hsai="${E(key)}" ${busy?'disabled':''}>${busy?'Writing summary':has?'Generate again':'Generate summary with AI'}</button>`;
+  const gbtn=`<button type="button" class="btn hsgen" data-hsai="${E(key)}" ${busy?'disabled':''}>${busy?'Writing summary':has?'Generate again':'Generate summary with AI'}</button>`;
   const ebtn=(!busy&&!ed&&(has||mine))?`<button type="button" class="btn o" data-hsed="${E(key)}">Edit summary</button>`:(!busy&&!ed&&!has?`<button type="button" class="btn o" data-hsed="${E(key)}">Write your own</button>`:'');
   const head=`<div class="ch"><h3>AI summary</h3><span class="pill pn">Paid plan</span><span style="flex:1"></span>${ebtn}${gbtn}</div>`;
   if(busy)return `<section class="c hsai" id="hsf-ai">${head}<div class="hsask"><i></i><i></i><i></i><i></i></div></section>`;
@@ -4446,6 +4446,22 @@ html body .mvmain .dqk{display:flex!important;flex-wrap:wrap;gap:8px}html body .
 html body .mvcrumb .btn,html body .mvcrumb .btn.o,html body .mvcrumb .btn:not(.o):not(.w){background:#fff!important;background-image:none!important;border:1px solid #DDD5C2!important;border-radius:12px!important;color:#2C2C2A!important;box-shadow:none!important;font-weight:500!important;padding:9px 18px!important;height:auto!important;white-space:nowrap}
 html body div.mvcrumb button.btn.btn.btn.btn.btn.btn.btn.btn[type=button]{background:#fff!important;background-image:none!important;border:1px solid #DDD5C2!important;border-radius:12px!important;color:#2C2C2A!important;box-shadow:none!important;font-weight:500!important;padding:9px 18px!important;text-shadow:none!important}
 html body div.mvcrumb button.btn.btn.btn.btn.btn.btn.btn.btn[type=button][data-chart]{background:#2F4A1E!important;border:1px solid #2F4A1E!important;color:#fff!important}
+html body .hsfg{position:relative}
+html body .hsfg:before{content:'';position:absolute;left:250px;top:0;bottom:0;width:1px;background:#E4DECF}
+html body .hsfp .hsfl{padding-right:12px}
+html body div.hsfp button.btn.btn.btn.btn.btn.btn.btn.btn.btn[type=button]{background:#fff!important;background-image:none!important;border:1px solid #DDD5C2!important;border-radius:12px!important;color:#2C2C2A!important;box-shadow:none!important;font-weight:500!important}
+html body div.hsfp button.btn.btn.btn.btn.btn.btn.btn.btn.btn[type=button].hsgen,html body div.hsfp button.btn.btn.btn.btn.btn.btn.btn.btn.btn[type=button][data-hsai],html body div.hsfp button.btn.btn.btn.btn.btn.btn.btn.btn.btn[type=button][data-chart]{background:#2F4A1E!important;border:1px solid #2F4A1E!important;color:#fff!important}
+@media(max-width:900px){html body .hsfg:before{display:none}}
+html body div.hsfp button.btn.btn.btn.btn.btn.btn.btn.btn.btn[type=button]{padding:9px 18px!important;font-size:13px!important}
+html body .hsfg{display:block!important}
+html body .hsfg:before{display:none!important}
+html body .hsfp .hsfl{position:sticky;top:0;z-index:6;padding:0!important;margin:0 0 16px;background:rgba(250,248,244,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #E4DECF;border-radius:0}
+html body .hsfp .hsfl>.sub{display:none}
+html body .hsfp .hsfn{flex-direction:row!important;flex-wrap:wrap;gap:6px 26px}
+html body .hsfp .hsfn button{padding:12px 2px!important;border-radius:0!important;background:none!important;border-bottom:2px solid transparent!important;color:#6F6B5E;font-size:14px}
+html body .hsfp .hsfn button:hover{background:none!important;color:#2F4A1E}
+html body .hsfp .hsfn button.on{color:#2F4A1E!important;font-weight:600;border-bottom-color:#5C7340!important}
+html body .hsfp [id^=hsf-]{scroll-margin-top:64px}
 html body .lvq{}
 </style>
 <script>
@@ -4453,5 +4469,11 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(t.hasAttribute('data-mt')){e.stopPropagation();e.preventDefault();var k=t.getAttribute('data-mt');S.mt=k;if(['team','meds','labs','life','recs'].indexOf(k)>-1)S.hst=k;window.render();return;}
  if(t.hasAttribute('data-hst'))S.mt=t.getAttribute('data-hst');
  if(t.hasAttribute('data-mvnote'))S.mt='visit';},true);
+</script>
+<script>
+(function(){var raf=0;function spy(){raf=0;try{var nav=document.querySelector('.hsfp .hsfn');if(!nav)return;var bs=[].slice.call(nav.querySelectorAll('[data-hsgo]'));if(!bs.length)return;var lim=nav.getBoundingClientRect().bottom+30,cur=bs[0];bs.forEach(function(b){var el=document.getElementById(b.getAttribute('data-hsgo'));if(el&&el.getBoundingClientRect().top<=lim)cur=b;});var sc=document.scrollingElement||document.documentElement;var last=bs[bs.length-1];var le=document.getElementById(last.getAttribute('data-hsgo'));if(le&&le.getBoundingClientRect().bottom<=window.innerHeight+4&&sc.scrollTop>0)cur=last;bs.forEach(function(b){b.classList.toggle('on',b===cur);});}catch(e){}}
+function q(){if(!raf)raf=requestAnimationFrame(spy);}
+document.addEventListener('scroll',q,true);window.addEventListener('resize',q);document.addEventListener('click',function(){setTimeout(q,450);setTimeout(q,900);},true);
+new MutationObserver(q).observe(document.body,{childList:true,subtree:true});q();})();
 </script>
 </body></html>
